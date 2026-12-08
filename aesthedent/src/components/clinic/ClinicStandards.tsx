@@ -4,9 +4,9 @@ import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Sparkles,
-  Shield,
-  Scan,
   HeartHandshake,
+  UserRound,
+  GraduationCap,
   CheckCircle2,
 } from "lucide-react";
 
@@ -19,57 +19,63 @@ export interface StandardItem {
   highlights: string[];
 }
 
+/**
+ * Every card below restates something confirmed by the clinic: the four
+ * specialities, the founder's vision and aim, and her qualifications. No
+ * equipment, sterilisation or clinical-outcome claims are made here, because
+ * none of them were supplied by the clinic.
+ */
 export const STANDARDS: StandardItem[] = [
   {
     number: "01",
-    title: "Pain-Free Comfort & Gentle Pacing",
-    subtitle: "Unhurried, Anxiety-Free Care",
+    title: "Four Specialities, One Roof",
+    subtitle: "Dental · Skin · Hair · PMU",
     description:
-      "We believe dentistry and facial aesthetics should never feel daunting. We use computer-assisted anesthesia delivery, ultra-fine micro-needles, and pause whenever you need.",
-    icon: HeartHandshake,
+      "Dental care, skin, hair and permanent makeup share one address in Old Town, Bhubaneswar, with the clinic team in one place.",
+    icon: Sparkles,
     highlights: [
-      "Computer-assisted anesthesia",
-      "Ergonomic head and neck support",
-      "Treatment at your own pace",
+      "18 dental specialisations",
+      "Skin, hair and PMU care",
+      "One clinic team, one address",
     ],
   },
   {
     number: "02",
-    title: "100% Digital 3D Intraoral Scanning",
-    subtitle: "Precision Without Discomfort",
+    title: "Minimal-Invasion by Design",
+    subtitle: "Our vision",
     description:
-      "Say goodbye to messy silicone impression pastes. Our optical 3D scanners map your teeth and bite in minutes with sub-millimeter clinical accuracy.",
-    icon: Scan,
+      "To provide a futuristic approach to therapeutic care with no or minimal invasion, delivering superior results.",
+    icon: HeartHandshake,
     highlights: [
-      "Zero-gag optical wand scans",
-      "Instant 3D smile simulation",
-      "Precise aligner & crown fit",
+      "Futuristic therapeutic approach",
+      "No or minimal invasion",
+      "Superior results as the goal",
     ],
   },
   {
     number: "03",
-    title: "Hospital-Grade Class-B Sterilization",
-    subtitle: "Rigorous Microbiological Safety",
+    title: "Personalised, One-to-One Care",
+    subtitle: "Our aim",
     description:
-      "Every reusable instrument undergoes automated ultrasonic cleaning, vacuum packaging, and 134°C Class-B autoclave sterilization with chemical indicator tracking.",
-    icon: Shield,
+      "To provide quality-oriented, personalised experiences and create client- and patient-focused holistic wellness with a commitment to excellence.",
+    icon: UserRound,
     highlights: [
-      "Multi-stage vacuum autoclaves",
-      "Pouches unsealed before your eyes",
-      "Daily biological spore monitoring",
+      "Quality-oriented consultations",
+      "Client- and patient-focused",
+      "Holistic wellness",
     ],
   },
   {
     number: "04",
-    title: "Natural Subtlety & Honest Diagnosis",
-    subtitle: "Anatomy-First Aesthetic Philosophy",
+    title: "Dentistry and Aesthetics Together",
+    subtitle: "Led by Dr. Manisha Mohanty",
     description:
-      "We will never recommend unnecessary procedures or overfill. Whether it is dental crowns or PMU brows, our work honors your authentic facial anatomy.",
-    icon: Sparkles,
+      "Aesthédent is led by a dual-trained founder: BDS, MPH (Gold Medalist), with fellowships in medical cosmetology and aesthetic medicine from ILAMED, Germany.",
+    icon: GraduationCap,
     highlights: [
-      "Custom facial harmony mapping",
-      "Conservative, tissue-saving approach",
-      "Detailed written care plans",
+      "BDS · MPH (Gold Medalist)",
+      "FMC & FAD — ILAMED, Germany",
+      "PMU certified",
     ],
   },
 ];
@@ -81,13 +87,13 @@ export default function ClinicStandards() {
     <section className="clinic-standards" aria-labelledby="clinic-standards-title">
       <div className="clinic-standards__inner">
         <header className="clinic-standards__head">
-          <p className="clinic-standards__eyebrow">The Aesthédent Promise</p>
+          <p className="clinic-standards__eyebrow">Our approach</p>
           <h2 id="clinic-standards-title" className="clinic-standards__title">
-            Clinical standards you can <em>feel and trust.</em>
+            The way we <em>practise.</em>
           </h2>
           <p className="clinic-standards__lede">
-            Advanced medical technology, unwavering hospital sterilization, and a philosophy
-            rooted in natural aesthetic subtlety.
+            Four specialities under one roof, a minimal-invasion philosophy, and care planned
+            around the person in front of us.
           </p>
         </header>
 
@@ -136,4 +142,3 @@ export default function ClinicStandards() {
     </section>
   );
 }
-

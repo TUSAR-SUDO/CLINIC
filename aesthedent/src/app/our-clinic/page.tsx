@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { ArrowRight, Sparkles, Shield, Scan, HeartHandshake } from "lucide-react";
+import { Sparkles, HeartHandshake, UserRound, MapPin } from "lucide-react";
 import SpecialtyHeader from "@/components/specialty/SpecialtyHeader";
 import TeamLanyardRail from "@/components/ui/team-lanyard-rail";
-import { TestimonialGlobe } from "@/components/ui/testimonial-globe";
 import ClinicStandards from "@/components/clinic/ClinicStandards";
+import ClinicHeroBackdrop from "@/components/clinic/ClinicHeroBackdrop";
 import { BrandGlassReveal } from "@/components/ui/glass-icon-reveal";
 import { CLINIC } from "@/lib/clinic";
-import { PATIENT_STORIES, PATIENT_STORY_LABELS } from "@/lib/testimonials";
 import { CLINIC_TEAM } from "@/lib/team";
 
 export const metadata: Metadata = {
@@ -22,37 +21,78 @@ export default function OurClinicPage() {
       <SpecialtyHeader label="Our clinic" activeIndex={4} theme="light" />
 
       <main id="main">
-        {/* Hero Section */}
+        {/* Hero */}
         <section className="our-clinic__hero">
-          <p className="our-clinic__eyebrow">Old Town · Bhubaneswar</p>
-          <h1 className="our-clinic__title">
-            Our clinic,
-            <br />
-            <em>our members.</em>
-          </h1>
-          <p className="our-clinic__lede">
-            Dental, skin, hair and PMU care under one roof — and a dedicated clinical team
-            that keeps the entire visit unhurried, reassuring, and personal from the first hello
-            to aftercare.
-          </p>
+          <ClinicHeroBackdrop />
 
-          {/* Quick Trust Badges Strip */}
-          <div className="our-clinic__trust-strip" aria-label="Clinic core assurances">
-            <div className="our-clinic__trust-pill">
-              <Sparkles size={14} aria-hidden="true" />
-              <span>4 Specialities Under One Roof</span>
+          <div className="our-clinic__hero-inner">
+            <p className="our-clinic__eyebrow">Old Town · Bhubaneswar</p>
+            <h1 className="our-clinic__title">
+              Our clinic,
+              <br />
+              <em>our members.</em>
+            </h1>
+            <p className="our-clinic__lede">
+              Dental, skin, hair and PMU care under one roof — and a dedicated clinical team
+              that keeps the entire visit unhurried, reassuring, and personal from the first hello
+              to aftercare.
+            </p>
+
+            <ul className="our-clinic__trust-strip" aria-label="Clinic at a glance">
+              <li className="our-clinic__trust-pill">
+                <Sparkles size={14} aria-hidden="true" />
+                <span>4 Specialities Under One Roof</span>
+              </li>
+              <li className="our-clinic__trust-pill">
+                <HeartHandshake size={14} aria-hidden="true" />
+                <span>Minimal-Invasion Approach</span>
+              </li>
+              <li className="our-clinic__trust-pill">
+                <UserRound size={14} aria-hidden="true" />
+                <span>Personalised, One-to-One Care</span>
+              </li>
+              <li className="our-clinic__trust-pill">
+                <MapPin size={14} aria-hidden="true" />
+                <span>Old Town, Bhubaneswar</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* Founder note, vision and aim */}
+        <section
+          className="our-clinic__purpose"
+          aria-labelledby="our-clinic-purpose-title"
+        >
+          <div className="our-clinic__purpose-inner">
+            <div className="our-clinic__purpose-head">
+              <p className="our-clinic__kicker">Why we are here</p>
+              <h2 className="our-clinic__h2" id="our-clinic-purpose-title">
+                The expertise you desire, <em>the experience you deserve.</em>
+              </h2>
             </div>
-            <div className="our-clinic__trust-pill">
-              <Shield size={14} aria-hidden="true" />
-              <span>Hospital-Grade Class-B Sterilization</span>
-            </div>
-            <div className="our-clinic__trust-pill">
-              <Scan size={14} aria-hidden="true" />
-              <span>100% Digital 3D Scanner Accuracy</span>
-            </div>
-            <div className="our-clinic__trust-pill">
-              <HeartHandshake size={14} aria-hidden="true" />
-              <span>Unhurried 1-on-1 Consultations</span>
+
+            <blockquote className="our-clinic__founder-quote">
+              &ldquo;I am a dentist by profession and an aesthetician by heart.&rdquo;
+              <cite>Dr. Manisha Mohanty &middot; Founder</cite>
+            </blockquote>
+
+            <div className="our-clinic__purpose-grid">
+              <article className="our-clinic__purpose-card">
+                <h3>Our vision</h3>
+                <p>
+                  To provide a futuristic approach to therapeutic care with no or
+                  minimal invasion, delivering superior results.
+                </p>
+              </article>
+              <article className="our-clinic__purpose-card">
+                <h3>Our aim</h3>
+                <p>
+                  To provide quality-oriented, personalised experiences and create
+                  client- and patient-focused holistic wellness with an unwavering
+                  commitment to excellence.
+                </p>
+              </article>
             </div>
           </div>
         </section>
@@ -103,34 +143,8 @@ export default function OurClinicPage() {
           />
         </section>
 
-        {/* 2. Clinical Standards & Technology Matrix */}
+        {/* 2. How we practise */}
         <ClinicStandards />
-
-        {/* 3. Patient Stories (Luminous 3D Globe) */}
-        <div className="our-clinic__stories">
-          <TestimonialGlobe
-            items={PATIENT_STORIES}
-            eyebrow="Patient Voices"
-            heading={
-              <>
-                Stories from people <em>we&rsquo;ve cared for.</em>
-              </>
-            }
-            caption="Reflections from patients who have visited us in Old Town, Bhubaneswar and across the globe."
-            action={
-              <a href={CLINIC.bookingHref} className="our-clinic__stories-cta">
-                Book a visit
-                <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
-              </a>
-            }
-            labels={PATIENT_STORY_LABELS}
-            placeMode="city"
-            autoplay
-            interval={6000}
-            size={440}
-            className="our-clinic__globe"
-          />
-        </div>
       </main>
     </div>
   );

@@ -55,10 +55,10 @@ export default function InfoPill() {
         <span className={`status-dot ${dotClass}`} aria-hidden="true" />
         <span className="info-pill__status-text">
           <strong className="info-pill__status-main">
-            {isOpen === null ? "Clinic hours" : isOpen ? "Open now" : "Closed"}
+            {status ? status.label : "Clinic hours"}
           </strong>
           <span className="info-pill__status-sub">
-            {isOpen ? "Until 8 PM" : "Opens 10 AM"}
+            {status ? status.detail : "Call ahead"}
           </span>
         </span>
       </span>
@@ -86,7 +86,7 @@ export default function InfoPill() {
       <address className="sr-only">
         {CLINIC.address.line1}, {CLINIC.address.line2}, {CLINIC.address.city},{" "}
         {CLINIC.address.state} {CLINIC.address.postalCode}, India. Phone{" "}
-        {CLINIC.phone.primaryDisplay} or {CLINIC.phone.secondaryDisplay}.
+        {CLINIC.phone.primaryDisplay}.
       </address>
     </aside>
   );

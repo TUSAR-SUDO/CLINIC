@@ -132,6 +132,8 @@ export default function HomeSections() {
                     <address>
                       {CLINIC.address.line1}, {CLINIC.address.line2},
                       <br />
+                      {CLINIC.address.landmark},
+                      <br />
                       {CLINIC.address.city}, {CLINIC.address.state}{" "}
                       {CLINIC.address.postalCode}
                     </address>
@@ -140,9 +142,11 @@ export default function HomeSections() {
                 <div className="home-visit__detail">
                   <dt>Hours</dt>
                   <dd>
-                    Until 8 PM
+                    {CLINIC.hours.morning.label}
+                    <br />
+                    {CLINIC.hours.evening.label}
                     <span className="home-visit__detail-note">
-                      Call ahead to confirm today&rsquo;s timings.
+                      Monday to Sunday · {CLINIC.hours.closedDisplay}
                     </span>
                   </dd>
                 </div>
@@ -154,12 +158,6 @@ export default function HomeSections() {
                       aria-label={`Call ${CLINIC.phone.primaryDisplay}`}
                     >
                       {CLINIC.phone.primaryDisplay}
-                    </a>
-                    <a
-                      href={CLINIC.phone.secondaryHref}
-                      aria-label={`Call ${CLINIC.phone.secondaryDisplay}`}
-                    >
-                      {CLINIC.phone.secondaryDisplay}
                     </a>
                   </dd>
                 </div>

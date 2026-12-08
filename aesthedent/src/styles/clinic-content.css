@@ -1,0 +1,168 @@
+/* ---------------------------------------------------------------------------
+   Clinic content blocks
+   - /our-clinic  founder note, vision and aim
+   - /dental      the full specialisations index
+   --------------------------------------------------------------------------- */
+
+/* ---- founder note, vision & aim ------------------------------------------ */
+
+.our-clinic__purpose {
+  width: min(100%, 1280px);
+  margin: clamp(3rem, 6vw, 5.5rem) auto 0;
+  padding: 0 var(--page-gutter);
+}
+
+.our-clinic__purpose-inner {
+  display: grid;
+  gap: clamp(1.6rem, 3vw, 2.6rem);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  border: 1px solid var(--our-clinic-line);
+  border-radius: 28px;
+  background: rgba(255, 250, 247, 0.74);
+  box-shadow: 0 30px 60px -48px rgba(42, 14, 30, 0.5);
+}
+
+.our-clinic__purpose-head {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 46ch;
+}
+
+.our-clinic__founder-quote {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.4rem, 2.7vw, 2.15rem);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--dark-aubergine);
+  text-wrap: balance;
+}
+
+.our-clinic__founder-quote cite {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--our-clinic-ink-soft);
+}
+
+.our-clinic__purpose-grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.6rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.our-clinic__purpose-card {
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  border: 1px solid var(--our-clinic-line);
+  border-radius: 20px;
+  background: #fffdfa;
+}
+
+.our-clinic__purpose-card h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+
+.our-clinic__purpose-card p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--our-clinic-ink-soft);
+}
+
+/* ---- dental specialisations index --------------------------------------- */
+
+.specialisations {
+  padding: clamp(3.5rem, 7vw, 6rem) var(--page-gutter);
+  background: var(--cream);
+  color: var(--dark-aubergine);
+}
+
+.specialisations__container {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.specialisations__head {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 56ch;
+}
+
+.specialisations__kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+
+.specialisations__title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--dark-aubergine);
+}
+
+.specialisations__title em {
+  font-style: italic;
+  color: var(--berry);
+}
+
+.specialisations__lede {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted-ink);
+}
+
+.specialisations__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.specialisations__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.specialisations__num {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  color: var(--berry);
+  opacity: 0.72;
+}
+
+.specialisations__name {
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--dark-aubergine);
+}

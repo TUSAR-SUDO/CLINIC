@@ -7,18 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/motion/Reveal";
 import { CLINIC } from "@/lib/clinic";
 
-const DENTISTS = [
-  {
-    name: "Dr. Manisha Mohanty",
-    qualifications: "BDS, MPH",
-    image: "/images/dental/dr-manisha.png",
-  },
-  {
-    name: "Dr. Shruti Rath",
-    qualifications: "BDS",
-    image: "/images/dental/dr-shruti.png",
-  },
-];
+const DENTISTS = CLINIC.doctors;
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -98,19 +87,24 @@ export default function MeetDentists() {
               }}
               whileHover={reduceMotion ? undefined : { y: -4 }}
             >
-              <div className="dentist-card__avatar-wrap">
-                <Image
-                  src={doctor.image}
-                  alt={doctor.name}
-                  width={82}
-                  height={82}
-                  className="dentist-card__avatar"
-                />
-              </div>
+              {/* Only the clinic owner has a portrait; colleagues stay text-only. */}
+              {doctor.avatar && (
+                <div className="dentist-card__avatar-wrap">
+                  <Image
+                    src={doctor.avatar}
+                    alt={doctor.name}
+                    width={82}
+                    height={82}
+                    className="dentist-card__avatar"
+                    style={{ objectPosition: doctor.imagePosition ?? "50% 20%" }}
+                  />
+                </div>
+              )}
 
               <div className="dentist-card__info">
                 <h3 className="dentist-card__name">{doctor.name}</h3>
-                <span className="dentist-card__creds">{doctor.qualifications}</span>
+                <span className="dentist-card__creds">{doctor.role}</span>
+                <span className="dentist-card__creds">{doctor.credentials}</span>
               </div>
 
               <a

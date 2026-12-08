@@ -1,0 +1,111 @@
+{
+  "clinic": {
+    "name": "Aesthedent Clinic",
+    "brand_display": "AESTHEDÉNT",
+    "categories": [
+      "Dental",
+      "Skin",
+      "Hair",
+      "PMU"
+    ],
+    "tagline": "The expertise you desire N the experience you deserve...",
+    "phone": "+91 9692485602",
+    "phone_raw": "9692485602",
+    "email": null,
+    "instagram": null,
+    "google_maps_url": null,
+    "address": {
+      "full": "Plot No. 767, Lingaraj Temple Road, Giani Zail Singh Road, In front of Moon Eye Hospital, Near Barada Matha, Old Town, Bhubaneswar - 751002, Dist: Khordha, Odisha",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "pincode": "751002",
+      "needs_confirmation": true,
+      "note": "Extracted from a low-resolution prescription pad photo; verify exact street/landmark spelling ('Barada Matha' vs 'Sarada Matha') before final production launch."
+    },
+    "timings": {
+      "summary": "Monday – Sunday: 9:30 AM – 1:30 PM | 4:30 PM – 8:30 PM (Thursday Closed)",
+      "morning": "9:30 AM – 1:30 PM",
+      "evening": "4:30 PM – 8:30 PM",
+      "closed_day": "Thursday",
+      "needs_confirmation": true,
+      "note": "Extracted from prescription pad footer; confirm exact hours."
+    }
+  },
+  "pricing_policy": {
+    "show_prices": false,
+    "currency_or_charges_allowed": false,
+    "instruction": "STRICT RULE: Do NOT include any money, prices, consultation fees, or treatment charges anywhere on the website. Remove any placeholder pricing, fee tables, or cost badges from the existing codebase."
+  },
+  "vision_and_mission": {
+    "founder_statement": "I am a dentist by profession and an aesthetician by heart.",
+    "vision": "To provide a futuristic approach to therapeutic care with no or minimal invasion, delivering superior results.",
+    "aim": "To provide quality-oriented, personalized experiences and create client- and patient-focused holistic wellness with a commitment to excellence.",
+    "mission_bio": "Led by Dr. Manisha Mohanty, a Dental Surgeon with a decade-old practice, Master's in Public Health (Gold Medalist), and Fellowships in Medical Cosmetology and Aesthetic Medicine from ILAMED, Germany, along with PMU certification."
+  },
+  "doctors": [
+    {
+      "id": "dr-manisha-mohanty",
+      "name": "Dr. Manisha Mohanty",
+      "role": "Founder, Dental Surgeon & Aesthetician",
+      "experience_years": "10+ years (decade-old practice)",
+      "registration_number": "1307(A)",
+      "qualifications": [
+        "BDS — Siksha 'O' Anusandhan University",
+        "MPH (Master's in Public Health, Gold Medalist) — AIPH University",
+        "FMC & FAD — Fellowships in Medical Cosmetology and Aesthetic Medicine, ILAMED, Germany",
+        "PMU Certified"
+      ],
+      "bio": "Dr. Manisha Mohanty is the Founder of Aesthedent Clinic and a Dental Surgeon with a decade-old practice. She holds a BDS from Siksha 'O' Anusandhan University, a Gold Medal in Master's in Public Health (MPH) from AIPH University, Fellowships in Medical Cosmetology and Aesthetic Medicine (FMC, FAD) from ILAMED, Germany, and is PMU certified. A dentist by profession and an aesthetician by heart, she focuses on minimally invasive, futuristic therapeutic care and holistic patient wellness.",
+      "image": "images/dr-manisha-mohanty.png",
+      "is_owner": true,
+      "show_image": true
+    },
+    {
+      "id": "dr-shaswatee-panda",
+      "name": "Dr. Shaswatee Panda",
+      "role": "Endodontist",
+      "experience_years": "5+ years",
+      "registration_number": null,
+      "qualifications": [
+        "Master's in Conservative Dentistry & Endodontics"
+      ],
+      "bio": null,
+      "image": null,
+      "note": "Text-only card (no image or placeholder portrait). Do NOT mention Hi-Tech Dental (crossed out in source notes).",
+      "is_owner": false,
+      "show_image": false
+    }
+  ],
+  "specializations": {
+    "dental": [
+      "General Dentistry",
+      "Conservative & Restorative Dentistry",
+      "Dental Implants & Surgery",
+      "Root Canal Treatment",
+      "Smile Designing",
+      "Braces & Smile Treatment",
+      "Flap Surgery",
+      "Laser Dentistry",
+      "Pediatric Dentistry",
+      "Geriatric Dentistry",
+      "Full Mouth Rehabilitation",
+      "Complete Dentures",
+      "Removable & Fixed Dentures",
+      "Digital X-Ray (RVG)",
+      "Teeth Bleaching",
+      "Oral Pathology & Diagnosis",
+      "Oral Medicine & Radiology",
+      "Community Dentistry"
+    ],
+    "skin": [],
+    "hair": [],
+    "pmu": []
+  },
+  "excluded_or_unverified_items": [
+    "Poster bottom purple footer ('Regd. No. 1561(A)', 'Chief Dental Officer at The Dentist's Chamber Since 2017', 'Specialist Dentist at UPHC Burla / Maneswar Since 2022') conflicts with Dr. Manisha's verified Regd. No. 1307(A) and is excluded unless confirmed."
+  ],
+  "doctor_display_policy": {
+    "owner_image_only": true,
+    "instruction": "Dr. Manisha Mohanty is the clinic owner. ONLY her portrait (images/dr-manisha-mohanty.png) should appear on the website. Other doctors (e.g., Dr. Shaswatee Panda) must be displayed with text only (name, specialization, qualifications, experience)—do NOT show a photo, avatar, or placeholder image for any other doctor."
+  }
+}

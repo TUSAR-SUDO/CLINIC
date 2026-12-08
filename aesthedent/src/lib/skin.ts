@@ -171,14 +171,10 @@ export const SKIN_OTHER_SERVICES = [
   },
 ] as const;
 
-export const SKIN_SPECIALISTS = CLINIC.doctors.map((doctor) => ({
-  ...doctor,
-  // TODO(clinic): replace the supplied low-resolution portraits with final
-  // high-resolution clinic photography when available.
-  image: doctor.name.includes("Manisha")
-    ? "/images/skin/dr-manisha.png"
-    : "/images/skin/dr-shruti.png",
-}));
+// Only the owner has a portrait; colleagues are listed text-only.
+export const SKIN_SPECIALISTS = CLINIC.doctors.flatMap((doctor) =>
+  doctor.avatar ? [{ ...doctor, image: doctor.avatar }] : [],
+);
 
 export const SKIN_NAV = [
   { label: "Dental", href: "/dental" },

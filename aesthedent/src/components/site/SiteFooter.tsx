@@ -39,7 +39,7 @@ const COLUMNS = [
     title: "Call",
     links: [
       { label: CLINIC.phone.primaryDisplay, href: CLINIC.phone.primaryHref },
-      { label: CLINIC.phone.secondaryDisplay, href: CLINIC.phone.secondaryHref },
+      { label: CLINIC.hours.closedDisplay, href: CLINIC.phone.primaryHref },
     ],
   },
 ];
@@ -70,7 +70,7 @@ export default function SiteFooter() {
         wordmark="AESTHÉDENT"
         brand="Aesthédent"
         blurb="A multi-speciality aesthetic clinic in Old Town, Bhubaneswar — dental, skin, hair and PMU care under one roof."
-        tagline="Dental, skin, hair and PMU — considered care, all under one roof."
+        tagline="The expertise you desire, the experience you deserve."
         columns={COLUMNS}
         actions={[
           { label: "Book a visit", href: CLINIC.bookingHref, icon: "sparkle", variant: "solid" },

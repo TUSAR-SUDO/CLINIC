@@ -8,18 +8,21 @@ export default function DoctorsCard() {
     <aside id="doctors" className="doctors-card" aria-label="Doctors at Aesthédent">
       <div className="doctors-card__left">
         <span className="doctors-card__avatars" aria-hidden="true">
-          {CLINIC.doctors.map((doctor) => (
-            <span className="doctors-card__avatar" key={doctor.name}>
-              <Image
-                src={doctor.avatar}
-                alt=""
-                width={54}
-                height={54}
-                unoptimized
-                sizes="54px"
-              />
-            </span>
-          ))}
+          {/* Only the owner has a confirmed portrait. */}
+          {CLINIC.doctors.map((doctor) =>
+            doctor.avatar ? (
+              <span className="doctors-card__avatar" key={doctor.name}>
+                <Image
+                  src={doctor.avatar}
+                  alt=""
+                  width={54}
+                  height={54}
+                  sizes="54px"
+                  style={{ objectPosition: doctor.imagePosition ?? "50% 16%" }}
+                />
+              </span>
+            ) : null,
+          )}
         </span>
 
         <span className="doctors-card__v-divider" aria-hidden="true" />

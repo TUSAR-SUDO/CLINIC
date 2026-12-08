@@ -18,8 +18,10 @@ export interface LanyardMember {
   role: string;
   /** Company or team line printed under the role, e.g. "Acme · Design". */
   team?: string;
-  /** Portrait, cropped to a circle. A square image works best. */
-  image: string;
+  /** Portrait, cropped to a circle. Leave empty for a text-only badge. */
+  image?: string;
+  /** object-position for the portrait, e.g. "50% 12%" for a head-and-shoulders crop. */
+  imagePosition?: string;
   /** One or two sentences printed on the back. */
   bio?: string;
   /** Short chips on the back such as "Design systems" or "Since 2021". */
@@ -468,28 +470,36 @@ const BadgeFaces = React.memo(function BadgeFaces({
       >
         <Band tone={tone} tall />
         <Hole />
-        <span
-          className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]"
-          style={{ boxShadow: "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)" }}
-        >
-          <span className="relative block size-full overflow-hidden rounded-full bg-muted">
-            <Silhouette />
-            {!failed && (
-              <Image
-                src={item.image}
-                alt=""
-                fill
-                sizes="128px"
-                draggable={false}
-                decoding="async"
-                unoptimized={item.image.endsWith(".svg")}
-                onError={() => setFailed(true)}
-                className="pointer-events-none absolute inset-0 block size-full select-none object-cover"
-              />
-            )}
+        {/* No portrait means a text-only badge: no avatar, no placeholder. */}
+        {item.image && (
+          <span
+            className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]"
+            style={{ boxShadow: "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)" }}
+          >
+            <span className="relative block size-full overflow-hidden rounded-full bg-muted">
+              <Silhouette />
+              {!failed && (
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  sizes="128px"
+                  draggable={false}
+                  decoding="async"
+                  unoptimized={item.image.endsWith(".svg")}
+                  onError={() => setFailed(true)}
+                  style={{ objectPosition: item.imagePosition }}
+                  className="pointer-events-none absolute inset-0 block size-full select-none object-cover"
+                />
+              )}
+            </span>
           </span>
-        </span>
-        <span className="mt-[0.55em] block w-full truncate text-center text-[1.08em] font-semibold leading-tight tracking-tight">
+        )}
+        <span
+          className={`block w-full truncate text-center text-[1.08em] font-semibold leading-tight tracking-tight ${
+            item.image ? "mt-[0.55em]" : "mt-[2.4em]"
+          }`}
+        >
           {badgeName}
         </span>
         <span className="mt-[0.15em] block w-full truncate text-center text-[0.8em] leading-snug text-muted-foreground">

@@ -126,10 +126,103 @@
 /* ---- hero ---------------------------------------------------------------- */
 
 .our-clinic__hero {
+  position: relative;
+  isolation: isolate;
+  padding-inline: var(--page-gutter);
+  overflow: hidden;
+  border-bottom: 1px solid var(--our-clinic-line);
+}
+
+.our-clinic__hero-inner {
+  position: relative;
+  z-index: 1;
   width: min(100%, 1160px);
   margin-inline: auto;
-  padding: clamp(3.5rem, 8vw, 6.5rem) var(--page-gutter) clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
   text-align: center;
+}
+
+/* Backdrop: a warm plaster-and-leaf photograph behind the headline. */
+.our-clinic__hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.our-clinic__hero-photo {
+  object-fit: cover;
+  object-position: 50% 45%;
+  opacity: 0.85;
+  filter: saturate(0.92) contrast(1.02);
+  transform:
+    translate3d(calc(var(--hero-x, 0) * -14px), calc(var(--hero-y, 0) * -10px), 0)
+    scale(1.06);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.our-clinic__hero-glow {
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(circle at 28% 32%, rgba(217, 167, 158, 0.45) 0%, transparent 55%),
+    radial-gradient(circle at 74% 70%, rgba(107, 34, 55, 0.18) 0%, transparent 52%);
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  animation: our-clinic-hero-drift 28s ease-in-out infinite alternate;
+}
+
+.our-clinic__hero-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 78% 72% at 50% 42%,
+      rgba(250, 246, 241, 0.9) 0%,
+      rgba(248, 243, 237, 0.76) 46%,
+      rgba(243, 238, 232, 0.28) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(247, 243, 239, 0.72) 0%,
+      rgba(243, 238, 232, 0.06) 55%,
+      rgba(243, 238, 232, 0.8) 100%
+    );
+}
+
+@keyframes our-clinic-hero-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.09);
+  }
+}
+
+/* Content rises in once, staggered. */
+.our-clinic__hero-inner > * {
+  animation: our-clinic-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.our-clinic__hero-inner > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.our-clinic__hero-inner > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.our-clinic__hero-inner > :nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+@keyframes our-clinic-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
 }
 
 .our-clinic__eyebrow {
@@ -187,7 +280,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  margin-top: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin: clamp(1.8rem, 3.5vw, 2.6rem) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .our-clinic__trust-pill {
@@ -203,10 +298,27 @@
   font-size: 0.75rem;
   font-weight: 550;
   box-shadow: 0 4px 14px -6px rgba(58, 21, 48, 0.08);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    background-color 0.3s var(--ease-out);
 }
 
 .our-clinic__trust-pill svg {
   color: var(--berry);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.our-clinic__trust-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(107, 34, 55, 0.28);
+  background: #fffdfb;
+  box-shadow: 0 12px 26px -14px rgba(58, 21, 48, 0.26);
+}
+
+.our-clinic__trust-pill:hover svg {
+  transform: rotate(-8deg) scale(1.1);
 }
 
 /* ===========================================================================
@@ -438,71 +550,6 @@
 }
 
 /* ===========================================================================
-   4. PATIENT STORIES (LUMINOUS 3D GLOBE)
-   =========================================================================== */
-
-.our-clinic__stories {
-  border-top: 1px solid var(--our-clinic-line);
-  background: 
-    radial-gradient(circle 500px at 50% 50%, rgba(217, 167, 158, 0.16) 0%, transparent 70%);
-}
-
-.our-clinic__globe {
-  background: transparent;
-}
-
-.our-clinic__globe header > p:first-of-type {
-  color: var(--berry);
-  letter-spacing: 0.22em;
-}
-
-.our-clinic__globe h2 {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  color: var(--dark-aubergine);
-  font-variation-settings: "opsz" 120, "SOFT" 40, "WONK" 0;
-}
-
-.our-clinic__globe h2 em {
-  font-style: italic;
-  font-weight: 350;
-  color: var(--berry);
-}
-
-.our-clinic__stories-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
-  border-radius: 999px;
-  background: var(--dark-aubergine);
-  color: #fffaf7;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  box-shadow: 0 10px 24px -12px rgba(58, 21, 48, 0.5);
-  transition:
-    background-color 0.25s var(--ease-out),
-    transform 0.25s var(--ease-out);
-}
-
-.our-clinic__stories-cta svg {
-  transition: transform 0.25s var(--ease-out);
-}
-
-.our-clinic__stories-cta:hover {
-  background: var(--berry);
-  transform: translateY(-1px);
-}
-
-.our-clinic__stories-cta:hover svg {
-  transform: translateX(2px);
-}
-
-/* ===========================================================================
    RESPONSIVE DESIGN (PHONES & TABLETS)
    =========================================================================== */
 
@@ -535,9 +582,9 @@
     display: none;
   }
 
-  .our-clinic__hero {
+  .our-clinic__hero-inner {
     padding-top: clamp(2.8rem, 10vw, 4rem);
-    padding-bottom: 1.5rem;
+    padding-bottom: 2rem;
   }
 
   .our-clinic__title {
@@ -576,8 +623,10 @@
 @media (prefers-reduced-motion: reduce) {
   .our-clinic__back,
   .our-clinic__back svg,
-  .our-clinic__stories-cta,
-  .our-clinic__stories-cta svg,
+  .our-clinic__hero-photo,
+  .our-clinic__hero-glow,
+  .our-clinic__trust-pill,
+  .our-clinic__trust-pill svg,
   .clinic-standards__card {
     transition: none !important;
     animation: none !important;

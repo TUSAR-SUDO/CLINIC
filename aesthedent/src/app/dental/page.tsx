@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import SpecialtyHeader from "@/components/specialty/SpecialtyHeader";
 import DentalHero from "@/components/dental/DentalHero";
 import TreatmentsGrid from "@/components/dental/TreatmentsGrid";
+import SpecialisationsIndex from "@/components/dental/SpecialisationsIndex";
 import HowItWorks from "@/components/dental/HowItWorks";
 import MeetDentists from "@/components/dental/MeetDentists";
 import OtherServices from "@/components/dental/OtherServices";
 import DentalFAQ from "@/components/dental/DentalFAQ";
 import DentalBottomCta from "@/components/dental/DentalBottomCta";
-import TestimonialSection from "@/components/site/TestimonialSection";
 import { CLINIC } from "@/lib/clinic";
 
 const title = "Dental Care | Comprehensive Smiles & Treatments | Aesthédent";
 const description =
-  "Explore dental check-ups, cleaning, fillings, root canal treatment, crowns and bridges, and teeth whitening at Aesthédent in Old Town, Bhubaneswar.";
+  "Dental care at Aesthédent in Old Town, Bhubaneswar — general dentistry, implants and surgery, root canal treatment, smile designing, braces, laser dentistry and 18 specialisations under one roof.";
 
 export const metadata: Metadata = {
   title,
@@ -86,11 +86,11 @@ export default function DentalPage() {
         <main id="main">
           <DentalHero />
           <TreatmentsGrid />
+          <SpecialisationsIndex />
           <HowItWorks />
           <MeetDentists />
           <OtherServices />
           <DentalFAQ />
-          <TestimonialSection service="dental" theme="light" />
           <DentalBottomCta />
         </main>
       </div>

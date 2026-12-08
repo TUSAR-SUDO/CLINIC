@@ -11,11 +11,11 @@ import "@/styles/site-loader.css";
 import "@/styles/lenis.css";
 import "@/styles/skin.css";
 import "@/styles/our-clinic.css";
+import "@/styles/clinic-content.css";
 import "@/styles/specialty.css";
 import "@/styles/specialty-mobile.css";
 import "@/styles/site-menu.css";
 import "@/styles/press.css";
-import "@/styles/testimonials.css";
 import "@/styles/type-system.css";
 import "@/styles/system.css";
 
@@ -23,7 +23,7 @@ const siteUrl = SITE_URL;
 
 const title = "Aesthédent — Dental, Skin, Hair & PMU in Old Town, Bhubaneswar";
 const description =
-  "Aesthédent is a multi-speciality aesthetic clinic in Old Town, Bhubaneswar, offering dental, skin, hair and PMU care. Book a visit with Dr. Manisha Mohanty and Dr. Shruti Rath.";
+  "Aesthédent is a multi-speciality aesthetic clinic in Old Town, Bhubaneswar, offering dental, skin, hair and PMU care. Book a visit with Dr. Manisha Mohanty and Dr. Shaswatee Panda.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -5,8 +5,8 @@
 ▲ Next.js 16.4.3 (Turbopack)
 - Local:         http://localhost:3000
 - Network:       http://192.168.29.39:3000
-✓ Ready in 1596ms
-✓ Running next.config.ts took 118ms
+✓ Ready in 1384ms
+✓ Running next.config.ts took 123ms
 Warning: Custom Cache-Control headers detected for the following routes:
   - /_next/static/:path*
 
@@ -14,431 +14,180 @@ Setting a custom Cache-Control header can break Next.js development behavior.
 - Cache Components enabled
 - Partial Prefetching enabled
 
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at SkinPage (src/app/skin/page.tsx:78:25)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at SkinPage (src/app/skin/page.tsx:78:25)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-○ Compiling / ...
- GET / 200 in 1048ms (next.js: 26ms, application-code: 1022ms)
- GET /skin 200 in 4.3s (next.js: 584ms, application-code: 3.8s)
- GET / 200 in 2.7s (next.js: 6ms, application-code: 2.7s)
- GET /skin 200 in 2.0s (next.js: 5ms, application-code: 2.0s)
- GET /pmu 200 in 1564ms (next.js: 29ms, application-code: 1536ms)
- GET /?cursor=2 200 in 1004ms (next.js: 4ms, application-code: 999ms)
- GET / 200 in 662ms (next.js: 8ms, application-code: 655ms)
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at PmuPage (src\app\pmu\page.tsx:85:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at PmuPage (src\app\pmu\page.tsx:85:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
- GET / 200 in 308ms (next.js: 2ms, application-code: 306ms)
- GET /?cursor=3 200 in 254ms (next.js: 3ms, application-code: 251ms)
- GET /?cursor=fresh 200 in 198ms (next.js: 2ms, application-code: 196ms)
-[browser] Uncaught TypeError: target?.closest is not a function
-    at CustomCursor.useEffect.onMove (src/components/hero/CustomCursor.tsx:38:28)
-    at <unknown> (<anonymous>:5:10)
-    at <unknown> (<anonymous>:18:3)
-  36 |       y.set(event.clientY);
-  37 |       const target = event.target as Element | null;
-> 38 |       const grow = target?.closest('[data-cursor="grow"], a, button');
-     |                            ^
-  39 |       rawScale.set(grow ? 2.35 : 1);
-  40 |     };
-  41 |
-⚠ Fast Refresh had to perform a full reload due to a runtime error.
-✓ Compiled in 137ms
-⚠ Fast Refresh had to perform a full reload due to a runtime error.
-⚠ Fast Refresh had to perform a full reload due to a runtime error.
- GET /pmu 200 in 1491ms (next.js: 3ms, application-code: 1487ms)
- GET /skin 200 in 1152ms (next.js: 5ms, application-code: 1147ms)
- GET /skin 200 in 1128ms (next.js: 1.9ms, application-code: 1126ms)
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at PmuPage (src\app\pmu\page.tsx:85:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at PmuPage (src\app\pmu\page.tsx:85:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
- GET / 200 in 195ms (next.js: 2ms, application-code: 193ms)
- GET /?cursortest=1 200 in 224ms (next.js: 1.3ms, application-code: 222ms)
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at SkinPage (src\app\skin\page.tsx:86:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at SkinPage (src\app\skin\page.tsx:86:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at SkinPage (src\app\skin\page.tsx:86:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at SkinPage (src\app\skin\page.tsx:86:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
- GET /dental 200 in 72ms (next.js: 18ms, application-code: 54ms)
- GET /skin 200 in 54ms (next.js: 2ms, application-code: 51ms)
- GET /pmu 200 in 51ms (next.js: 1.6ms, application-code: 49ms)
- GET /our-clinic 200 in 64ms (next.js: 12ms, application-code: 51ms)
- GET /our-clinic 200 in 318ms (next.js: 3ms, application-code: 315ms)
- GET /pmu 200 in 147ms (next.js: 1.7ms, application-code: 146ms)
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at PmuPage (src\app\pmu\page.tsx:85:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-    at PmuPage (src\app\pmu\page.tsx:85:9)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
-[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'theme')
-    at SpecialtyHeader (src/components/specialty/SpecialtyHeader.tsx:59:16)
-  57 |   });
-  58 |
-> 59 |   const dark = theme === "dark";
-     |                ^
-  60 |
-  61 |   useEffect(() => {
-  62 |     const media = window.matchMedia("(min-width: 1241px)");
- GET /our-clinic 200 in 254ms (next.js: 1.5ms, application-code: 252ms)
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/our-clini..." tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+        <SegmentViewNode type="page" pagePath="our-clinic...">
+          <SegmentTrieNode>
+          <OurClinicPage>
+            <div className="our-clinic">
+              <SpecialtyHeader>
+              <main id="main">
+                <section>
+                <section>
+                <section>
+                <section>
+                <ClinicStandards>
+                  <section className="clinic-sta..." aria-labelledby="clinic-sta...">
+                    <div className="clinic-sta...">
+                      <header>
+                      <div className="clinic-sta...">
+                        <motion.article className="clinic-sta..." initial={{opacity:0,y:20}} ...>
+                          <article className="clinic-sta..." style={{opacity:0, ...}} ...>
+                            <div>
+                            <div className="clinic-sta...">
+                              <h3>
+                              <p>
+                              <p className="clinic-standards__card-desc">
++                               ...neswar, so a single visit can cover more than one concern.
+-                               ...neswar, with the clinic team in one place.
+                            ...
+                        ...
+        ...
+      ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at p (<anonymous>)
+    at <unknown> (src/components/clinic/ClinicStandards.tsx:126:19)
+    at Array.map (<anonymous>)
+    at ClinicStandards (src/components/clinic/ClinicStandards.tsx:101:22)
+    at OurClinicPage (about://React/Prerender/C:%5CUsers%5Cmahak%5COneDrive%5CDesktop%5CCLINIC%5Caesthedent%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__0xcyuhy6ygj3e._.js?99:502:272)
+  124 |                   <h3 className="clinic-standards__card-title">{item.title}</h3>
+  125 |                   <p className="clinic-standards__card-subtitle">{item.subtitle}</p>
+> 126 |                   <p className="clinic-standards__card-desc">{item.description}</p>
+      |                   ^
+  127 |                 </div>
+  128 |
+  129 |                 <ul className="clinic-standards__card-list" aria-label="Key highlights">
+ GET /dental 200 in 2.2s (next.js: 453ms, application-code: 1721ms)
+ GET /our-clinic 200 in 939ms (next.js: 17ms, application-code: 923ms)
+ GET /our-clinic?check=content 200 in 505ms (next.js: 5ms, application-code: 501ms)
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/our-clinic" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+        <SegmentViewNode type="page" pagePath="our-clinic...">
+          <SegmentTrieNode>
+          <OurClinicPage>
+            <div className="our-clinic">
+              <SpecialtyHeader>
+              <main id="main">
+                <section>
+                <section>
+                <section>
+                <section>
+                <ClinicStandards>
+                  <section className="clinic-sta..." aria-labelledby="clinic-sta...">
+                    <div className="clinic-sta...">
+                      <header>
+                      <div className="clinic-sta...">
+                        <motion.article className="clinic-sta..." initial={{opacity:0,y:20}} ...>
+                          <article className="clinic-sta..." style={{opacity:0, ...}} ...>
+                            <div>
+                            <div className="clinic-sta...">
+                              <h3>
+                              <p>
+                              <p className="clinic-standards__card-desc">
++                               ...neswar, so a single visit can cover more than one concern.
+-                               ...neswar, with the clinic team in one place.
+                            ...
+                        ...
+        ...
+      ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at p (<anonymous>)
+    at <unknown> (src/components/clinic/ClinicStandards.tsx:126:19)
+    at Array.map (<anonymous>)
+    at ClinicStandards (src/components/clinic/ClinicStandards.tsx:101:22)
+    at OurClinicPage (src\app\our-clinic\page.tsx:147:9)
+  124 |                   <h3 className="clinic-standards__card-title">{item.title}</h3>
+  125 |                   <p className="clinic-standards__card-subtitle">{item.subtitle}</p>
+> 126 |                   <p className="clinic-standards__card-desc">{item.description}</p>
+      |                   ^
+  127 |                 </div>
+  128 |
+  129 |                 <ul className="clinic-standards__card-list" aria-label="Key highlights">
+ GET /our-clinic 200 in 279ms (next.js: 4ms, application-code: 275ms)
+ GET /our-clinic 200 in 252ms (next.js: 4ms, application-code: 249ms)
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectErrorBoundary router={{...}}>
+      <InnerLayoutRouter url="/our-clinic" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+        <SegmentViewNode type="page" pagePath="our-clinic...">
+          <SegmentTrieNode>
+          <OurClinicPage>
+            <div className="our-clinic">
+              <SpecialtyHeader>
+              <main id="main">
+                <section>
+                <section>
+                <section>
+                <section>
+                <ClinicStandards>
+                  <section className="clinic-sta..." aria-labelledby="clinic-sta...">
+                    <div className="clinic-sta...">
+                      <header>
+                      <div className="clinic-sta...">
+                        <motion.article className="clinic-sta..." initial={{opacity:0,y:20}} ...>
+                          <article className="clinic-sta..." style={{opacity:0, ...}} ...>
+                            <div>
+                            <div className="clinic-sta...">
+                              <h3>
+                              <p>
+                              <p className="clinic-standards__card-desc">
++                               ...neswar, so a single visit can cover more than one concern.
+-                               ...neswar, with the clinic team in one place.
+                            ...
+                        ...
+        ...
+      ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at p (<anonymous>)
+    at <unknown> (src/components/clinic/ClinicStandards.tsx:126:19)
+    at Array.map (<anonymous>)
+    at ClinicStandards (src/components/clinic/ClinicStandards.tsx:101:22)
+    at OurClinicPage (src\app\our-clinic\page.tsx:147:9)
+  124 |                   <h3 className="clinic-standards__card-title">{item.title}</h3>
+  125 |                   <p className="clinic-standards__card-subtitle">{item.subtitle}</p>
+> 126 |                   <p className="clinic-standards__card-desc">{item.description}</p>
+      |                   ^
+  127 |                 </div>
+  128 |
+  129 |                 <ul className="clinic-standards__card-list" aria-label="Key highlights">
+ GET /our-clinic?fresh=9 200 in 237ms (next.js: 3ms, application-code: 234ms)
