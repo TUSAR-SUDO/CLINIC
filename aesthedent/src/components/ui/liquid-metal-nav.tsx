@@ -18,19 +18,15 @@ export function LiquidMetalNav({
   className = "",
 }: LiquidMetalNavProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const [activeTab, setActiveTab] = useState(activeId);
+  const [selectedTab, setSelectedTab] = useState<string | null>(null);
+  const activeTab = selectedTab ?? activeId;
   const [ripples, setRipples] = useState<
     Array<{ x: number; y: number; id: number }>
   >([]);
   const shaderRef = useRef<HTMLDivElement>(null);
-  // biome-ignore lint/suspicious/noExplicitAny: External library without types
-  const shaderMount = useRef<any>(null);
+  const shaderMount = useRef<ShaderMount | null>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
   const rippleId = useRef(0);
-
-  useEffect(() => {
-    setActiveTab(activeId);
-  }, [activeId]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -68,9 +64,7 @@ export function LiquidMetalNav({
     const loadShader = async () => {
       try {
         if (shaderRef.current && isMounted) {
-          if (shaderMount.current?.destroy) {
-            shaderMount.current.destroy();
-          }
+          shaderMount.current?.dispose();
 
           shaderMount.current = new ShaderMount(
             shaderRef.current,
@@ -101,9 +95,9 @@ export function LiquidMetalNav({
 
     return () => {
       isMounted = false;
-      if (shaderMount.current?.destroy) {
+      if (shaderMount.current) {
         try {
-          shaderMount.current.destroy();
+          shaderMount.current.dispose();
         } catch {}
         shaderMount.current = null;
       }
@@ -148,7 +142,7 @@ export function LiquidMetalNav({
     }
 
     const serviceKey = item.label.toLowerCase();
-    setActiveTab(serviceKey);
+    setSelectedTab(serviceKey);
 
     // Notify listeners / panels
     if (["dental", "skin", "hair", "pmu"].includes(serviceKey)) {

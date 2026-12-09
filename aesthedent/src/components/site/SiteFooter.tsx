@@ -69,7 +69,7 @@ export default function SiteFooter() {
         className="site-footer"
         wordmark="AESTHÉDENT"
         brand="Aesthédent"
-        blurb="A multi-speciality aesthetic clinic in Old Town, Bhubaneswar — dental, skin, hair and PMU care under one roof."
+        blurb="A multi-speciality dental, skin, hair and PMU clinic on Lingaraj Temple Road, Old Town, Bhubaneswar — serving Samantarapur and the surrounding areas."
         tagline="The expertise you desire, the experience you deserve."
         columns={COLUMNS}
         actions={[

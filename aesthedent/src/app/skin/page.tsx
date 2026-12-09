@@ -8,78 +8,53 @@ import CrossLinks from "@/components/specialty/CrossLinks";
 import SpecialtyFaq from "@/components/specialty/SpecialtyFaq";
 import ClosingCta from "@/components/specialty/ClosingCta";
 import BookingDock from "@/components/specialty/BookingDock";
-import { CLINIC } from "@/lib/clinic";
-import { SKIN_TREATMENTS } from "@/lib/skin";
 import { SPECIALTIES } from "@/lib/specialty";
+import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata } from "@/lib/seo";
 
 const data = SPECIALTIES.skin;
 
-const title = "Skin Care | Treatments for Healthier, Clearer Skin | Aesthédent";
+const title = "Skin Clinic in Bhubaneswar";
 const description =
-  "Personalised skin care at Aesthédent in Old Town, Bhubaneswar. Explore acne care, pigmentation, anti-ageing, skin rejuvenation and medical facials with Dr. Manisha Mohanty and the clinic team.";
+  "Skin clinic in Old Town, Bhubaneswar for acne, pigmentation, anti-ageing and medical facials with Dr. Manisha Mohanty at Aesthédent. Call 96924 85602.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title,
   description,
-  alternates: { canonical: "/skin" },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: "Aesthédent",
-    title,
-    description,
-    url: "/skin",
-    images: [
-      {
-        url: "/images/hero/skin.webp",
-        width: 1295,
-        height: 1215,
-        alt: "Close-up portrait of healthy, luminous skin",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/images/hero/skin.webp"],
-  },
-};
+  path: "/skin",
+  ogAlt: "Skin care at Aesthédent in Old Town, Bhubaneswar",
+  keywords: [
+    "skin clinic Bhubaneswar",
+    "acne treatment Bhubaneswar",
+    "pigmentation treatment Bhubaneswar",
+    "anti-ageing treatment Bhubaneswar",
+    "medical facial Bhubaneswar",
+    "skin clinic Samantarapur",
+    "Aesthédent skin",
+  ],
+});
 
-const skinSchema = {
-  "@context": "https://schema.org",
-  "@type": ["MedicalClinic", "MedicalBusiness"],
-  name: "Aesthédent Skin Care",
-  description:
-    "Skin care at Aesthédent, a multi-speciality aesthetic clinic in Old Town, Bhubaneswar.",
-  telephone: CLINIC.phone.primaryHref.replace("tel:", ""),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${CLINIC.address.line1}, ${CLINIC.address.line2}`,
-    addressLocality: CLINIC.address.city,
-    addressRegion: CLINIC.address.state,
-    postalCode: CLINIC.address.postalCode,
-    addressCountry: CLINIC.address.country,
-  },
-  areaServed: { "@type": "City", name: CLINIC.address.city },
-  employee: CLINIC.doctors.map((doctor) => ({
-    "@type": "Person",
-    name: doctor.name,
-    description: doctor.credentials,
-  })),
-  availableService: SKIN_TREATMENTS.map((treatment) => ({
-    "@type": "MedicalProcedure",
-    name: treatment.name,
-    description: treatment.description,
-  })),
-};
+const BREADCRUMBS = [
+  { name: "Home", path: "/" },
+  { name: "Skin", path: "/skin" },
+] as const;
+
+const skinLd = graph([
+  carePageNode({
+    name: "Skin care",
+    description,
+    path: "/skin",
+    treatments: data.focus.map((item) => item.name),
+  }),
+  faqNode(data.faqs.map((faq) => ({ question: faq.question, answer: faq.answer }))),
+  breadcrumbNode(BREADCRUMBS),
+]);
 
 export default function SkinPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(skinSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(skinLd) }}
       />
       <div className="spec-page spec-page--skin" id="top">
         <SpecialtyHeader label={data.label} activeIndex={data.navIndex} theme={data.theme} />

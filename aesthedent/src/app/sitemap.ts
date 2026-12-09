@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_LAST_UPDATED } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
 const ROUTES = [
@@ -10,8 +11,12 @@ const ROUTES = [
   { path: "/our-clinic", changeFrequency: "monthly", priority: 0.8 },
 ] as const;
 
+/**
+ * A fixed date keeps the sitemap prerendered instead of regenerated per
+ * request. Bump SITE_LAST_UPDATED when page content changes.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = new Date(SITE_LAST_UPDATED);
 
   return ROUTES.map((route) => ({
     url: new URL(route.path, `${SITE_URL}/`).toString(),

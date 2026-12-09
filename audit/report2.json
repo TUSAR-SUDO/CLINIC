@@ -1,0 +1,806 @@
+{
+ "/": {
+  "d": {
+   "docH": 4799,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": "1",
+   "shot": "home-d.png",
+   "shotH": 4799,
+   "errs": [],
+   "bad": [],
+   "over": [
+    {
+     "el": "span.cursor__ring",
+     "x": -109,
+     "w": 19,
+     "text": ""
+    }
+   ],
+   "overCount": 1,
+   "noAlt": [],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 43,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Aesthédent — Dental, Skin, Hair & PMU in Old Town, Bhubaneswar",
+   "desc": "Aesthédent is a multi-speciality aesthetic clinic in Old Town, Bhubaneswar, offering dental, skin, hair and PMU care. Book a visit with Dr. Manisha Mohanty and Dr. Shaswatee Panda.",
+   "canonical": "http://localhost:3000/",
+   "ogImage": "http://localhost:3000/og.png",
+   "lang": "en-IN",
+   "scrollW": 1440,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "button\"Dental\" outline=solid/2px/rgb(0, 162, 255) shadow=none",
+    "button\"Skin\" outline=solid/2px/rgb(0, 162, 255) shadow=none"
+   ],
+   "perf": {
+    "kb": 973,
+    "byType": {
+     "link": 528,
+     "script": 315,
+     "iframe": 0,
+     "img": 43,
+     "fetch": 23,
+     "other": 35
+    },
+    "docKb": 29,
+    "domNodes": 1131,
+    "biggest": [
+     {
+      "n": "67ff7386ca3ee52c-s.p.3slq8sz4zhb1g.woff2",
+      "kb": 146
+     },
+     {
+      "n": "e368dbf2d3b24ea3-s.p.20jfceqj9zyw9.woff2",
+      "kb": 118
+     },
+     {
+      "n": "3gjfgdn2oppok.js",
+      "kb": 70
+     },
+     {
+      "n": "anatomy.webp",
+      "kb": 48
+     },
+     {
+      "n": "3dlr16gd2e1k7.js",
+      "kb": 45
+     }
+    ]
+   }
+  },
+  "m": {
+   "docH": 5076,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": "1",
+   "shot": "home-m.png",
+   "shotH": 5076,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 39,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Aesthédent — Dental, Skin, Hair & PMU in Old Town, Bhubaneswar",
+   "desc": "Aesthédent is a multi-speciality aesthetic clinic in Old Town, Bhubaneswar, offering dental, skin, hair and PMU care. Book a visit with Dr. Manisha Mohanty and Dr. Shaswatee Panda.",
+   "canonical": "http://localhost:3000/",
+   "ogImage": "http://localhost:3000/og.png",
+   "lang": "en-IN",
+   "scrollW": 390,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "button\"\" outline=solid/2px/rgb(58, 21, 48) shadow=rgba(42, 26, 20, 0.08) 0px 2px",
+    "button\"Dental\" outline=solid/2px/rgb(0, 162, 255) shadow=none"
+   ],
+   "perf": {
+    "kb": 49,
+    "byType": {
+     "link": 25,
+     "script": 0,
+     "iframe": 0,
+     "img": 0,
+     "fetch": 23
+    },
+    "docKb": 0,
+    "domNodes": 990,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fskin.webp",
+      "kb": 7
+     },
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fhair.webp",
+      "kb": 5
+     },
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fdental.we",
+      "kb": 4
+     },
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fskin.webp",
+      "kb": 4
+     },
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fpmu.webp&",
+      "kb": 4
+     }
+    ]
+   }
+  }
+ },
+ "/dental": {
+  "d": {
+   "docH": 4779,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "dental-d.png",
+   "shotH": 4779,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [
+    "/_next/image?url=%2Fimages%2Fhero%2Fskin.webp&w=256&q=84",
+    "/_next/image?url=%2Fimages%2Fhero%2Fhair.webp&w=256&q=84",
+    "/_next/image?url=%2Fimages%2Fhero%2Fpmu.webp&w=256&q=84"
+   ],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 38,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Dental Care | Comprehensive Smiles & Treatments | Aesthédent",
+   "desc": "Dental care at Aesthédent in Old Town, Bhubaneswar — general dentistry, implants and surgery, root canal treatment, smile designing, braces, laser dentistry and 18 specialisations under one roof.",
+   "canonical": "http://localhost:3000/dental",
+   "ogImage": "http://localhost:3000/images/hero/dental.webp",
+   "lang": "en-IN",
+   "scrollW": 1440,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Dental\" outline=solid/2px/rgb(0, 162, 255) shadow=none",
+    "a\"Skin\" outline=solid/2px/rgb(0, 162, 255) shadow=none"
+   ],
+   "perf": {
+    "kb": 105,
+    "byType": {
+     "link": 28,
+     "script": 0,
+     "iframe": 0,
+     "img": 27,
+     "fetch": 23
+    },
+    "docKb": 28,
+    "domNodes": 1029,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fdental.webp&w",
+      "kb": 28
+     },
+     {
+      "n": "image?url=%2Fimages%2Fdental%2Fvisit-detai",
+      "kb": 10
+     },
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fhair.webp&w=2",
+      "kb": 5
+     },
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fskin.webp&w=2",
+      "kb": 4
+     },
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fpmu.webp&w=25",
+      "kb": 4
+     }
+    ]
+   }
+  },
+  "m": {
+   "docH": 7969,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "dental-m.png",
+   "shotH": 7969,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [
+    "/_next/image?url=%2Fimages%2Fhero%2Fskin.webp&w=256&q=84",
+    "/_next/image?url=%2Fimages%2Fhero%2Fhair.webp&w=256&q=84",
+    "/_next/image?url=%2Fimages%2Fhero%2Fpmu.webp&w=256&q=84"
+   ],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 38,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Dental Care | Comprehensive Smiles & Treatments | Aesthédent",
+   "desc": "Dental care at Aesthédent in Old Town, Bhubaneswar — general dentistry, implants and surgery, root canal treatment, smile designing, braces, laser dentistry and 18 specialisations under one roof.",
+   "canonical": "http://localhost:3000/dental",
+   "ogImage": "http://localhost:3000/images/hero/dental.webp",
+   "lang": "en-IN",
+   "scrollW": 390,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "button\"Menu\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Home\" outline=solid/2px/rgb(58, 21, 48) shadow=none"
+   ],
+   "perf": {
+    "kb": 45,
+    "byType": {
+     "link": 21,
+     "script": 0,
+     "iframe": 0,
+     "img": 0,
+     "fetch": 23
+    },
+    "docKb": 0,
+    "domNodes": 1019,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fdental.webp&w",
+      "kb": 21
+     },
+     {
+      "n": "?_rsc=NZ6tusMIpUTnugfD",
+      "kb": 4
+     },
+     {
+      "n": "skin?_rsc=8pEOjktn0KLnHJMt",
+      "kb": 4
+     },
+     {
+      "n": "hair?_rsc=v3WnY55B3pXtQIbs",
+      "kb": 4
+     },
+     {
+      "n": "pmu?_rsc=QQ5rNvVfI6Dr2JnB",
+      "kb": 4
+     }
+    ]
+   }
+  }
+ },
+ "/skin": {
+  "d": {
+   "docH": 6149,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "skin-d.png",
+   "shotH": 6149,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 40,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Skin Care | Treatments for Healthier, Clearer Skin | Aesthédent",
+   "desc": "Personalised skin care at Aesthédent in Old Town, Bhubaneswar. Explore acne care, pigmentation, anti-ageing, skin rejuvenation and medical facials with Dr. Manisha Mohanty and the clinic team.",
+   "canonical": "http://localhost:3000/skin",
+   "ogImage": "http://localhost:3000/images/hero/skin.webp",
+   "lang": "en-IN",
+   "scrollW": 1440,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(164, 87, 106) shadow=none",
+    "a\"Dental\" outline=solid/2px/rgb(164, 87, 106) shadow=none",
+    "a\"Skin\" outline=solid/2px/rgb(164, 87, 106) shadow=none"
+   ],
+   "perf": {
+    "kb": 171,
+    "byType": {
+     "link": 25,
+     "script": 0,
+     "iframe": 0,
+     "img": 92,
+     "fetch": 22
+    },
+    "docKb": 32,
+    "domNodes": 1029,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fhair.webp",
+      "kb": 27
+     },
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fpmu.webp&",
+      "kb": 26
+     },
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fskin.webp&w=7",
+      "kb": 25
+     },
+     {
+      "n": "image?url=%2Fimages%2Fskin%2Ffocus-acne.we",
+      "kb": 21
+     },
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fdental.we",
+      "kb": 17
+     }
+    ]
+   }
+  },
+  "m": {
+   "docH": 6890,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "skin-m.png",
+   "shotH": 6890,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 40,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Skin Care | Treatments for Healthier, Clearer Skin | Aesthédent",
+   "desc": "Personalised skin care at Aesthédent in Old Town, Bhubaneswar. Explore acne care, pigmentation, anti-ageing, skin rejuvenation and medical facials with Dr. Manisha Mohanty and the clinic team.",
+   "canonical": "http://localhost:3000/skin",
+   "ogImage": "http://localhost:3000/images/hero/skin.webp",
+   "lang": "en-IN",
+   "scrollW": 390,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(164, 87, 106) shadow=none",
+    "button\"Menu\" outline=solid/2px/rgb(164, 87, 106) shadow=none",
+    "a\"Home\" outline=solid/2px/rgb(164, 87, 106) shadow=none"
+   ],
+   "perf": {
+    "kb": 42,
+    "byType": {
+     "link": 19,
+     "script": 0,
+     "iframe": 0,
+     "img": 0,
+     "fetch": 22
+    },
+    "docKb": 0,
+    "domNodes": 1017,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fskin.webp&w=6",
+      "kb": 19
+     },
+     {
+      "n": "?_rsc=3gpih47tH0KMLDAr",
+      "kb": 4
+     },
+     {
+      "n": "hair?_rsc=nPh1AzduzwAQB-1z",
+      "kb": 4
+     },
+     {
+      "n": "pmu?_rsc=dNCMTBVJhD9zXqdA",
+      "kb": 4
+     },
+     {
+      "n": "our-clinic?_rsc=AB6g-_jfmWwcJj1s",
+      "kb": 4
+     }
+    ]
+   }
+  }
+ },
+ "/hair": {
+  "d": {
+   "docH": 6126,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "hair-d.png",
+   "shotH": 6126,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 40,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Hair Care | Hair-Fall & Scalp Treatments | Aesthédent",
+   "desc": "Hair-fall care and scalp treatments at Aesthédent in Old Town, Bhubaneswar. Begin with a consultation and a plan explained clearly.",
+   "canonical": "http://localhost:3000/hair",
+   "ogImage": "http://localhost:3000/images/hero/hair.webp",
+   "lang": "en-IN",
+   "scrollW": 1440,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(216, 176, 142) shadow=none",
+    "a\"Dental\" outline=solid/2px/rgb(216, 176, 142) shadow=none",
+    "a\"Skin\" outline=solid/2px/rgb(216, 176, 142) shadow=none"
+   ],
+   "perf": {
+    "kb": 139,
+    "byType": {
+     "link": 42,
+     "script": 0,
+     "iframe": 0,
+     "img": 43,
+     "fetch": 23
+    },
+    "docKb": 31,
+    "domNodes": 1020,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fhair.webp&w=7",
+      "kb": 42
+     },
+     {
+      "n": "image?url=%2Fimages%2Fhair%2Ffocus-hair-fa",
+      "kb": 27
+     },
+     {
+      "n": "image?url=%2Fimages%2Fservices%2Fskin.webp",
+      "kb": 16
+     },
+     {
+      "n": "?_rsc=vagmGwDCRe0zDIWr",
+      "kb": 4
+     },
+     {
+      "n": "skin?_rsc=6a7xmsvAvn8quzuh",
+      "kb": 4
+     }
+    ]
+   }
+  },
+  "m": {
+   "docH": 6686,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "hair-m.png",
+   "shotH": 6686,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 40,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Hair Care | Hair-Fall & Scalp Treatments | Aesthédent",
+   "desc": "Hair-fall care and scalp treatments at Aesthédent in Old Town, Bhubaneswar. Begin with a consultation and a plan explained clearly.",
+   "canonical": "http://localhost:3000/hair",
+   "ogImage": "http://localhost:3000/images/hero/hair.webp",
+   "lang": "en-IN",
+   "scrollW": 390,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(216, 176, 142) shadow=none",
+    "button\"Menu\" outline=solid/2px/rgb(216, 176, 142) shadow=none",
+    "a\"Home\" outline=solid/2px/rgb(216, 176, 142) shadow=none"
+   ],
+   "perf": {
+    "kb": 56,
+    "byType": {
+     "link": 33,
+     "script": 0,
+     "iframe": 0,
+     "img": 0,
+     "fetch": 23
+    },
+    "docKb": 0,
+    "domNodes": 1008,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fhair.webp&w=6",
+      "kb": 33
+     },
+     {
+      "n": "?_rsc=vagmGwDCRe0zDIWr",
+      "kb": 4
+     },
+     {
+      "n": "skin?_rsc=6a7xmsvAvn8quzuh",
+      "kb": 4
+     },
+     {
+      "n": "our-clinic?_rsc=2Duod6gGh7J1DOYA",
+      "kb": 4
+     },
+     {
+      "n": "pmu?_rsc=FH8by6Zn7dJlLSmd",
+      "kb": 4
+     }
+    ]
+   }
+  }
+ },
+ "/pmu": {
+  "d": {
+   "docH": 6086,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "pmu-d.png",
+   "shotH": 6086,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [
+    "/_next/image?url=%2Fimages%2Fhero%2Fpmu.webp&w=640&q=82"
+   ],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 40,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "PMU | Brows, Lips & Eyeliner | Aesthédent",
+   "desc": "Permanent makeup at Aesthédent in Old Town, Bhubaneswar. Explore brows, lips and eyeliner, planned with you and drawn with restraint.",
+   "canonical": "http://localhost:3000/pmu",
+   "ogImage": "http://localhost:3000/images/hero/pmu.webp",
+   "lang": "en-IN",
+   "scrollW": 1440,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(158, 63, 91) shadow=none",
+    "a\"Dental\" outline=solid/2px/rgb(158, 63, 91) shadow=none",
+    "a\"Skin\" outline=solid/2px/rgb(158, 63, 91) shadow=none"
+   ],
+   "perf": {
+    "kb": 126,
+    "byType": {
+     "link": 45,
+     "script": 0,
+     "iframe": 0,
+     "img": 27,
+     "fetch": 23
+    },
+    "docKb": 31,
+    "domNodes": 1025,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fpmu.webp&w=75",
+      "kb": 45
+     },
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fpmu.webp&w=64",
+      "kb": 26
+     },
+     {
+      "n": "?_rsc=aYUsKFml7joK_QKt",
+      "kb": 4
+     },
+     {
+      "n": "hair?_rsc=5dsENcuYNEl-laoc",
+      "kb": 4
+     },
+     {
+      "n": "skin?_rsc=Z13PzkNTAwn6JQIl",
+      "kb": 4
+     }
+    ]
+   }
+  },
+  "m": {
+   "docH": 6788,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "pmu-m.png",
+   "shotH": 6788,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [
+    "/_next/image?url=%2Fimages%2Fhero%2Fpmu.webp&w=3840&q=82"
+   ],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 40,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "PMU | Brows, Lips & Eyeliner | Aesthédent",
+   "desc": "Permanent makeup at Aesthédent in Old Town, Bhubaneswar. Explore brows, lips and eyeliner, planned with you and drawn with restraint.",
+   "canonical": "http://localhost:3000/pmu",
+   "ogImage": "http://localhost:3000/images/hero/pmu.webp",
+   "lang": "en-IN",
+   "scrollW": 390,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(158, 63, 91) shadow=none",
+    "button\"Menu\" outline=solid/2px/rgb(158, 63, 91) shadow=none",
+    "a\"Home\" outline=solid/2px/rgb(158, 63, 91) shadow=none"
+   ],
+   "perf": {
+    "kb": 57,
+    "byType": {
+     "link": 33,
+     "script": 0,
+     "iframe": 0,
+     "img": 0,
+     "fetch": 23
+    },
+    "docKb": 0,
+    "domNodes": 1013,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Fpmu.webp&w=64",
+      "kb": 33
+     },
+     {
+      "n": "?_rsc=aYUsKFml7joK_QKt",
+      "kb": 4
+     },
+     {
+      "n": "hair?_rsc=5dsENcuYNEl-laoc",
+      "kb": 4
+     },
+     {
+      "n": "skin?_rsc=Z13PzkNTAwn6JQIl",
+      "kb": 4
+     },
+     {
+      "n": "our-clinic?_rsc=0vGg7y0B8EFmD0V7",
+      "kb": 4
+     }
+    ]
+   }
+  }
+ },
+ "/our-clinic": {
+  "d": {
+   "docH": 4904,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "our-clinic-d.png",
+   "shotH": 4904,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [
+    "/_next/image?url=%2Fimages%2Fdoctors%2Fdr-manisha.webp&w=128&q=75"
+   ],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 25,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Our Clinic & Members | Team & Standards | Aesthédent",
+   "desc": "Meet our doctors and aesthetic team at Aesthédent in Old Town, Bhubaneswar. Dental, skin, hair and PMU care under one roof.",
+   "canonical": "http://localhost:3000/our-clinic",
+   "ogImage": "http://localhost:3000/og.png",
+   "lang": "en-IN",
+   "scrollW": 1440,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Dental\" outline=solid/2px/rgb(0, 162, 255) shadow=none",
+    "a\"Skin\" outline=solid/2px/rgb(0, 162, 255) shadow=none"
+   ],
+   "perf": {
+    "kb": 86,
+    "byType": {
+     "link": 31,
+     "script": 0,
+     "iframe": 0,
+     "img": 3,
+     "fetch": 23
+    },
+    "docKb": 30,
+    "domNodes": 920,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Four-clinic-bg",
+      "kb": 31
+     },
+     {
+      "n": "skin?_rsc=kaCkpKm7MQCQQrWI",
+      "kb": 4
+     },
+     {
+      "n": "hair?_rsc=83l_OE8gJxmOaGhq",
+      "kb": 4
+     },
+     {
+      "n": "pmu?_rsc=WwV8nFH71qpVkln5",
+      "kb": 4
+     },
+     {
+      "n": "?_rsc=Whg7kMygMm5cx4Xe",
+      "kb": 4
+     }
+    ]
+   }
+  },
+  "m": {
+   "docH": 5434,
+   "intro": "seen",
+   "loaderOpacity": null,
+   "heroNavOpacity": null,
+   "shot": "our-clinic-m.png",
+   "shotH": 5434,
+   "errs": [],
+   "bad": [],
+   "over": [],
+   "overCount": 0,
+   "noAlt": [
+    "/_next/image?url=%2Fimages%2Fdoctors%2Fdr-manisha.webp&w=128&q=75"
+   ],
+   "h1s": 1,
+   "headingJump": null,
+   "links": 25,
+   "blankLinks": 0,
+   "newTabNoRel": 0,
+   "title": "Our Clinic & Members | Team & Standards | Aesthédent",
+   "desc": "Meet our doctors and aesthetic team at Aesthédent in Old Town, Bhubaneswar. Dental, skin, hair and PMU care under one roof.",
+   "canonical": "http://localhost:3000/our-clinic",
+   "ogImage": "http://localhost:3000/og.png",
+   "lang": "en-IN",
+   "scrollW": 390,
+   "focus": [
+    "a\"Skip to content\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "a\"Aesthédent ClinicDENTA\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "button\"Menu\" outline=solid/2px/rgb(58, 21, 48) shadow=none",
+    "button\"Manisha MohantyFounder\" outline=solid/2px/rgb(58, 21, 48) shadow=none"
+   ],
+   "perf": {
+    "kb": 29,
+    "byType": {
+     "link": 6,
+     "script": 0,
+     "iframe": 0,
+     "img": 0,
+     "fetch": 23
+    },
+    "docKb": 0,
+    "domNodes": 911,
+    "biggest": [
+     {
+      "n": "image?url=%2Fimages%2Fhero%2Four-clinic-bg",
+      "kb": 6
+     },
+     {
+      "n": "skin?_rsc=kaCkpKm7MQCQQrWI",
+      "kb": 4
+     },
+     {
+      "n": "hair?_rsc=83l_OE8gJxmOaGhq",
+      "kb": 4
+     },
+     {
+      "n": "pmu?_rsc=WwV8nFH71qpVkln5",
+      "kb": 4
+     },
+     {
+      "n": "?_rsc=Whg7kMygMm5cx4Xe",
+      "kb": 4
+     }
+    ]
+   }
+  }
+ }
+}

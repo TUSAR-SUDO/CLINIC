@@ -8,77 +8,52 @@ import CrossLinks from "@/components/specialty/CrossLinks";
 import SpecialtyFaq from "@/components/specialty/SpecialtyFaq";
 import ClosingCta from "@/components/specialty/ClosingCta";
 import BookingDock from "@/components/specialty/BookingDock";
-import { CLINIC } from "@/lib/clinic";
 import { SPECIALTIES } from "@/lib/specialty";
+import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata } from "@/lib/seo";
 
 const data = SPECIALTIES.hair;
 
-const title = "Hair Care | Hair-Fall & Scalp Treatments | Aesthédent";
+const title = "Hair Fall & Scalp Treatment in Bhubaneswar";
 const description =
-  "Hair-fall care and scalp treatments at Aesthédent in Old Town, Bhubaneswar. Begin with a consultation and a plan explained clearly.";
+  "Hair-fall and scalp care in Old Town, Bhubaneswar. A consultation-led plan at Aesthédent on Lingaraj Temple Road. Call 96924 85602.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title,
   description,
-  alternates: { canonical: "/hair" },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: "Aesthédent",
-    title,
-    description,
-    url: "/hair",
-    images: [
-      {
-        url: "/images/hero/hair.webp",
-        width: 1295,
-        height: 1215,
-        alt: "Editorial close-up of glossy dark hair at Aesthédent",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/images/hero/hair.webp"],
-  },
-};
+  path: "/hair",
+  ogAlt: "Hair-fall and scalp care at Aesthédent in Old Town, Bhubaneswar",
+  keywords: [
+    "hair fall treatment Bhubaneswar",
+    "hair loss clinic Bhubaneswar",
+    "scalp treatment Bhubaneswar",
+    "hair clinic Samantarapur",
+    "hair treatment near Lingaraj Temple",
+    "Aesthédent hair",
+  ],
+});
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": ["MedicalClinic", "MedicalBusiness"],
-  name: "Aesthédent Hair Care",
-  description:
-    "Hair-fall care and scalp treatments at Aesthédent, a multi-speciality aesthetic clinic in Old Town, Bhubaneswar.",
-  telephone: CLINIC.phone.primaryHref.replace("tel:", ""),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${CLINIC.address.line1}, ${CLINIC.address.line2}`,
-    addressLocality: CLINIC.address.city,
-    addressRegion: CLINIC.address.state,
-    postalCode: CLINIC.address.postalCode,
-    addressCountry: CLINIC.address.country,
-  },
-  areaServed: { "@type": "City", name: CLINIC.address.city },
-  employee: CLINIC.doctors.map((doctor) => ({
-    "@type": "Person",
-    name: doctor.name,
-    description: doctor.credentials,
-  })),
-  availableService: data.focus.map((item) => ({
-    "@type": "MedicalProcedure",
-    name: item.name,
-    description: item.description,
-  })),
-};
+const BREADCRUMBS = [
+  { name: "Home", path: "/" },
+  { name: "Hair", path: "/hair" },
+] as const;
+
+const hairLd = graph([
+  carePageNode({
+    name: "Hair and scalp care",
+    description,
+    path: "/hair",
+    treatments: data.focus.map((item) => item.name),
+  }),
+  faqNode(data.faqs.map((faq) => ({ question: faq.question, answer: faq.answer }))),
+  breadcrumbNode(BREADCRUMBS),
+]);
 
 export default function HairPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hairLd) }}
       />
       <div className="spec-page spec-page--hair" id="top">
         <SpecialtyHeader label={data.label} activeIndex={data.navIndex} theme={data.theme} />

@@ -7,17 +7,61 @@ import ClinicHeroBackdrop from "@/components/clinic/ClinicHeroBackdrop";
 import { BrandGlassReveal } from "@/components/ui/glass-icon-reveal";
 import { CLINIC } from "@/lib/clinic";
 import { CLINIC_TEAM } from "@/lib/team";
+import {
+  CLINIC_NODE_ID,
+  DOCTOR_NODE_IDS,
+  WEBSITE_NODE_ID,
+  breadcrumbNode,
+  graph,
+  pageMetadata,
+} from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Our Clinic & Members | Team & Standards | Aesthédent",
-  description:
-    "Meet our doctors and aesthetic team at Aesthédent in Old Town, Bhubaneswar. Dental, skin, hair and PMU care under one roof.",
-  alternates: { canonical: "/our-clinic" },
-};
+const title = "Our Clinic & Doctors — Dr. Manisha Mohanty";
+const description =
+  "Meet Dr. Manisha Mohanty (BDS, MPH Gold Medalist, FMC & FAD) and Dr. Shaswatee Panda at Aesthédent, Old Town, Bhubaneswar.";
+
+export const metadata: Metadata = pageMetadata({
+  title,
+  description,
+  path: "/our-clinic",
+  ogAlt: "The clinic and doctors at Aesthédent, Old Town, Bhubaneswar",
+  keywords: [
+    "Dr. Manisha Mohanty",
+    "Dr. Manisha Mohanty Bhubaneswar",
+    "Dr. Shaswatee Panda",
+    "dentist Bhubaneswar",
+    "aesthetic clinic Old Town Bhubaneswar",
+    "Aesthédent clinic",
+  ],
+});
+
+/** Ties the page to both Physician entities declared in the root layout. */
+const ourClinicLd = graph([
+  {
+    "@type": "AboutPage",
+    "@id": `${SITE_URL}/our-clinic#page`,
+    url: `${SITE_URL}/our-clinic`,
+    name: "Our clinic and doctors",
+    description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": WEBSITE_NODE_ID },
+    about: { "@id": CLINIC_NODE_ID },
+    mainEntity: DOCTOR_NODE_IDS.map((id) => ({ "@id": id })),
+  },
+  breadcrumbNode([
+    { name: "Home", path: "/" },
+    { name: "Our clinic", path: "/our-clinic" },
+  ]),
+]);
 
 export default function OurClinicPage() {
   return (
     <div className="our-clinic">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ourClinicLd) }}
+      />
       <SpecialtyHeader label="Our clinic" activeIndex={4} theme="light" />
 
       <main id="main">

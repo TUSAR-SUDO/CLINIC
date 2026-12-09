@@ -108,16 +108,15 @@ export default function HomeSections() {
         </div>
       </section>
 
-      <section className="home-visit" id="visit" aria-labelledby="home-visit-title">
+      <section className="home-visit" id="visit" aria-labelledby="home-visit-label">
         <div className="home-visit__inner">
           <div className="home-visit__copy">
             <Reveal>
-              <p className="home-visit__eyebrow">02 — Visit</p>
-              <h2 className="home-visit__title" id="home-visit-title">
-                Old Town,
-                <br />
-                <em>Bhubaneswar.</em>
-              </h2>
+              {/* The heading lives in the footer's Find-us block; repeating it
+                  here gave the home page two identical h2s. */}
+              <p className="home-visit__eyebrow" id="home-visit-label">
+                02 — Visit
+              </p>
               <p className="home-visit__lede">
                 Find us on Giani Zail Singh Road. Call ahead and we&rsquo;ll help
                 you find the right care.

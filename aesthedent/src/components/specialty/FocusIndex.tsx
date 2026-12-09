@@ -53,7 +53,7 @@ export default function FocusIndex({ data }: { data: SpecialtyContent }) {
                 >
                   <Image
                     src={current.image ?? data.heroImage}
-                    alt={current.imageAlt ?? ""}
+                    alt={current.imageAlt ?? data.heroAlt}
                     fill
                     sizes="(max-width: 980px) 100vw, 34vw"
                     className="spec-focus__preview-image"

@@ -1,0 +1,50 @@
+
+> aesthedent@0.1.0 build
+> next build
+
+▲ Next.js 16.4.3 (Turbopack)
+✓ Running next.config.ts took 122ms
+Warning: Custom Cache-Control headers detected for the following routes:
+  - /_next/static/:path*
+
+Setting a custom Cache-Control header can break Next.js development behavior.
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1244ms
+  Running TypeScript ...
+  Finished TypeScript in 4.1s ...
+  Collecting page data using 11 workers ...
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+  Generating static pages using 11 workers (0/11) ...
+  Generating static pages using 11 workers (2/11) 
+  Generating static pages using 11 workers (5/11) 
+  Generating static pages using 11 workers (8/11) 
+[seo] NEXT_PUBLIC_SITE_URL is not set. Canonical URLs, Open Graph URLs, sitemap.xml and robots.txt will point at http://localhost:3000.
+✓ Generating static pages using 11 workers (11/11) in 1374ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /dental
+├ ○ /hair
+├ ○ /icon.png
+├ ○ /our-clinic
+├ ○ /pmu
+├ ○ /robots.txt
+├ ○ /sitemap.xml
+└ ○ /skin
+
+
+○  (Static)  prerendered as static content
+

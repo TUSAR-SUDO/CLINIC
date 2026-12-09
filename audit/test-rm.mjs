@@ -1,0 +1,21 @@
+import { createRequire } from "node:module";
+import fs from "node:fs";
+const require = createRequire("C:/Users/mahak/OneDrive/Desktop/CLINIC/aesthedent/package.json");
+const puppeteer = require("puppeteer-core");
+const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--hide-scrollbars"] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1 });
+await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+await page.evaluateOnNewDocument(() => { try { sessionStorage.setItem("aesthedent:intro-seen", "1"); } catch (e) {} });
+await page.goto("http://127.0.0.1:3010/", { waitUntil: "networkidle2" });
+await sleep(2500);
+await page.screenshot({ path: "C:/Users/mahak/OneDrive/Desktop/CLINIC/audit/shots/test-rm-d.png", fullPage: true });
+const info = await page.evaluate(() => {
+  const hero = document.querySelector("#main > *");
+  const opac = [...document.querySelectorAll("[style*=opacity]")].slice(0, 12).map((e) => (e.className || e.tagName).toString().slice(0, 40) + " => " + getComputedStyle(e).opacity);
+  return { heroCls: hero?.className?.toString().slice(0, 80), opac };
+});
+console.log(JSON.stringify(info, null, 1));
+await browser.close();

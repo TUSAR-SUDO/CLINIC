@@ -1,0 +1,9 @@
+
+> aesthedent@0.1.0 start
+> next start -p 3022
+
+▲ Next.js 16.4.3
+- Local:         http://localhost:3022
+- Network:       http://192.168.29.39:3022
+✓ Ready in 360ms
+✓ Running next.config.ts took 87ms

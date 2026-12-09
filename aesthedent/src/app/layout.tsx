@@ -5,6 +5,13 @@ import SiteFooter from "@/components/site/SiteFooter";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import SiteLoaderProvider from "@/components/ui/site-loader";
 import { fraunces, geist } from "@/lib/fonts";
+import {
+  SITE_NAME,
+  clinicNode,
+  graph,
+  physicianNodes,
+  websiteNode,
+} from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import "@/styles/site-loader.css";
@@ -21,23 +28,63 @@ import "@/styles/system.css";
 
 const siteUrl = SITE_URL;
 
-const title = "Aesthédent — Dental, Skin, Hair & PMU in Old Town, Bhubaneswar";
-const description =
-  "Aesthédent is a multi-speciality aesthetic clinic in Old Town, Bhubaneswar, offering dental, skin, hair and PMU care. Book a visit with Dr. Manisha Mohanty and Dr. Shaswatee Panda.";
+const homeTitle = "Aesthédent — Dentist, Skin, Hair & PMU in Bhubaneswar";
+const homeDescription =
+  "Dental, skin, hair and PMU clinic on Lingaraj Temple Road, Old Town, Bhubaneswar, near Samantarapur. Book with Dr. Manisha Mohanty — call 96924 85602.";
+
+/** Name variants people actually type, including the unaccented spelling. */
+const KEYWORDS = [
+  "Aesthédent",
+  "Aesthedent",
+  "Aesthedent Clinic",
+  "Aesthedent Bhubaneswar",
+  "dental clinic Old Town Bhubaneswar",
+  "dentist Lingaraj Temple Road",
+  "dental clinic Samantarapur",
+  "skin clinic Bhubaneswar",
+  "acne and pigmentation treatment Bhubaneswar",
+  "hair fall treatment Bhubaneswar",
+  "permanent makeup Bhubaneswar",
+  "PMU brows lips eyeliner Bhubaneswar",
+  "Dr. Manisha Mohanty",
+  "Dr. Shaswatee Panda",
+  "multi speciality clinic Bhubaneswar",
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
-  description,
-  applicationName: "Aesthédent",
-  alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  title: {
+    default: homeTitle,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: homeDescription,
+  applicationName: SITE_NAME,
+  authors: [{ name: `${SITE_NAME} Clinic`, url: siteUrl }],
+  creator: `${SITE_NAME} Clinic`,
+  publisher: `${SITE_NAME} Clinic`,
+  category: "Dental and aesthetic clinic",
+  keywords: KEYWORDS,
+  alternates: {
+    canonical: "/",
+    languages: { "en-IN": "/", "x-default": "/" },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Aesthédent",
-    title,
-    description,
+    siteName: SITE_NAME,
+    title: homeTitle,
+    description: homeDescription,
     url: "/",
     images: [
       {
@@ -50,9 +97,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
+    title: homeTitle,
+    description: homeDescription,
     images: ["/og.png"],
+  },
+  formatDetection: { telephone: true, address: true, email: false },
+  other: {
+    "geo.region": "IN-OD",
+    "geo.placename": "Bhubaneswar",
   },
 };
 
@@ -63,6 +115,13 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+/**
+ * One entity graph for every page: the website, the clinic and both doctors.
+ * Each page then adds its own nodes (service page, breadcrumbs, FAQs) that
+ * reference these by @id, so search engines resolve one clinic, not six.
+ */
+const siteGraph = graph([websiteNode(), clinicNode(), ...physicianNodes()]);
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html
@@ -72,6 +131,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       suppressHydrationWarning
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }}
+        />
         {/* Marks repeat visits before first paint so the intro never replays. */}
         <Script id="intro-seen" strategy="beforeInteractive">
           {`try{if(sessionStorage.getItem("aesthedent:intro-seen")==="1"){document.documentElement.dataset.intro="seen";}}catch(e){}`}

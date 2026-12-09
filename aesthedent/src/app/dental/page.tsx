@@ -8,78 +8,60 @@ import MeetDentists from "@/components/dental/MeetDentists";
 import OtherServices from "@/components/dental/OtherServices";
 import DentalFAQ from "@/components/dental/DentalFAQ";
 import DentalBottomCta from "@/components/dental/DentalBottomCta";
-import { CLINIC } from "@/lib/clinic";
+import { DENTAL_FAQ_ITEMS } from "@/lib/dental-faq";
+import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata } from "@/lib/seo";
 
-const title = "Dental Care | Comprehensive Smiles & Treatments | Aesthédent";
+const title = "Dentist in Old Town, Bhubaneswar";
 const description =
-  "Dental care at Aesthédent in Old Town, Bhubaneswar — general dentistry, implants and surgery, root canal treatment, smile designing, braces, laser dentistry and 18 specialisations under one roof.";
+  "Dentist in Old Town, Bhubaneswar — check-ups, root canal, implants, braces and 18 dental specialisations at Aesthédent, Lingaraj Temple Road. Call 96924 85602.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title,
   description,
-  alternates: { canonical: "/dental" },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: "Aesthédent",
-    title,
-    description,
-    url: "/dental",
-    images: [
-      {
-        url: "/images/hero/dental.webp",
-        width: 1295,
-        height: 1215,
-        alt: "Patient with a bright, healthy smile at Aesthédent",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/images/hero/dental.webp"],
-  },
-};
-
-const dentalSchema = {
-  "@context": "https://schema.org",
-  "@type": ["Dentist", "MedicalBusiness"],
-  name: "Aesthédent Dental Care",
-  description:
-    "Comprehensive dental treatments including exams, root canal, teeth whitening, crowns, and smile design in Old Town, Bhubaneswar.",
-  telephone: CLINIC.phone.primaryHref.replace("tel:", ""),
-  areaServed: { "@type": "City", name: CLINIC.address.city },
-  employee: CLINIC.doctors.map((doctor) => ({
-    "@type": "Person",
-    name: doctor.name,
-    description: doctor.credentials,
-  })),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${CLINIC.address.line1}, ${CLINIC.address.line2}`,
-    addressLocality: CLINIC.address.city,
-    addressRegion: CLINIC.address.state,
-    postalCode: CLINIC.address.postalCode,
-    addressCountry: CLINIC.address.country,
-  },
-  medicalSpecialty: "Dentistry",
-  availableService: [
-    { "@type": "MedicalProcedure", name: "Check-ups & Exams" },
-    { "@type": "MedicalProcedure", name: "Scaling & Teeth Cleaning" },
-    { "@type": "MedicalProcedure", name: "Restorative Fillings" },
-    { "@type": "MedicalProcedure", name: "Root Canal Treatment" },
-    { "@type": "MedicalProcedure", name: "Crowns & Bridges" },
-    { "@type": "MedicalProcedure", name: "Teeth Whitening" },
+  path: "/dental",
+  ogAlt: "Dental care at Aesthédent in Old Town, Bhubaneswar",
+  keywords: [
+    "dentist Old Town Bhubaneswar",
+    "dental clinic near Lingaraj Temple",
+    "dentist Samantarapur",
+    "root canal Bhubaneswar",
+    "braces and smile design Bhubaneswar",
+    "teeth whitening Bhubaneswar",
+    "Aesthédent dental",
   ],
-};
+});
+
+const BREADCRUMBS = [
+  { name: "Home", path: "/" },
+  { name: "Dental", path: "/dental" },
+] as const;
+
+const dentalLd = graph([
+  carePageNode({
+    name: "Dental care",
+    description,
+    path: "/dental",
+    treatments: [
+      "Check-ups",
+      "Cleaning",
+      "Fillings",
+      "Root canal",
+      "Crowns and bridges",
+      "Teeth whitening",
+    ],
+  }),
+  faqNode(
+    DENTAL_FAQ_ITEMS.map((item) => ({ question: item.q, answer: item.a })),
+  ),
+  breadcrumbNode(BREADCRUMBS),
+]);
 
 export default function DentalPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(dentalSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(dentalLd) }}
       />
       <div className="dental-page-wrapper" id="top">
         <SpecialtyHeader label="Dental" activeIndex={0} theme="light" />
@@ -97,4 +79,3 @@ export default function DentalPage() {
     </>
   );
 }
-

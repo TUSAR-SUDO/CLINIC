@@ -19,9 +19,27 @@ import { scrollToSection } from "@/lib/smooth-scroll";
 import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 
 const COMPANIONS = [
-  { id: "skin", name: "Skin", img: "/images/hero/skin.webp", href: "/skin" },
-  { id: "hair", name: "Hair", img: "/images/hero/hair.webp", href: "/hair" },
-  { id: "pmu", name: "PMU", img: "/images/hero/pmu.webp", href: "/pmu" },
+  {
+    id: "skin",
+    name: "Skin",
+    img: "/images/hero/skin.webp",
+    href: "/skin",
+    alt: "Editorial portrait of a woman with luminous skin, representing skin care",
+  },
+  {
+    id: "hair",
+    name: "Hair",
+    img: "/images/hero/hair.webp",
+    href: "/hair",
+    alt: "Editorial close-up of glossy dark hair, representing hair care",
+  },
+  {
+    id: "pmu",
+    name: "PMU",
+    img: "/images/hero/pmu.webp",
+    href: "/pmu",
+    alt: "Editorial close-up of an eyebrow and eye, representing permanent makeup",
+  },
 ];
 
 const MotionLink = motion.create(Link);
@@ -229,7 +247,7 @@ export default function DentalHero() {
               >
                 <Image
                   src={item.img}
-                  alt=""
+                  alt={item.alt}
                   fill
                   className="dental-companion__img"
                   sizes="(max-width: 768px) 33vw, 10vw"

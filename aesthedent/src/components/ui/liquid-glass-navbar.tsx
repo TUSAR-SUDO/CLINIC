@@ -226,7 +226,56 @@ function initGL(canvas: HTMLCanvasElement) {
 function supportsRefraction() {
   if (typeof window === "undefined" || typeof CSS === "undefined") return false
   const ua = navigator.userAgent
-  return /Chrome\/|Chromium\/|Edg\//.test(ua) && !/Firefox\//.test(ua) && !!(CSS as any).supports?.("backdrop-filter", "url(#a)")
+  return (
+    /Chrome\/|Chromium\/|Edg\//.test(ua) &&
+    !/Firefox\//.test(ua) &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("backdrop-filter", "url(#a)")
+  )
+}
+
+type Capability = { shader: boolean; refract: boolean }
+
+const NO_CAPABILITY: Capability = { shader: false, refract: false }
+let cachedCapability: Capability | null = null
+
+/** Reads the water-shader capability once and caches the result. */
+function readCapability(): Capability {
+  if (cachedCapability) return cachedCapability
+  const shader = window.matchMedia(
+    "(min-width: 700px) and (hover: hover) and (pointer: fine)",
+  ).matches
+  cachedCapability = { shader, refract: shader && supportsRefraction() }
+  return cachedCapability
+}
+
+function getServerCapability(): Capability {
+  return NO_CAPABILITY
+}
+
+type WindowWithWebkitAudio = Window & {
+  webkitAudioContext?: typeof AudioContext
+}
+
+/** Short synthesized "plip" on tap. Kept outside the component so no impure
+ * call can run while React renders. */
+function plipInto(ctx: AudioContext) {
+  try {
+    const t = ctx.currentTime
+    const o = ctx.createOscillator()
+    const g = ctx.createGain()
+    o.type = "sine"
+    o.frequency.setValueAtTime(420 + Math.random() * 80, t)
+    o.frequency.exponentialRampToValueAtTime(1500, t + 0.07)
+    g.gain.setValueAtTime(0.0001, t)
+    g.gain.exponentialRampToValueAtTime(0.16, t + 0.008)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16)
+    o.connect(g).connect(ctx.destination)
+    o.start(t)
+    o.stop(t + 0.18)
+  } catch {
+    // Audio is a nicety; ignore anything the browser refuses to play.
+  }
 }
 
 export function LiquidNavbar({
@@ -249,12 +298,17 @@ export function LiquidNavbar({
   const iconRefs = React.useRef<(HTMLSpanElement | null)[]>([])
   const audio = React.useRef<AudioContext | null>(null)
   const st = React.useRef(makeState())
-  const [gl, setGl] = React.useState<"on" | "off">("on")
-  const [refract, setRefract] = React.useState(false)
+  const capability = React.useSyncExternalStore(
+    () => () => {},
+    readCapability,
+    getServerCapability,
+  )
   const [fx, setFx] = React.useState({ i: -1, n: 0 })
   const dark = tone === "dark" ? 1 : 0
   const darkRef = React.useRef(dark)
-  darkRef.current = dark
+  React.useEffect(() => {
+    darkRef.current = dark
+  }, [dark])
 
   /* ---- drawing ---- */
   const draw = React.useCallback(() => {
@@ -424,16 +478,18 @@ export function LiquidNavbar({
   React.useEffect(() => {
     // Phones get the CSS water pill instead of a per-frame WebGL shader.
     // The nav remains fully interactive and the active pill still springs.
-    const shaderAllowed = window.matchMedia(
-      "(min-width: 700px) and (hover: hover) and (pointer: fine)",
-    ).matches
-    setRefract(shaderAllowed && supportsRefraction())
     const s = st.current
     s.reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
     const cv = canvasRef.current
-    s.glc = shaderAllowed && cv ? initGL(cv) : null
-    if (!s.glc) setGl("off")
-    const lost = (e: Event) => { e.preventDefault(); s.glc = null; setGl("off") }
+    s.glc = capability.shader && cv ? initGL(cv) : null
+    // A one-way capability signal that only the stylesheets read, so it is
+    // written straight to the DOM instead of being held in state.
+    if (navRef.current) navRef.current.dataset.gl = s.glc ? "on" : "off"
+    const lost = (e: Event) => {
+      e.preventDefault()
+      s.glc = null
+      if (navRef.current) navRef.current.dataset.gl = "off"
+    }
     cv?.addEventListener("webglcontextlost", lost)
     const io = new IntersectionObserver(([e]) => { s.visible = e.isIntersecting; if (s.visible) loop() })
     if (navRef.current) io.observe(navRef.current)
@@ -446,11 +502,13 @@ export function LiquidNavbar({
       cancelAnimationFrame(s.raf)
       s.raf = 0
     }
-  }, [loop])
+  }, [loop, capability])
 
   React.useLayoutEffect(() => { measure() }, [measure, items.length, compact])
   const measureRef = React.useRef(measure)
-  measureRef.current = measure
+  React.useEffect(() => {
+    measureRef.current = measure
+  }, [measure])
   React.useEffect(() => {
     let lastW = -1
     const ro = new ResizeObserver(() => {
@@ -481,22 +539,11 @@ export function LiquidNavbar({
   }
   const plip = () => {
     if (!sound) return
-    try {
-      const AC = window.AudioContext || (window as any).webkitAudioContext
-      const ctx = (audio.current ||= new AC())
-      const t = ctx.currentTime
-      const o = ctx.createOscillator()
-      const g = ctx.createGain()
-      o.type = "sine"
-      o.frequency.setValueAtTime(420 + Math.random() * 80, t)
-      o.frequency.exponentialRampToValueAtTime(1500, t + 0.07)
-      g.gain.setValueAtTime(0.0001, t)
-      g.gain.exponentialRampToValueAtTime(0.16, t + 0.008)
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16)
-      o.connect(g).connect(ctx.destination)
-      o.start(t)
-      o.stop(t + 0.18)
-    } catch {}
+    const AC =
+      window.AudioContext ??
+      (window as WindowWithWebkitAudio).webkitAudioContext
+    if (!AC) return
+    plipInto((audio.current ||= new AC()))
   }
 
   const select = (i: number) => {
@@ -532,12 +579,11 @@ export function LiquidNavbar({
 
   return (
     <nav
-      ref={navRef as any}
+      ref={navRef}
       className={["nimbus-nav", className].filter(Boolean).join(" ")}
       data-tone={tone}
-      data-gl={gl}
       data-compact={compact === undefined ? undefined : String(compact)}
-      data-refract={refract ? "on" : "off"}
+      data-refract={capability.refract ? "on" : "off"}
       aria-label="Main"
       onKeyDown={onKeyDown}
       onPointerMove={onMove}
@@ -559,16 +605,12 @@ export function LiquidNavbar({
       {items.map((it, i) => {
         const kind = it.fx ?? "pop"
         const playing = fx.i === i && kind !== "none"
-        const props = {
-          ref: (el: HTMLElement | null) => { itemRefs.current[i] = el },
-          className: "nimbus-item",
-          "aria-current": i === current ? ("page" as const) : undefined,
-          onClick: (e: React.MouseEvent) => {
-            if (it.href?.startsWith("#")) {
-              e.preventDefault();
-            }
-            select(i);
-          },
+        const ariaCurrent = i === current ? ("page" as const) : undefined
+        const onItemClick = (e: React.MouseEvent) => {
+          if (it.href?.startsWith("#")) {
+            e.preventDefault()
+          }
+          select(i)
         }
         const content = (
           <>
@@ -581,9 +623,29 @@ export function LiquidNavbar({
           </>
         )
         return it.href ? (
-          <a key={it.label + i} {...(props as any)} href={it.href} aria-label={it.label}>{content}</a>
+          <a
+            key={it.label + i}
+            ref={(el) => { itemRefs.current[i] = el }}
+            className="nimbus-item"
+            aria-current={ariaCurrent}
+            onClick={onItemClick}
+            href={it.href}
+            aria-label={it.label}
+          >
+            {content}
+          </a>
         ) : (
-          <button key={it.label + i} {...(props as any)} type="button" aria-label={it.label}>{content}</button>
+          <button
+            key={it.label + i}
+            ref={(el) => { itemRefs.current[i] = el }}
+            className="nimbus-item"
+            aria-current={ariaCurrent}
+            onClick={onItemClick}
+            type="button"
+            aria-label={it.label}
+          >
+            {content}
+          </button>
         )
       })}
     </nav>

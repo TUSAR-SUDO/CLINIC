@@ -1,7 +1,7 @@
 /* Converts the clinic's skin concern photographs into the focus preview crops.
- * Run from aesthedent/: node scripts/build-focus-images.cjs
+ * Run from aesthedent/: node scripts/build-focus-images.mjs
  */
-const sharp = require("sharp");
+import sharp from "sharp";
 
 const jobs = [
   ["../assets/skin/acne care.png", "public/images/skin/focus-acne.webp"],
