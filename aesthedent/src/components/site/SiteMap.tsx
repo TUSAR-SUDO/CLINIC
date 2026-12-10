@@ -39,6 +39,7 @@ export default function SiteMap() {
             title={`Map showing ${CLINIC.name} at ${ADDRESS}`}
             src={EMBED_SRC}
             referrerPolicy="no-referrer-when-downgrade"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
             allowFullScreen
           />
         </div>

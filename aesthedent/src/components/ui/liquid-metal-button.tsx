@@ -443,7 +443,19 @@ export function LiquidMetalButton({
               ? {
                   href,
                   ...(target ? { target } : {}),
-                  ...(rel ? { rel } : {}),
+                  ...(target === "_blank"
+                    ? {
+                        rel: Array.from(
+                          new Set([
+                            ...(rel ? rel.split(/\s+/).filter(Boolean) : []),
+                            "noopener",
+                            "noreferrer",
+                          ]),
+                        ).join(" "),
+                      }
+                    : rel
+                      ? { rel }
+                      : {}),
                 }
               : { type: "button" as const })}
             onClick={handleClick}

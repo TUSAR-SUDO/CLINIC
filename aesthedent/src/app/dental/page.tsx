@@ -9,7 +9,7 @@ import OtherServices from "@/components/dental/OtherServices";
 import DentalFAQ from "@/components/dental/DentalFAQ";
 import DentalBottomCta from "@/components/dental/DentalBottomCta";
 import { DENTAL_FAQ_ITEMS } from "@/lib/dental-faq";
-import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata } from "@/lib/seo";
+import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata, serializeJsonLd } from "@/lib/seo";
 
 const title = "Dentist in Old Town, Bhubaneswar";
 const description =
@@ -61,7 +61,7 @@ export default function DentalPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(dentalLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(dentalLd) }}
       />
       <div className="dental-page-wrapper" id="top">
         <SpecialtyHeader label="Dental" activeIndex={0} theme="light" />

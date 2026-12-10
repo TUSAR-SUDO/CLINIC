@@ -9,7 +9,7 @@ import SpecialtyFaq from "@/components/specialty/SpecialtyFaq";
 import ClosingCta from "@/components/specialty/ClosingCta";
 import BookingDock from "@/components/specialty/BookingDock";
 import { SPECIALTIES } from "@/lib/specialty";
-import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata } from "@/lib/seo";
+import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata, serializeJsonLd } from "@/lib/seo";
 
 const data = SPECIALTIES.skin;
 
@@ -54,7 +54,7 @@ export default function SkinPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(skinLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(skinLd) }}
       />
       <div className="spec-page spec-page--skin" id="top">
         <SpecialtyHeader label={data.label} activeIndex={data.navIndex} theme={data.theme} />

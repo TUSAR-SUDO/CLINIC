@@ -295,3 +295,8 @@ export function carePageNode({
 export function graph(nodes: readonly unknown[]) {
   return { "@context": "https://schema.org", "@graph": nodes };
 }
+
+/** Escape `<` as `\u003c` so inline JSON-LD cannot prematurely close its script tag. */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

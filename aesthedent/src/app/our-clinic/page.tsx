@@ -14,6 +14,7 @@ import {
   breadcrumbNode,
   graph,
   pageMetadata,
+  serializeJsonLd,
 } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -60,7 +61,7 @@ export default function OurClinicPage() {
     <div className="our-clinic">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ourClinicLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(ourClinicLd) }}
       />
       <SpecialtyHeader label="Our clinic" activeIndex={4} theme="light" />
 

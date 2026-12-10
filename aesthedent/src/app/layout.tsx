@@ -10,6 +10,7 @@ import {
   clinicNode,
   graph,
   physicianNodes,
+  serializeJsonLd,
   websiteNode,
 } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -133,7 +134,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteGraph) }}
         />
         {/* Marks repeat visits before first paint so the intro never replays. */}
         <Script id="intro-seen" strategy="beforeInteractive">

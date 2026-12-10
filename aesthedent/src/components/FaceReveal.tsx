@@ -306,7 +306,9 @@ export default function FaceReveal({
         const xPct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
         const yPct = Math.round(((e.clientY - rect.top) / rect.height) * 100);
         setDebugClick({ x: xPct, y: yPct });
-        console.log(`[FaceReveal Debug] Click: x=${xPct}%, y=${yPct}%`);
+        if (process.env.NODE_ENV !== "production") {
+          console.log(`[FaceReveal Debug] Click: x=${xPct}%, y=${yPct}%`);
+        }
       }
     },
     [debug],
