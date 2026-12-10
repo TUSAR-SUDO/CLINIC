@@ -8,6 +8,7 @@ import Headline from "./Headline";
 import PanelsContainer from "./PanelsContainer";
 import MobileHeroCta from "./MobileHeroCta";
 import MobileServiceShowcase from "./MobileServiceShowcase";
+import ClinicSpotlight from "./ClinicSpotlight";
 import BotanicalForeground from "./BotanicalForeground";
 import DoctorsCard from "./DoctorsCard";
 import InfoPill from "./InfoPill";
@@ -25,6 +26,7 @@ export default function Hero() {
       <MobileHeroCta />
       <PanelsContainer />
       <MobileServiceShowcase />
+      <ClinicSpotlight />
       <BotanicalForeground />
 
       <motion.footer
