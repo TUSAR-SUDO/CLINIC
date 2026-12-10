@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import dynamic from "next/dynamic";
+import { useNearViewport } from "@/lib/use-near-viewport";
 
 const BrandGlassReveal = dynamic(
   () => import("@/components/ui/glass-icon-reveal").then((m) => m.BrandGlassReveal),
@@ -16,23 +17,7 @@ export default function BrandMarkTile({
   label: string;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    const node = hostRef.current;
-    if (!node) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setShouldLoad(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "320px 0px" },
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, []);
+  const shouldLoad = useNearViewport(hostRef, { rootMargin: "320px 0px" });
 
   return (
     <div ref={hostRef} className={className} style={{ position: "relative", overflow: "hidden" }}>

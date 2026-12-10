@@ -1,10 +1,14 @@
 "use client";
 
-import { liquidMetalFragmentShader, ShaderMount } from "@paper-design/shaders";
 import { motion } from "motion/react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { CLINIC } from "@/lib/clinic";
+
+type ShaderMountInstance = {
+  dispose?: () => void;
+  setSpeed?: (speed: number) => void;
+};
 
 export interface LiquidMetalNavProps {
   activeId?: string;
@@ -24,7 +28,7 @@ export function LiquidMetalNav({
     Array<{ x: number; y: number; id: number }>
   >([]);
   const shaderRef = useRef<HTMLDivElement>(null);
-  const shaderMount = useRef<ShaderMount | null>(null);
+  const shaderMount = useRef<ShaderMountInstance | null>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
   const rippleId = useRef(0);
 
@@ -63,8 +67,11 @@ export function LiquidMetalNav({
 
     const loadShader = async () => {
       try {
+        const { liquidMetalFragmentShader, ShaderMount } = await import(
+          "@paper-design/shaders"
+        );
         if (shaderRef.current && isMounted) {
-          shaderMount.current?.dispose();
+          shaderMount.current?.dispose?.();
 
           shaderMount.current = new ShaderMount(
             shaderRef.current,
@@ -97,7 +104,7 @@ export function LiquidMetalNav({
       isMounted = false;
       if (shaderMount.current) {
         try {
-          shaderMount.current.dispose();
+          shaderMount.current.dispose?.();
         } catch {}
         shaderMount.current = null;
       }

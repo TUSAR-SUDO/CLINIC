@@ -1,6 +1,5 @@
 "use client";
 
-import { liquidMetalFragmentShader, ShaderMount } from "@paper-design/shaders";
 import { Sparkles, ArrowRight } from "lucide-react";
 import type React from "react";
 import {
@@ -10,6 +9,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { useNearViewport } from "@/lib/use-near-viewport";
 
 type ShaderMountInstance = {
   dispose?: () => void;
@@ -77,6 +77,13 @@ export function LiquidMetalButton({
     getShaderPreference,
     getServerShaderPreference,
   );
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const hasEnteredViewport = useNearViewport(wrapRef, {
+    rootMargin: "160px 0px",
+    once: true,
+    enabled: shaderEnabled,
+  });
+  const [shaderReady, setShaderReady] = useState(false);
   const [ripples, setRipples] = useState<
     Array<{ x: number; y: number; id: number }>
   >([]);
@@ -154,12 +161,17 @@ export function LiquidMetalButton({
   }, []);
 
   useEffect(() => {
-    if (!shaderEnabled) return;
+    if (!shaderEnabled || !hasEnteredViewport) return;
 
     let isMounted = true;
+    let idleId: number | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
     const loadShader = async () => {
       try {
+        const { liquidMetalFragmentShader, ShaderMount } = await import(
+          "@paper-design/shaders"
+        );
         if (shaderRef.current && isMounted) {
           if (shaderMount.current?.dispose) {
             shaderMount.current.dispose();
@@ -185,16 +197,33 @@ export function LiquidMetalButton({
             undefined,
             0.6,
           );
+          setShaderReady(true);
         }
       } catch (error) {
         console.error("[LiquidMetalButton] Failed to load shader:", error);
       }
     };
 
-    loadShader();
+    const scheduleLoad = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(() => void loadShader(), { timeout: 220 });
+      } else {
+        timeoutId = globalThis.setTimeout(() => void loadShader(), 90);
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(scheduleLoad);
 
     return () => {
       isMounted = false;
+      window.cancelAnimationFrame(rafId);
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== null) {
+        globalThis.clearTimeout(timeoutId);
+      }
+      setShaderReady(false);
       if (shaderMount.current?.dispose) {
         try {
           shaderMount.current.dispose();
@@ -202,7 +231,7 @@ export function LiquidMetalButton({
         shaderMount.current = null;
       }
     };
-  }, [shaderEnabled]);
+  }, [shaderEnabled, hasEnteredViewport]);
 
   const handleMouseEnter = () => {
     setIsHovered(true);
@@ -264,6 +293,7 @@ export function LiquidMetalButton({
 
   return (
     <div
+      ref={wrapRef}
       className={`relative inline-block ${className}`}
       style={fullWidth ? { width: "100%" } : undefined}
     >
@@ -425,9 +455,10 @@ export function LiquidMetalButton({
                   width: shaderWidth,
                   maxWidth: shaderWidth,
                   height: `${dimensions.shaderHeight}px`,
-                  background: shaderEnabled
-                    ? "transparent"
-                    : "linear-gradient(135deg, #f7ead9 0%, #a97f63 20%, #3a1530 48%, #cba588 76%, #f8ecdd 100%)",
+                  background:
+                    shaderEnabled && shaderReady
+                      ? "transparent"
+                      : "linear-gradient(135deg, #f7ead9 0%, #a97f63 20%, #3a1530 48%, #cba588 76%, #f8ecdd 100%)",
                   transition: "width 0.4s ease, height 0.4s ease",
                 }}
               />

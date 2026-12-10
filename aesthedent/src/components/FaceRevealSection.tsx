@@ -1,4 +1,4 @@
-import FaceReveal from "./FaceReveal";
+import FaceRevealLazy from "./FaceRevealLazy";
 import { Reveal } from "@/components/motion/Reveal";
 
 export default function FaceRevealSection() {
@@ -39,7 +39,7 @@ export default function FaceRevealSection() {
 
         {/* Image / face side */}
         <Reveal className="fr-section__image-col" delay={0.12} y={18}>
-          <FaceReveal />
+          <FaceRevealLazy />
         </Reveal>
       </div>
     </section>

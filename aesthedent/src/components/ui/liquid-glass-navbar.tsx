@@ -481,21 +481,56 @@ export function LiquidNavbar({
     const s = st.current
     s.reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
     const cv = canvasRef.current
-    s.glc = capability.shader && cv ? initGL(cv) : null
-    // A one-way capability signal that only the stylesheets read, so it is
-    // written straight to the DOM instead of being held in state.
-    if (navRef.current) navRef.current.dataset.gl = s.glc ? "on" : "off"
+    if (navRef.current && !navRef.current.dataset.gl) navRef.current.dataset.gl = "off"
+
+    let glInitialized = false
+    let idleId: number | null = null
+    let timeoutId: ReturnType<typeof setTimeout> | null = null
+    let rafId = 0
+
+    const bootGL = () => {
+      if (glInitialized || !capability.shader || !cv) return
+      if (!navRef.current || navRef.current.offsetWidth === 0) return
+      glInitialized = true
+      s.glc = initGL(cv)
+      navRef.current.dataset.gl = s.glc ? "on" : "off"
+      if (s.glc && s.visible) loop()
+    }
+
+    const scheduleBootGL = () => {
+      if (glInitialized || !capability.shader) return
+      rafId = requestAnimationFrame(() => {
+        if (typeof window.requestIdleCallback === "function") {
+          idleId = window.requestIdleCallback(bootGL, { timeout: 240 })
+        } else {
+          timeoutId = globalThis.setTimeout(bootGL, 60)
+        }
+      })
+    }
+
     const lost = (e: Event) => {
       e.preventDefault()
       s.glc = null
       if (navRef.current) navRef.current.dataset.gl = "off"
     }
     cv?.addEventListener("webglcontextlost", lost)
-    const io = new IntersectionObserver(([e]) => { s.visible = e.isIntersecting; if (s.visible) loop() })
+    const io = new IntersectionObserver(([e]) => {
+      s.visible = e.isIntersecting
+      if (s.visible) {
+        if (!glInitialized) scheduleBootGL()
+        else loop()
+      }
+    })
     if (navRef.current) io.observe(navRef.current)
-    const vis = () => { s.visible = document.visibilityState === "visible"; if (s.visible) loop() }
+    const vis = () => {
+      s.visible = document.visibilityState === "visible"
+      if (s.visible && glInitialized) loop()
+    }
     document.addEventListener("visibilitychange", vis)
     return () => {
+      cancelAnimationFrame(rafId)
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId)
+      if (timeoutId !== null) globalThis.clearTimeout(timeoutId)
       cv?.removeEventListener("webglcontextlost", lost)
       io.disconnect()
       document.removeEventListener("visibilitychange", vis)

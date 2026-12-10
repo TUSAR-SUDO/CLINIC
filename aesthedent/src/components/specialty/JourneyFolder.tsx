@@ -1,8 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { Phone } from "lucide-react";
-import GlassFolder, { type FolderFile } from "@/components/ui/glass-folder";
+import type { FolderFile } from "@/components/ui/glass-folder";
+import { useNearViewport } from "@/lib/use-near-viewport";
+
+const GlassFolder = dynamic(
+  () => import("@/components/ui/glass-folder"),
+  {
+    ssr: false,
+    loading: () => <div className="spec-folder__placeholder" aria-hidden="true" />,
+  },
+);
 import { MaskedLine, Reveal } from "@/components/motion/Reveal";
 import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { CLINIC } from "@/lib/clinic";
@@ -11,6 +21,7 @@ import type { SpecialtyContent } from "@/lib/specialty";
 
 export default function JourneyFolder({ data }: { data: SpecialtyContent }) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const shouldLoadFolder = useNearViewport(frameRef, { rootMargin: "450px 0px" });
   const [width, setWidth] = useState(360);
   const [open, setOpen] = useState(false);
 
@@ -101,22 +112,26 @@ export default function JourneyFolder({ data }: { data: SpecialtyContent }) {
 
         <div className="spec-folder__object">
           <div className="spec-folder__frame" ref={frameRef}>
-            <GlassFolder
-              label={data.id === "hair" ? "Your hair plan" : "Your PMU plan"}
-              meta="3 pages"
-              tone={data.theme}
-              art={data.folderArt}
-              seed={data.id === "hair" ? 11 : 19}
-              files={[...data.folderFiles]}
-              action="more"
-              menu={menu}
-              open={open}
-              onOpenChange={setOpen}
-              onFileSelect={handleFileSelect}
-              width={width}
-              appear
-              appearDelay={100}
-            />
+            {shouldLoadFolder ? (
+              <GlassFolder
+                label={data.id === "hair" ? "Your hair plan" : "Your PMU plan"}
+                meta="3 pages"
+                tone={data.theme}
+                art={data.folderArt}
+                seed={data.id === "hair" ? 11 : 19}
+                files={[...data.folderFiles]}
+                action="more"
+                menu={menu}
+                open={open}
+                onOpenChange={setOpen}
+                onFileSelect={handleFileSelect}
+                width={width}
+                appear
+                appearDelay={100}
+              />
+            ) : (
+              <div className="spec-folder__placeholder" aria-hidden="true" />
+            )}
           </div>
           <p className="spec-folder__hint">
             <span className="spec-folder__hint-rule" aria-hidden="true" />

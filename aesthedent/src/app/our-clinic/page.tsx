@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Sparkles, HeartHandshake, UserRound, MapPin } from "lucide-react";
 import SpecialtyHeader from "@/components/specialty/SpecialtyHeader";
-import TeamLanyardRail from "@/components/ui/team-lanyard-rail";
+import TeamRailLazy from "@/components/clinic/TeamRailLazy";
 import ClinicStandards from "@/components/clinic/ClinicStandards";
 import ClinicHeroBackdrop from "@/components/clinic/ClinicHeroBackdrop";
 import BrandMarkTile from "@/components/clinic/BrandMarkTile";
@@ -176,7 +176,7 @@ export default function OurClinicPage() {
             </p>
           </div>
 
-          <TeamLanyardRail
+          <TeamRailLazy
             items={CLINIC_TEAM}
             className="our-clinic__rail"
             caption="Hover or swipe the rail, pull a badge, or flip it to read more."
