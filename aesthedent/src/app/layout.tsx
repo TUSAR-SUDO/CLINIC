@@ -136,9 +136,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteGraph) }}
         />
-        {/* Marks repeat visits before first paint so the intro never replays. */}
+        {/* Marks repeat visits before first paint and failsafe-reveals if client JS stalls. */}
         <Script id="intro-seen" strategy="beforeInteractive">
-          {`try{if(sessionStorage.getItem("aesthedent:intro-seen")==="1"){document.documentElement.dataset.intro="seen";}}catch(e){}`}
+          {`try{if(sessionStorage.getItem("aesthedent:intro-seen")==="1"){document.documentElement.dataset.intro="seen";}else{setTimeout(function(){if(!window.__adIntroBooted){document.documentElement.dataset.intro="seen";try{sessionStorage.setItem("aesthedent:intro-seen","1");}catch(e){}}},3200);}}catch(e){}`}
         </Script>
         <noscript>
           <style>{`

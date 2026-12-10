@@ -7,7 +7,10 @@ import { CLINIC } from "@/lib/clinic";
 import { cn } from "@/lib/utils";
 
 const BrandGlassReveal = dynamic(
-  () => import("@/components/ui/glass-icon-reveal").then((m) => m.BrandGlassReveal),
+  () =>
+    import("@/components/ui/glass-icon-reveal")
+      .then((m) => m.BrandGlassReveal)
+      .catch(() => () => null),
   { ssr: false },
 );
 
@@ -108,6 +111,7 @@ export function SiteLoaderProvider({ children }: SiteLoaderProviderProps) {
   }, [handleReveal]);
 
   React.useEffect(() => {
+    (window as Window & { __adIntroBooted?: boolean }).__adIntroBooted = true;
     if (seenIntro || isOurClinic) return;
 
     if (reduceMotion) {
