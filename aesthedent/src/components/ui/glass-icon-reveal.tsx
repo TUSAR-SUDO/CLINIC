@@ -101,6 +101,7 @@ const BOX = 0.75; // share of the texture the logo fills (the rest is room for t
 interface LogoData {
   canvas: HTMLCanvasElement;
   sdf: Float32Array;
+  sdfSize: number;
 }
 
 function loadImage(src: string) {
@@ -242,18 +243,57 @@ function edt1d(grid: Float64Array, offset: number, stride: number, f: Float64Arr
   }
 }
 
+function decodePrecomputedSdf(sdfImg: HTMLImageElement): { sdf: Float32Array; sdfSize: number } {
+  const sdfSize = sdfImg.naturalWidth || 256;
+  const sc = document.createElement("canvas");
+  sc.width = sc.height = sdfSize;
+  const ctx = sc.getContext("2d")!;
+  ctx.drawImage(sdfImg, 0, 0);
+  const px = ctx.getImageData(0, 0, sdfSize, sdfSize).data;
+  const n = sdfSize * sdfSize;
+  const sdf = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const q16 = (px[i * 4] << 8) | px[i * 4 + 1];
+    sdf[i] = q16 / 65535 - 0.5;
+  }
+  return { sdf, sdfSize };
+}
+
+function fitToBox512(source: CanvasImageSource, sw: number, sh: number) {
+  const colSize = 512;
+  const out = document.createElement("canvas");
+  out.width = out.height = colSize;
+  const oc = out.getContext("2d")!;
+  oc.imageSmoothingQuality = "high";
+  const box = colSize * BOX;
+  const scale = box / Math.max(sw, sh);
+  const w = sw * scale;
+  const h = sh * scale;
+  // Matches alpha-cropped vertical alignment (y0=2 on 512 source) cleanly without scanning pixels
+  oc.drawImage(source, (colSize - w) / 2, (colSize - h) / 2 + 0.375, w, h);
+  return out;
+}
+
 // One SDF per logo for the whole page: building it takes ~100 ms, remounts and twins reuse it.
 const logoCache = new Map<string, Promise<LogoData>>();
 
-function loadLogo(logo: string) {
-  let job = logoCache.get(logo);
+function loadLogo(logo: string, precomputedSdfSrc?: string) {
+  const cacheKey = precomputedSdfSrc ? `${logo}|${precomputedSdfSrc}` : logo;
+  let job = logoCache.get(cacheKey);
   if (!job) {
-    job = loadImage(logoUrl(logo)).then((img) => {
-      const canvas = fitToTexture(img, img.naturalWidth || TEX, img.naturalHeight || TEX);
-      return { canvas, sdf: buildSdf(canvas) };
-    });
-    logoCache.set(logo, job);
-    job.catch(() => logoCache.delete(logo));
+    if (precomputedSdfSrc && !isMarkup(logo)) {
+      job = Promise.all([loadImage(logo), loadImage(precomputedSdfSrc)]).then(([img, sdfImg]) => ({
+        canvas: fitToBox512(img, img.naturalWidth || 512, img.naturalHeight || 512),
+        ...decodePrecomputedSdf(sdfImg),
+      }));
+    } else {
+      job = loadImage(logoUrl(logo)).then((img) => {
+        const canvas = fitToTexture(img, img.naturalWidth || TEX, img.naturalHeight || TEX);
+        return { canvas, sdf: buildSdf(canvas), sdfSize: TEX };
+      });
+    }
+    logoCache.set(cacheKey, job);
+    job.catch(() => logoCache.delete(cacheKey));
   }
   return job;
 }
@@ -590,6 +630,7 @@ function createRenderer(canvas: HTMLCanvasElement) {
   gl.uniform1i(U.uSdf, 0);
   gl.uniform1i(U.uCol, 1);
   let hasLogo = false;
+  let colSize = TEX;
 
   const params = (filter: number) => {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
@@ -602,9 +643,10 @@ function createRenderer(canvas: HTMLCanvasElement) {
     gl!.activeTexture(gl!.TEXTURE0);
     gl!.bindTexture(gl!.TEXTURE_2D, sdfTex);
     gl!.pixelStorei(gl!.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.R16F, TEX, TEX, 0, gl!.RED, gl!.FLOAT, logo.sdf);
+    gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.R16F, logo.sdfSize, logo.sdfSize, 0, gl!.RED, gl!.FLOAT, logo.sdf);
     params(gl!.LINEAR);
 
+    colSize = logo.canvas.width || TEX;
     gl!.activeTexture(gl!.TEXTURE1);
     gl!.bindTexture(gl!.TEXTURE_2D, colTex);
     gl!.pixelStorei(gl!.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -620,7 +662,7 @@ function createRenderer(canvas: HTMLCanvasElement) {
     gl!.viewport(0, 0, w, h);
     gl!.uniform2f(U.uCenter, w / 2, h / 2);
     gl!.uniform1f(U.uTile, tilePx);
-    gl!.uniform1f(U.uTexSize, TEX);
+    gl!.uniform1f(U.uTexSize, colSize);
     gl!.uniform1f(U.uBoxFrac, BOX);
     for (const k in fr) {
       const v = fr[k as keyof Frame];
@@ -807,6 +849,8 @@ export interface GlassIconRevealProps extends Omit<React.HTMLAttributes<HTMLDivE
   tuning?: Partial<GlassTuning>;
   /** Accessible name of the logo */
   label?: string;
+  /** Optional precomputed RG-encoded SDF PNG to bypass runtime CPU distance transform */
+  precomputedSdfSrc?: string;
   /** Called when the reveal animation completes (when loop is false) */
   onComplete?: () => void;
 }
@@ -830,6 +874,7 @@ export function GlassIconReveal({
   time,
   tuning,
   label = "Logo",
+  precomputedSdfSrc,
   onComplete,
   className,
   style,
@@ -877,7 +922,7 @@ export function GlassIconReveal({
 
   React.useEffect(() => {
     let cancelled = false;
-    loadLogo(logo).then(
+    loadLogo(logo, precomputedSdfSrc).then(
       (data) => {
         if (cancelled) return;
         engineRef.current?.setLogo(data);
@@ -892,7 +937,7 @@ export function GlassIconReveal({
     return () => {
       cancelled = true;
     };
-  }, [logo, loop]);
+  }, [logo, precomputedSdfSrc, loop]);
 
   const fallbackUrl = React.useMemo(() => (fallback ? logoUrl(logo) : ""), [fallback, logo]);
 
@@ -1120,6 +1165,7 @@ function startEngine(
  * Aesthédent preset
  * ------------------------------------------------------------------ */
 export const BRAND_MARK_SRC = "/images/logo/aesthedent-mark.png";
+export const BRAND_MARK_SDF_SRC = "/images/logo/aesthedent-mark-sdf.png";
 
 export type BrandGlassRevealProps = Omit<GlassIconRevealProps, "logo" | "label"> & {
   label?: string;
@@ -1130,6 +1176,7 @@ export function BrandGlassReveal({ tuning, label = "Aesthédent", ...props }: Br
   return (
     <GlassIconReveal
       logo={BRAND_MARK_SRC}
+      precomputedSdfSrc={BRAND_MARK_SDF_SRC}
       label={label}
       look="light"
       background="#f3eee8"

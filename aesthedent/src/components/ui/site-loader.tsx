@@ -1,9 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { BrandGlassReveal } from "@/components/ui/glass-icon-reveal";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { CLINIC } from "@/lib/clinic";
 import { cn } from "@/lib/utils";
+
+const BrandGlassReveal = dynamic(
+  () => import("@/components/ui/glass-icon-reveal").then((m) => m.BrandGlassReveal),
+  { ssr: false },
+);
 
 interface SiteLoaderContextType {
   isRevealed: boolean;
@@ -19,29 +25,29 @@ const SiteLoaderContext = React.createContext<SiteLoaderContextType>({
 
 export const useSiteLoader = () => React.useContext(SiteLoaderContext);
 
-/**
- * The intro is a first-visit moment, not a page transition.
- *
- * The provider sits in the root layout, so every full page load (hard link,
- * refresh, back/forward restore) mounts it again. A session flag makes it play
- * once; afterwards the loader is skipped and the site renders straight away.
- *
- * The flag is read through useSyncExternalStore: the server snapshot is always
- * "not seen", so hydration matches the server HTML, and the client re-renders
- * with the real value a moment later.
- */
 const INTRO_KEY = "aesthedent:intro-seen";
+/** Intro animation ~2.0s + 0.45s fade-out keeps total duration <= 2.5s */
+const INTRO_FALLBACK_MS = 2050;
+const INTRO_FADE_MS = 480;
+
+let bootSeenIntro: boolean | null = null;
 
 const readIntro = () => {
-  try {
-    return window.sessionStorage.getItem(INTRO_KEY) === "1";
-  } catch {
-    return false;
+  if (typeof window === "undefined") return false;
+  if (bootSeenIntro === null) {
+    try {
+      bootSeenIntro = window.sessionStorage.getItem(INTRO_KEY) === "1";
+    } catch {
+      bootSeenIntro = false;
+    }
   }
+  return bootSeenIntro;
 };
 
 const readIntroOnServer = () => false;
-
+const readHydrated = () => true;
+const readReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const subscribeIntro = () => () => {};
 
 const rememberIntro = () => {
@@ -57,17 +63,31 @@ export interface SiteLoaderProviderProps {
 }
 
 export function SiteLoaderProvider({ children }: SiteLoaderProviderProps) {
+  const pathname = usePathname();
+  const isOurClinic = pathname === "/our-clinic";
+
   const seenIntro = React.useSyncExternalStore(
     subscribeIntro,
     readIntro,
-    readIntroOnServer
+    readIntroOnServer,
+  );
+  const hydrated = React.useSyncExternalStore(
+    subscribeIntro,
+    readHydrated,
+    readIntroOnServer,
+  );
+  const reduceMotion = React.useSyncExternalStore(
+    subscribeIntro,
+    readReducedMotion,
+    readIntroOnServer,
   );
   const [isRevealed, setIsRevealed] = React.useState(false);
   const [isLoaded, setIsLoaded] = React.useState(false);
 
-  // Derived, so a repeat visit never needs to touch state to skip the intro.
-  const revealed = isRevealed || seenIntro;
-  const loaded = isLoaded || seenIntro;
+  // Repeat visits and /our-clinic reveal immediately and skip intro WebGL chunk loading.
+  const revealed = isRevealed || seenIntro || isOurClinic || reduceMotion;
+  const loaded = isLoaded || seenIntro || isOurClinic || reduceMotion;
+  const shouldLoadCanvas = hydrated && !seenIntro && !isOurClinic && !reduceMotion;
 
   const hasTriggeredRef = React.useRef(false);
 
@@ -77,12 +97,10 @@ export function SiteLoaderProvider({ children }: SiteLoaderProviderProps) {
     rememberIntro();
     setIsRevealed(true);
 
-    // After the fade-out / reveal transition ends, unmount the loader completely
-    setTimeout(() => {
+    window.setTimeout(() => {
       setIsLoaded(true);
-      // Marks this document so any later render keeps the loader hidden.
       document.documentElement.dataset.intro = "seen";
-    }, 850);
+    }, INTRO_FADE_MS);
   }, []);
 
   const handleSkip = React.useCallback(() => {
@@ -90,43 +108,59 @@ export function SiteLoaderProvider({ children }: SiteLoaderProviderProps) {
   }, [handleReveal]);
 
   React.useEffect(() => {
-    // Seen already this session: no timers, no scroll lock, no intro.
-    if (seenIntro) return;
+    if (seenIntro || isOurClinic) return;
 
-    // Respect user's reduced-motion preference
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      handleReveal();
+    if (reduceMotion) {
+      rememberIntro();
       return;
     }
 
-    // Safety fallback: if WebGL or texture takes longer, reveal anyway after 3.6s
-    const fallbackTimer = setTimeout(() => {
+    // Safety cap: total intro reveal <= ~2.5s even on slower devices
+    const fallbackTimer = window.setTimeout(() => {
       handleReveal();
-    }, 3600);
+    }, INTRO_FALLBACK_MS);
 
-    // Keyboard listener: Escape key skips intro
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
+      if (e.key === "Escape" || e.key === " " || e.key === "Enter" || e.key === "ArrowDown" || e.key === "PageDown") {
         handleReveal();
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
 
-    // Lock scroll while intro is playing
+    const handleWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) > 6) handleReveal();
+    };
+
+    let touchStartY: number | null = null;
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0]?.clientY ?? null;
+    };
+    const handleTouchMove = (e: TouchEvent) => {
+      if (touchStartY === null) return;
+      const dy = Math.abs((e.touches[0]?.clientY ?? touchStartY) - touchStartY);
+      if (dy > 12) handleReveal();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+
     const prevOverflow = document.body.style.overflow;
     const prevTouchAction = document.body.style.touchAction;
     document.body.style.overflow = "hidden";
     document.body.style.touchAction = "none";
 
     return () => {
-      clearTimeout(fallbackTimer);
+      window.clearTimeout(fallbackTimer);
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
       document.body.style.overflow = prevOverflow;
       document.body.style.touchAction = prevTouchAction;
     };
-  }, [handleReveal, seenIntro]);
+  }, [handleReveal, seenIntro, isOurClinic, reduceMotion]);
 
-  // Restore scroll when revealed
   React.useEffect(() => {
     if (revealed) {
       document.body.style.overflow = "";
@@ -140,22 +174,14 @@ export function SiteLoaderProvider({ children }: SiteLoaderProviderProps) {
       isLoaded: loaded,
       skipIntro: handleSkip,
     }),
-    [revealed, loaded, handleSkip]
+    [revealed, loaded, handleSkip],
   );
 
   return (
     <SiteLoaderContext.Provider value={value}>
-      {/* The main site content wrapper */}
-      <div
-        className={cn(
-          "site-content-root",
-          !revealed ? "site-content-root--hidden" : "site-content-root--revealed"
-        )}
-      >
-        {children}
-      </div>
+      {/* Hero renders directly underneath the translucent loader curtain cleanly */}
+      <div className="site-content-root">{children}</div>
 
-      {/* The Fullscreen Logo Reveal Loading Screen (in initial HTML to prevent flash of site) */}
       {!loaded && (
         <aside
           className={cn("site-loader", revealed && "site-loader--revealing")}
@@ -164,7 +190,6 @@ export function SiteLoaderProvider({ children }: SiteLoaderProviderProps) {
           aria-label="Welcome to Aesthédent"
           onClick={handleSkip}
         >
-          {/* Top Skip Button */}
           <button
             type="button"
             onClick={(e) => {
@@ -178,32 +203,29 @@ export function SiteLoaderProvider({ children }: SiteLoaderProviderProps) {
             <kbd aria-hidden="true">Esc</kbd>
           </button>
 
-          {/* Center Stage: 21st dev Glass Icon Reveal */}
           <div className="site-loader__inner">
             <div className="site-loader__stage" onClick={(e) => e.stopPropagation()}>
-              <BrandGlassReveal
-                loop={false}
-                speed={1.15}
-                tileSize={280}
-                tuning={{ present: 1.4, startZoom: 2.1 }}
-                onComplete={handleReveal}
-                className="site-loader__canvas"
-                label={`${CLINIC.name} logo reveal`}
-              />
+              {shouldLoadCanvas && (
+                <BrandGlassReveal
+                  loop={false}
+                  speed={1.55}
+                  tileSize={280}
+                  tuning={{ present: 2.0, startZoom: 2.1 }}
+                  onComplete={handleReveal}
+                  className="site-loader__canvas"
+                  label={`${CLINIC.name} logo reveal`}
+                />
+              )}
             </div>
 
-            {/* Brand Typography */}
             <div className="site-loader__brand">
               <span className="site-loader__wordmark">{CLINIC.name}</span>
-              <span className="site-loader__tagline">
-                Dental · Skin · Hair · PMU
-              </span>
+              <span className="site-loader__tagline">Dental · Skin · Hair · PMU</span>
             </div>
           </div>
 
-          {/* Subtle click hint */}
           <div className="site-loader__hint" aria-hidden="true">
-            Tap anywhere to enter
+            Tap or scroll to enter
           </div>
         </aside>
       )}

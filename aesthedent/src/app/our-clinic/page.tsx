@@ -4,7 +4,7 @@ import SpecialtyHeader from "@/components/specialty/SpecialtyHeader";
 import TeamLanyardRail from "@/components/ui/team-lanyard-rail";
 import ClinicStandards from "@/components/clinic/ClinicStandards";
 import ClinicHeroBackdrop from "@/components/clinic/ClinicHeroBackdrop";
-import { BrandGlassReveal } from "@/components/ui/glass-icon-reveal";
+import BrandMarkTile from "@/components/clinic/BrandMarkTile";
 import { CLINIC } from "@/lib/clinic";
 import { CLINIC_TEAM } from "@/lib/team";
 import {
@@ -144,7 +144,7 @@ export default function OurClinicPage() {
 
         {/* Brand reveal: the mark inside a clear glass tile */}
         <section className="our-clinic__mark" aria-labelledby="our-clinic-mark-title">
-          <BrandGlassReveal className="our-clinic__mark-tile" label={`${CLINIC.name} mark`} />
+          <BrandMarkTile className="our-clinic__mark-tile" label={`${CLINIC.name} mark`} />
           <div className="our-clinic__mark-copy">
             <p className="our-clinic__kicker">The mark</p>
             <h2 className="our-clinic__h2" id="our-clinic-mark-title">
