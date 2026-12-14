@@ -889,12 +889,12 @@
 @media (max-width: 699px) {
   .hc-hero {
     min-height: auto;
-    margin-top: -4.2rem;
-    padding-top: 4.2rem;
+    margin-top: -3.9rem;
+    padding-top: 3.9rem;
   }
 
   .hc-wedge {
-    top: 42%;
+    top: 40%;
     left: -6%;
     right: -6%;
     bottom: -4%;
@@ -902,7 +902,7 @@
   }
 
   .hc-header__inner {
-    padding: 0.72rem 1.15rem;
+    padding: 0.56rem 1.05rem;
   }
 
   .hc-brand__tag,
@@ -911,18 +911,18 @@
   }
 
   .hc-brand__mark {
-    width: 1.65rem;
-    height: 1.65rem;
+    width: 1.55rem;
+    height: 1.55rem;
   }
 
   .hc-brand__name {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
   }
 
   .hc-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.9rem;
-    padding: 0.45rem 1.15rem 0;
+    gap: 0.45rem;
+    padding: 0.25rem 1.05rem 0;
   }
 
   .hc-copy {
@@ -930,90 +930,98 @@
   }
 
   .hc-headline {
-    margin-top: 0.65rem;
-    font-size: clamp(2.15rem, 10.2vw, 2.75rem);
-    line-height: 0.96;
+    margin-top: 0.4rem;
+    font-size: clamp(1.85rem, 8.6vw, 2.3rem);
+    line-height: 0.98;
   }
 
   .hc-lede {
-    margin-top: 0.85rem;
-    font-size: 0.9rem;
-    line-height: 1.5;
+    margin-top: 0.5rem;
+    font-size: 0.83rem;
+    line-height: 1.42;
   }
 
   .hc-actions {
-    gap: 0.75rem 1rem;
-    margin-top: 1.05rem;
+    flex-wrap: nowrap;
+    gap: 0.65rem 0.8rem;
+    margin-top: 0.65rem;
   }
 
   .hc-btn--primary {
-    min-height: 2.75rem;
-    padding: 0 1.2rem;
-    font-size: 0.82rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .hc-btn--ghost {
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .hc-proof {
-    margin-top: 0.95rem;
-    padding: 0.42rem 0.75rem 0.42rem 0.42rem;
+    margin-top: 0.65rem;
+    padding: 0.34rem 0.65rem 0.34rem 0.36rem;
+    gap: 0.5rem;
     max-width: 100%;
   }
 
   .hc-proof__avatar {
-    width: 1.85rem;
-    height: 1.85rem;
+    width: 1.6rem;
+    height: 1.6rem;
   }
 
   .hc-proof__title {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
   }
 
   .hc-proof__meta {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
   }
 
   .hc-stage {
-    min-height: 390px;
-    padding-top: 1.85rem;
-    margin-top: 0.15rem;
+    min-height: clamp(265px, 37svh, 330px);
+    padding-top: 0.25rem;
+    margin-top: 0;
   }
 
   .hc-stage__halo {
-    width: 245px;
-    margin-left: -122.5px;
-    bottom: 2%;
+    width: 215px;
+    margin-left: -107.5px;
+    bottom: 0;
   }
 
   .hc-portrait {
-    height: 345px;
+    height: clamp(255px, 36svh, 320px);
   }
 
   .hc-float-card {
-    max-width: 158px;
-    padding: 0.45rem 0.62rem;
-    border-radius: 0.8rem;
+    max-width: 134px;
+    padding: 0.35rem 0.48rem;
+    border-radius: 0.7rem;
   }
 
   .hc-float-card--top {
-    top: 0.15rem;
+    top: 2%;
     right: 0;
-    max-width: 158px;
-    padding: 0.45rem 0.62rem;
+    max-width: 134px;
+    padding: 0.35rem 0.48rem;
   }
 
   .hc-float-card--mid {
     top: auto;
-    bottom: 14%;
+    bottom: 4%;
     left: 0;
-    max-width: 158px;
-    padding: 0.45rem 0.62rem;
+    max-width: 136px;
+    padding: 0.35rem 0.48rem;
   }
 
   .hc-float-card__main {
-    font-size: 0.8rem;
+    font-size: 0.74rem;
   }
 
   .hc-float-card__sub {
-    font-size: 0.62rem;
+    font-size: 0.58rem;
   }
 
   .hc-services {
@@ -1023,6 +1031,12 @@
   .hc-services__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .hc-actions {
+    flex-wrap: wrap;
   }
 }
 

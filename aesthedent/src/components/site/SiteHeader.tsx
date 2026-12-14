@@ -31,6 +31,7 @@ const HEADER_LINKS = [
 const SPECIALTY_PATHS = new Set(["/dental", "/skin", "/hair", "/pmu"]);
 
 export default function SiteHeader({
+  label,
   theme = "light",
   showProgress = false,
   onHashNavigate,
@@ -141,7 +142,7 @@ export default function SiteHeader({
         />
       )}
 
-      <SiteMenu open={menuOpen} onClose={closeMenu} items={CLINIC.nav} />
+      <SiteMenu open={menuOpen} onClose={closeMenu} items={CLINIC.nav} activeLabel={label} />
     </header>
   );
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Phone, X } from "lucide-react";
 import Logo from "@/components/hero/Logo";
 import { CLINIC } from "@/lib/clinic";
@@ -25,6 +25,7 @@ interface SiteMenuProps {
 const EASE = [0.16, 1, 0.3, 1] as const;
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const emptySubscribe = () => () => {};
 
 /**
  * The single mobile menu used by every header.
@@ -41,6 +42,7 @@ export default function SiteMenu({
   activeLabel,
 }: SiteMenuProps) {
   const reduceMotion = useReducedMotion();
+  const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
@@ -119,28 +121,43 @@ export default function SiteMenu({
     };
   }, [open, onClose]);
 
-  // Unmount on close rather than relying on an exit animation: a lingering
-  // opacity-0 node would still swallow every tap on the page underneath.
-  if (!open || typeof document === "undefined") return null;
+  if (!isClient) return null;
 
   return createPortal(
-    <motion.div
-      className="site-menu"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Site menu"
-      id="site-menu"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: reduceMotion ? 0.12 : 0.2, ease: EASE }}
-    >
-      <motion.div
-        ref={panelRef}
-        className="site-menu__panel"
-        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduceMotion ? 0.12 : 0.34, ease: EASE }}
-      >
+    <AnimatePresence>
+      {open ? (
+        <motion.div
+          key="site-menu-curtain"
+          className="site-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+          id="site-menu"
+          initial={
+            reduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+          }
+          animate={
+            reduceMotion
+              ? { opacity: 1 }
+              : { opacity: 1, clipPath: "inset(0 0 0% 0)" }
+          }
+          exit={
+            reduceMotion
+              ? { opacity: 0 }
+              : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+          }
+          transition={{ duration: reduceMotion ? 0.14 : 0.42, ease: EASE }}
+        >
+          <motion.div
+            ref={panelRef}
+            className="site-menu__panel"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -20, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.985 }}
+            transition={{ duration: reduceMotion ? 0.12 : 0.36, ease: EASE }}
+          >
             <div className="site-menu__head">
               <Logo href="/" onClick={onClose} className="site-menu__brand" />
               <button
@@ -205,12 +222,12 @@ export default function SiteMenu({
                   <motion.div
                     key={`${item.label}-${item.href}`}
                     variants={{
-                      hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 },
+                      hidden: reduceMotion ? { opacity: 0 } : { opacity: 0, x: -16 },
                       visible: {
                         opacity: 1,
-                        y: 0,
+                        x: 0,
                         transition: {
-                          duration: reduceMotion ? 0.12 : 0.5,
+                          duration: reduceMotion ? 0.12 : 0.42,
                           ease: EASE,
                         },
                       },
@@ -222,7 +239,12 @@ export default function SiteMenu({
               })}
             </motion.nav>
 
-            <div className="site-menu__foot">
+            <motion.div
+              className="site-menu__foot"
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduceMotion ? 0.12 : 0.36, delay: reduceMotion ? 0 : 0.22, ease: EASE }}
+            >
               <div className="site-menu__meta">
                 <span>
                   {CLINIC.address.line1}, {CLINIC.address.line2}
@@ -252,9 +274,11 @@ export default function SiteMenu({
                   {CLINIC.phone.primaryDisplay}
                 </a>
               </div>
-            </div>
-      </motion.div>
-    </motion.div>,
+            </motion.div>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>,
     document.body,
   );
 }

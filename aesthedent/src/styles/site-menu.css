@@ -90,6 +90,27 @@
   color: var(--blush);
 }
 
+@media (max-height: 720px) {
+  .site-menu__links {
+    margin: 0.75rem 0 0.6rem;
+  }
+
+  .site-menu__link {
+    padding: 0.42rem 0;
+    font-size: clamp(1.45rem, 6.8vw, 1.95rem);
+  }
+
+  .site-menu__foot {
+    gap: 0.65rem;
+    padding-top: 0.65rem;
+  }
+
+  .site-menu__book,
+  .site-menu__call {
+    min-height: 2.75rem;
+  }
+}
+
 .site-menu__index {
   flex: none;
   font-family: var(--font-sans);
