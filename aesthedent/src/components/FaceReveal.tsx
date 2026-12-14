@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import Image from "next/image";
 import {
   motion,
   AnimatePresence,
@@ -346,12 +347,13 @@ export default function FaceReveal({
     return (
       <div className="fr-reduced" ref={containerRef} aria-label="Face illustration">
         <div className="fr-reduced__image-wrap">
-          <img
+          <Image
             src={reducedShowReveal ? revealSrc : baseSrc}
             alt="Illustrated face showing areas of care"
             className="fr-reduced__img"
             width={454}
             height={900}
+            sizes="(max-width: 900px) 250px, 360px"
           />
         </div>
         <button
@@ -392,12 +394,13 @@ export default function FaceReveal({
         {/* Arched Window (Strictly clips only the base image & X-ray reveal layer) */}
         <div className="fr__window">
           {/* Base skin illustration */}
-          <img
+          <Image
             src={baseSrc}
             alt="Illustrated face showing areas of care"
             className="fr__base"
             width={454}
             height={900}
+            sizes="(max-width: 900px) 250px, 360px"
             draggable={false}
           />
 
@@ -413,13 +416,14 @@ export default function FaceReveal({
               } as React.CSSProperties
             }
           >
-            <img
+            <Image
               src={revealSrc}
               alt=""
               aria-hidden="true"
               className="fr__reveal-img"
               width={454}
               height={900}
+              sizes="(max-width: 900px) 250px, 360px"
               draggable={false}
             />
           </div>

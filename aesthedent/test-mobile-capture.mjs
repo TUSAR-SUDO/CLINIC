@@ -1,5 +1,4 @@
 import puppeteer from "puppeteer-core";
-import path from "path";
 
 const chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const outPath = "C:\\Users\\mahak\\.gemini\\antigravity\\brain\\07226e94-2e15-44bd-a1dc-3d8c94617920\\screenshots\\mobile-fullpage.png";

@@ -351,7 +351,7 @@ export function LiquidNavbar({
   }, [])
 
   /* ---- physics ---- */
-  const step = React.useCallback((dt: number, now: number) => {
+  const step = React.useCallback((dt: number) => {
     const s = st.current
     const T = s.t
     s.time += dt
@@ -426,7 +426,7 @@ export function LiquidNavbar({
     const tick = (now: number) => {
       const dt = Math.min((now - s.last) / 1000, 1 / 30)
       s.last = now
-      step(dt, now)
+      step(dt)
       draw()
       const busy = s.moving || s.rips.length || s.sats.length || s.mouse.s > 0.01 || Math.abs(s.a.x - s.t.x) > 0.3 || Math.abs(s.b.x - s.t.x) > 0.3
       // The shader has an ambient ripple. The CSS fallback should only run

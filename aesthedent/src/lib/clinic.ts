@@ -63,8 +63,8 @@ export const CLINIC = {
     { label: "Skin", href: "/skin" },
     { label: "Hair", href: "/hair" },
     { label: "PMU", href: "/pmu" },
-    { label: "Doctors", href: "#doctors" },
-    { label: "Contact", href: "#clinic-info" },
+    { label: "Doctors", href: "/our-clinic#our-clinic-team" },
+    { label: "Contact", href: "/#clinic-map" },
     { label: "Our clinic", href: "/our-clinic" },
   ],
 } as const;

@@ -24,6 +24,7 @@ import "@/styles/specialty.css";
 import "@/styles/specialty-mobile.css";
 import "@/styles/site-menu.css";
 import "@/styles/press.css";
+import "@/styles/home-concept.css";
 import "@/styles/type-system.css";
 import "@/styles/system.css";
 

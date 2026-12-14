@@ -8,6 +8,20 @@ import type { NextConfig } from "next";
  * root layout. Ship the rest now, then add a CSP with nonces in one focused pass
  * (see README → Production checklist).
  */
+const staticCsp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://*.gstatic.com https://*.googleapis.com https://maps.google.com",
+  "font-src 'self' data:",
+  "connect-src 'self'",
+  "frame-src https://maps.google.com https://www.google.com",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -22,6 +36,9 @@ const securityHeaders = [
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "X-DNS-Prefetch-Control", value: "on" },
+  ...(process.env.NODE_ENV === "production"
+    ? [{ key: "Content-Security-Policy", value: staticCsp }]
+    : []),
 ];
 
 const nextConfig: NextConfig = {
@@ -39,13 +56,6 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
-      },
-      {
-        // Hashed build output never changes, so it can be cached indefinitely.
-        source: "/_next/static/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
       },
     ];
   },
