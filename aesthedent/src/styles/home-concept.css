@@ -902,7 +902,12 @@
   }
 
   .hc-header__inner {
-    padding: 0.56rem 1.05rem;
+    padding: 0.56rem 0.6rem 0.56rem 1rem;
+  }
+
+  .hc-header__menu {
+    width: 2.45rem;
+    height: 2.45rem;
   }
 
   .hc-brand__tag,
@@ -980,19 +985,19 @@
   }
 
   .hc-stage {
-    min-height: clamp(265px, 37svh, 330px);
+    min-height: clamp(325px, 44svh, 395px);
     padding-top: 0.25rem;
     margin-top: 0;
   }
 
   .hc-stage__halo {
-    width: 215px;
-    margin-left: -107.5px;
+    width: 265px;
+    margin-left: -132.5px;
     bottom: 0;
   }
 
   .hc-portrait {
-    height: clamp(255px, 36svh, 320px);
+    height: clamp(315px, 43svh, 385px);
   }
 
   .hc-float-card {
