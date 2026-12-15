@@ -1,0 +1,281 @@
+/* ==========================================================================
+   /contact — Clinic Visit, Hours & WhatsApp Booking Hub
+   Uses tokens.css (--bg-stone, --surface, --dark-aubergine, --berry, etc.)
+   ========================================================================== */
+
+.cnt-page {
+  background: var(--bg-stone);
+  color: var(--ink);
+  min-height: 70vh;
+}
+
+.cnt-shell {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+.cnt-hero {
+  padding: clamp(1rem, 2.2vw, 2rem) 0 clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.cnt-hero__card {
+  position: relative;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  border: 1px solid rgba(107, 34, 55, 0.14);
+  background:
+    radial-gradient(circle at 84% 24%, rgba(164, 56, 132, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 18% 82%, rgba(242, 184, 128, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #fbf7f2 0%, #f7eaf0 100%);
+  padding: clamp(1.6rem, 4vw, 3.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.cnt-eyebrow {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+
+.cnt-title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 400;
+  font-variation-settings: "opsz" 72, "SOFT" 45, "WONK" 0;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: var(--dark-aubergine);
+}
+
+.cnt-title em {
+  font-style: italic;
+  color: var(--berry);
+}
+
+.cnt-sub {
+  margin: 0.85rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  line-height: 1.58;
+  color: var(--muted-ink);
+}
+
+.cnt-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.58rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: rgba(251, 247, 242, 0.86);
+  font-size: 0.78rem;
+  color: var(--dark-aubergine);
+}
+
+.cnt-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--berry);
+}
+
+.cnt-dot.is-open {
+  background: var(--green);
+}
+
+/* Main 2-column grid */
+.cnt-main {
+  padding: 0 0 clamp(3rem, 5vw, 4.5rem);
+}
+
+.cnt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(1.25rem, 2.8vw, 2.25rem);
+  align-items: stretch;
+}
+
+.cnt-panel {
+  border-radius: clamp(1.25rem, 2.2vw, 1.75rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: clamp(1.35rem, 3vw, 2.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cnt-panel__title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 400;
+  color: var(--dark-aubergine);
+}
+
+.cnt-field-label {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-ink);
+}
+
+.cnt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cnt-pill {
+  min-height: 2.35rem;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-stone);
+  color: var(--dark-aubergine);
+  font-size: 0.8rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cnt-pill.is-active {
+  background: var(--dark-aubergine);
+  border-color: var(--dark-aubergine);
+  color: var(--cream);
+}
+
+.cnt-input {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line-strong);
+  background: #fffdfb;
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.88rem;
+}
+
+.cnt-input:focus {
+  outline: 2px solid var(--berry);
+  outline-offset: 1px;
+}
+
+.cnt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.cnt-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.95rem;
+  padding: 0 1.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--dark-aubergine);
+  color: var(--cream);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cnt-btn-primary:hover {
+  background: var(--berry);
+  transform: translateY(-1px);
+}
+
+.cnt-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.95rem;
+  padding: 0 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-stone);
+  color: var(--dark-aubergine);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Info rows */
+.cnt-info-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.cnt-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-stone) 65%, white);
+}
+
+.cnt-info-icon {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--berry);
+  display: grid;
+  place-items: center;
+}
+
+.cnt-info-item h3 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark-aubergine);
+}
+
+.cnt-info-item p {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted-ink);
+}
+
+@media (max-width: 860px) {
+  .cnt-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .cnt-actions {
+    flex-direction: column;
+  }
+
+  .cnt-btn-primary,
+  .cnt-btn-secondary {
+    width: 100%;
+  }
+}

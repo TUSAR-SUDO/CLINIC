@@ -77,15 +77,15 @@
 
 .hc-header[data-scrolled="true"],
 .hc-header[data-interior="true"] {
-  background: rgba(251, 247, 242, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(251, 247, 242, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom-color: var(--line);
 }
 
 .hc-header[data-theme="dark"][data-scrolled="true"],
 .hc-header[data-theme="dark"][data-interior="true"] {
-  background: rgba(31, 16, 20, 0.88);
+  background: rgba(31, 16, 20, 0.94);
   border-bottom-color: rgba(243, 238, 232, 0.12);
 }
 

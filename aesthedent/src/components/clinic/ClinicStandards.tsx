@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  Sparkles,
+  Building2,
   HeartHandshake,
   UserRound,
   GraduationCap,
@@ -32,7 +32,7 @@ export const STANDARDS: StandardItem[] = [
     subtitle: "Dental · Skin · Hair · PMU",
     description:
       "Dental care, skin, hair and permanent makeup share one address in Old Town, Bhubaneswar, with the clinic team in one place.",
-    icon: Sparkles,
+    icon: Building2,
     highlights: [
       "18 dental specialisations",
       "Skin, hair and PMU care",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sparkles, HeartHandshake, UserRound, MapPin } from "lucide-react";
+import { Building2, HeartHandshake, UserRound, MapPin } from "lucide-react";
 import SpecialtyHeader from "@/components/specialty/SpecialtyHeader";
 import TeamRailLazy from "@/components/clinic/TeamRailLazy";
 import ClinicStandards from "@/components/clinic/ClinicStandards";
@@ -85,7 +85,7 @@ export default function OurClinicPage() {
 
             <ul className="our-clinic__trust-strip" aria-label="Clinic at a glance">
               <li className="our-clinic__trust-pill">
-                <Sparkles size={14} aria-hidden="true" />
+                <Building2 size={14} aria-hidden="true" />
                 <span>4 Specialities Under One Roof</span>
               </li>
               <li className="our-clinic__trust-pill">

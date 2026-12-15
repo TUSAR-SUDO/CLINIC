@@ -24,8 +24,8 @@ const HEADER_LINKS = [
   { label: "Home", href: "/", hash: "#concept-top" },
   { label: "Services", href: "/#services", hash: "#services" },
   { label: "Our clinic", href: "/our-clinic", hash: null },
-  { label: "Doctors", href: "/our-clinic#our-clinic-team", hash: null },
-  { label: "Contact", href: "/#clinic-map", hash: "#clinic-map" },
+  { label: "Doctors", href: "/doctors", hash: null },
+  { label: "Contact", href: "/contact", hash: null },
 ] as const;
 
 const SPECIALTY_PATHS = new Set(["/dental", "/skin", "/hair", "/pmu"]);
@@ -99,7 +99,9 @@ export default function SiteHeader({
             const isActive =
               (item.label === "Home" && isOnHome) ||
               (item.label === "Services" && SPECIALTY_PATHS.has(pathname)) ||
-              (item.label === "Our clinic" && pathname === "/our-clinic");
+              (item.label === "Our clinic" && pathname === "/our-clinic") ||
+              (item.label === "Doctors" && pathname === "/doctors") ||
+              (item.label === "Contact" && pathname === "/contact");
 
             return (
               <Link

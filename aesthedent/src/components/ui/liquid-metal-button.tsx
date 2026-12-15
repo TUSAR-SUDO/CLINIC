@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type React from "react";
 import {
   useEffect,
@@ -339,7 +339,7 @@ export function LiquidMetalButton({
               icon ? (
                 icon
               ) : (
-                <Sparkles
+                <ArrowRight
                   size={16}
                   style={{
                     color: textColor,

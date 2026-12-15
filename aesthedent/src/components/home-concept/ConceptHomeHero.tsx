@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -310,7 +310,7 @@ export default function ConceptHomeHero() {
               aria-label="Clinic specialities"
             >
               <div className="hc-float-card__head">
-                <Sparkles size={13} strokeWidth={1.8} className="hc-float-card__ico" aria-hidden="true" />
+                <span className="hc-float-card__dot" aria-hidden="true" />
                 <span className="hc-float-card__kicker">One Roof Care</span>
               </div>
               <p className="hc-float-card__main">Dental · Skin · Hair · PMU</p>
