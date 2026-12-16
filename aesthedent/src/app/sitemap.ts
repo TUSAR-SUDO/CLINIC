@@ -9,6 +9,8 @@ const ROUTES = [
   { path: "/hair", changeFrequency: "monthly", priority: 0.9 },
   { path: "/pmu", changeFrequency: "monthly", priority: 0.9 },
   { path: "/our-clinic", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/doctors", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
 ] as const;
 
 /**

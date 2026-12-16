@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import SiteFooter from "@/components/site/SiteFooter";
+import WhatsAppFloat from "@/components/site/WhatsAppFloat";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import SiteLoaderProvider from "@/components/ui/site-loader";
 import { fraunces, geist } from "@/lib/fonts";
@@ -27,6 +28,7 @@ import "@/styles/press.css";
 import "@/styles/home-concept.css";
 import "@/styles/type-system.css";
 import "@/styles/system.css";
+import "@/styles/whatsapp-float.css";
 
 const siteUrl = SITE_URL;
 
@@ -155,6 +157,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             {children}
             <SiteFooter />
           </SmoothScroll>
+          <WhatsAppFloat />
         </SiteLoaderProvider>
       </body>
     </html>

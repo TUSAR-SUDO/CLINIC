@@ -426,17 +426,17 @@ export default function DoctorsDirectory() {
                 {[
                   {
                     role: "Clinical Nurse",
-                    img: "/images/doctors/nurse-1-pure.webp",
+                    img: "/images/doctors/nurse-1-hd.webp",
                     alt: "Clinical nursing team member",
                   },
                   {
                     role: "Care Assistant",
-                    img: "/images/doctors/nurse-2-pure.webp",
+                    img: "/images/doctors/nurse-2-hd.webp",
                     alt: "Patient care assistant",
                   },
                   {
                     role: "Front Desk",
-                    img: "/images/doctors/receptionist-pure.webp",
+                    img: "/images/doctors/receptionist-hd.webp",
                     alt: "Clinic front-desk coordinator",
                   },
                 ].map((member) => (
@@ -445,9 +445,10 @@ export default function DoctorsDirectory() {
                       <Image
                         src={member.img}
                         alt={member.alt}
-                        width={160}
-                        height={240}
-                        sizes="88px"
+                        width={400}
+                        height={600}
+                        sizes="(max-width: 768px) 160px, 240px"
+                        quality={88}
                         className="doc-support__avatar-img"
                       />
                     </div>
