@@ -8,6 +8,7 @@ import { Menu, Phone } from "lucide-react";
 import { BrandMark } from "@/components/hero/Logo";
 import SiteMenu from "@/components/site/SiteMenu";
 import { CLINIC } from "@/lib/clinic";
+import { trackCallClick } from "@/lib/analytics";
 
 export interface SiteHeaderProps {
   /** Active page label for mobile drawer `aria-current`. */
@@ -118,7 +119,11 @@ export default function SiteHeader({
         </nav>
 
         <div className="hc-header__right">
-          <a href={CLINIC.phone.primaryHref} className="hc-header__call">
+          <a
+            href={CLINIC.phone.primaryHref}
+            className="hc-header__call"
+            onClick={() => trackCallClick("header")}
+          >
             <Phone size={14} strokeWidth={1.8} aria-hidden="true" />
             <span>{CLINIC.phone.primaryDisplay}</span>
           </a>

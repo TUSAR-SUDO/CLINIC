@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Clock, CreditCard, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CLINIC, getClinicOpenState, type ClinicOpenState } from "@/lib/clinic";
+import { trackCallClick, trackWhatsAppClick } from "@/lib/analytics";
 
 const MAPS_HREF =
   "https://www.google.com/maps/search/?api=1&query=Plot+No.+767,+Lingaraj+Temple+Road,+Giani+Zail+Singh+Road,+Old+Town,+Bhubaneswar+751002";
@@ -122,12 +123,17 @@ export default function ContactHub() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cnt-btn-primary"
+                  onClick={() => trackWhatsAppClick("contact_hub", department)}
                 >
                   <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>Send on WhatsApp</span>
                   <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
                 </a>
-                <a href={CLINIC.phone.primaryHref} className="cnt-btn-secondary">
+                <a
+                  href={CLINIC.phone.primaryHref}
+                  className="cnt-btn-secondary"
+                  onClick={() => trackCallClick("contact_hub", department)}
+                >
                   <Phone size={15} strokeWidth={1.8} aria-hidden="true" />
                   <span>Call {CLINIC.phone.primaryDisplay}</span>
                 </a>

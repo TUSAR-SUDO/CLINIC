@@ -7,6 +7,7 @@ import VisitSteps from "@/components/specialty/VisitSteps";
 import CrossLinks from "@/components/specialty/CrossLinks";
 import SpecialtyFaq from "@/components/specialty/SpecialtyFaq";
 import ClosingCta from "@/components/specialty/ClosingCta";
+import MedicalReviewNote from "@/components/seo/MedicalReviewNote";
 import BookingDock from "@/components/specialty/BookingDock";
 import { SPECIALTIES } from "@/lib/specialty";
 import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata, serializeJsonLd } from "@/lib/seo";
@@ -64,6 +65,7 @@ export default function HairPage() {
           <VisitSteps data={data} />
           <CrossLinks data={data} />
           <SpecialtyFaq data={data} />
+          <MedicalReviewNote theme="dark" />
           <ClosingCta data={data} />
         </main>
       </div>

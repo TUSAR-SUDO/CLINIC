@@ -15,7 +15,7 @@ export const CLINIC_NODE_ID = `${SITE_URL}/#clinic`;
 export const WEBSITE_NODE_ID = `${SITE_URL}/#website`;
 
 /** Used for `sitemap.xml` and any date stamped into structured data. */
-export const SITE_LAST_UPDATED = "2026-12-08";
+export const SITE_LAST_UPDATED = "2026-12-16";
 
 /**
  * Localities the clinic presents itself as serving. "Old Town" and
@@ -163,8 +163,34 @@ export function clinicNode() {
         url: `${SITE_URL}/pmu`,
       },
     ],
-    // TODO(clinic): add openingHoursSpecification once the hours on the
-    // prescription pad are confirmed with the clinic.
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "09:30",
+        closes: "13:30",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "16:30",
+        closes: "20:30",
+      },
+    ],
   };
 }
 
@@ -269,6 +295,9 @@ export function carePageNode({
     name,
     description,
     inLanguage: "en-IN",
+    dateModified: SITE_LAST_UPDATED,
+    lastReviewed: SITE_LAST_UPDATED,
+    reviewedBy: { "@id": DOCTOR_NODE_IDS[0] },
     isPartOf: { "@id": WEBSITE_NODE_ID },
     about: { "@id": CLINIC_NODE_ID },
     provider: { "@id": CLINIC_NODE_ID },

@@ -8,6 +8,7 @@ import MeetDentists from "@/components/dental/MeetDentists";
 import OtherServices from "@/components/dental/OtherServices";
 import DentalFAQ from "@/components/dental/DentalFAQ";
 import DentalBottomCta from "@/components/dental/DentalBottomCta";
+import MedicalReviewNote from "@/components/seo/MedicalReviewNote";
 import { DENTAL_FAQ_ITEMS } from "@/lib/dental-faq";
 import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata, serializeJsonLd } from "@/lib/seo";
 
@@ -73,6 +74,7 @@ export default function DentalPage() {
           <MeetDentists />
           <OtherServices />
           <DentalFAQ />
+          <MedicalReviewNote theme="light" />
           <DentalBottomCta />
         </main>
       </div>

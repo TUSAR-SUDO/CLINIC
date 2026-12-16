@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 const WHATSAPP_URL =
   "https://wa.me/919692485602?text=" +
@@ -21,6 +22,7 @@ export default function WhatsAppFloat() {
       rel="noopener noreferrer"
       className="wa-float"
       aria-label="Chat with Aesthédent Clinic on WhatsApp"
+      onClick={() => trackWhatsAppClick("floating_cta")}
     >
       <span className="wa-float__badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">

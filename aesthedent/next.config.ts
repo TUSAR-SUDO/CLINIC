@@ -8,13 +8,15 @@ import type { NextConfig } from "next";
  * root layout. Ship the rest now, then add a CSP with nonces in one focused pass
  * (see README → Production checklist).
  */
+const hasGtm = Boolean(process.env.NEXT_PUBLIC_GTM_ID?.trim());
+
 const staticCsp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${hasGtm ? " https://www.googletagmanager.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.gstatic.com https://*.googleapis.com https://maps.google.com",
+  `img-src 'self' data: blob: https://*.gstatic.com https://*.googleapis.com https://maps.google.com${hasGtm ? " https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com" : ""}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${hasGtm ? " https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com" : ""}`,
   "frame-src https://maps.google.com https://www.google.com",
   "frame-ancestors 'self'",
   "object-src 'none'",
