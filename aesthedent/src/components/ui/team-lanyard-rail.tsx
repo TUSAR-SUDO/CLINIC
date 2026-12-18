@@ -539,14 +539,14 @@ const BadgeFaces = React.memo(function BadgeFaces({
           </span>
         </span>
         {item.bio && (
-          <span className="absolute inset-x-[0.85em] top-[5.1em] block">
-            <span data-bio className="line-clamp-4 block text-[0.74em] leading-[1.4]">
+          <span className="absolute inset-x-[0.85em] top-[4.9em] block">
+            <span data-bio className="line-clamp-3 block text-[0.7em] leading-[1.35]">
               {item.bio}
             </span>
           </span>
         )}
         {tags.length > 0 && (
-          <span className="absolute inset-x-[0.85em] top-[9.8em] flex flex-wrap gap-[0.28em]">
+          <span className="absolute inset-x-[0.85em] top-[8.4em] flex flex-wrap gap-[0.28em]">
             {tags.map((tag) => (
               <span
                 key={tag}

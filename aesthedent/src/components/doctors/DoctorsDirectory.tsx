@@ -12,124 +12,132 @@ import {
 } from "motion/react";
 import { ArrowRight, Calendar, MapPin, Phone, Stethoscope, X } from "lucide-react";
 import { CLINIC } from "@/lib/clinic";
+import { trackCallClick } from "@/lib/analytics";
 
-type Department = "All" | "Dental" | "Skin" | "Hair" | "PMU";
+type ClinicalFocus =
+  | "All"
+  | "Dentistry"
+  | "Orthodontics"
+  | "Endodontics"
+  | "Oral Surgery";
 
-interface DoctorSlot {
+interface DoctorProfile {
   id: string;
   index: string;
-  namePlaceholder: string;
-  department: Exclude<Department, "All">;
-  rolePlaceholder: string;
-  credentialsPlaceholder: string;
-  experiencePlaceholder: string;
-  bioPlaceholder: string;
-  highlightsPlaceholder: readonly string[];
+  name: string;
+  focus: Exclude<ClinicalFocus, "All">;
+  tagLabel: string;
+  designation: string;
+  websiteRole?: string;
+  qualifications?: string;
+  specialization?: string;
+  experience?: string;
+  achievement?: string;
+  associations?: readonly string[];
+  summary: string;
   image: string;
   alt: string;
 }
 
-const LEAD_DOCTOR: DoctorSlot = {
-  id: "doc-lead",
-  index: "01",
-  namePlaceholder: "Doctor 01 — Name Placeholder",
-  department: "Dental",
-  rolePlaceholder: "Lead Clinician & Role Placeholder",
-  credentialsPlaceholder: "Qualifications / Degrees Placeholder",
-  experiencePlaceholder: "Experience Placeholder",
-  bioPlaceholder:
-    "Information space: Clinical philosophy, aesthetic & restorative focus, and key patient care notes will be added here.",
-  highlightsPlaceholder: [
-    "Key Achievement / Fellowship Placeholder",
-    "Primary Clinical Focus Placeholder",
-    "Languages Spoken Placeholder",
-  ],
-  image: "/images/doctors/dr-manisha-hero.webp",
-  alt: "Lead clinician portrait",
-};
-
-const TEAM_DOCTORS: readonly DoctorSlot[] = [
+const DOCTORS: readonly DoctorProfile[] = [
+  {
+    id: "doc-1",
+    index: "01",
+    name: "Dr. Manisha Mohanty",
+    focus: "Dentistry",
+    tagLabel: "Founder & Clinic Head",
+    designation: "Dentist",
+    websiteRole: "Lead Clinician · Founder & Clinic Head",
+    qualifications: "BDS, MPH, FMC, FAD",
+    experience: "10+ Years",
+    achievement: "Gold Medalist",
+    summary:
+      "Founder and Clinic Head at Aesthédent Clinic with over 10 years of clinical experience, leading patient care with a calm, structured, and detail-oriented approach.",
+    image: "/images/doctors/dr-manisha-hero.webp",
+    alt: "Dr. Manisha Mohanty — Dentist, Founder and Clinic Head at Aesthédent Clinic",
+  },
   {
     id: "doc-2",
     index: "02",
-    namePlaceholder: "Doctor 02 — Name Placeholder",
-    department: "Dental",
-    rolePlaceholder: "Specialty / Role Placeholder",
-    credentialsPlaceholder: "Qualifications Placeholder",
-    experiencePlaceholder: "Experience Placeholder",
-    bioPlaceholder:
-      "Information space: Specialist background, treatments handled, and clinical experience notes will appear here.",
-    highlightsPlaceholder: [
-      "Qualifications & Registration Placeholder",
-      "Core Procedures Placeholder",
-      "Clinical Affiliations Placeholder",
+    name: "Dr. Kanhyalal Prasad",
+    focus: "Orthodontics",
+    tagLabel: "Orthodontics",
+    designation: "Consultant Orthodontist & Dentofacial Orthopedist",
+    qualifications: "MDS",
+    specialization: "Orthodontics and Dentofacial Orthopedics",
+    experience: "10+ Years",
+    associations: [
+      "Previously associated with Kalinga Institute of Dental Sciences (KIDS)",
+      "Formerly worked at Kalinga International, Kenya",
+      "Currently associated with Hi-Tech Medical College, Rourkela",
     ],
+    summary:
+      "Consultant Orthodontist & Dentofacial Orthopedist with 10+ years of experience in orthodontic alignment and dentofacial orthopedics across academic and clinical institutions.",
     image: "/images/doctors/doc-1-pure.webp",
-    alt: "Doctor 02 portrait",
+    alt: "Dr. Kanhyalal Prasad — Consultant Orthodontist & Dentofacial Orthopedist",
   },
   {
     id: "doc-3",
     index: "03",
-    namePlaceholder: "Doctor 03 — Name Placeholder",
-    department: "Skin",
-    rolePlaceholder: "Specialty / Role Placeholder",
-    credentialsPlaceholder: "Qualifications Placeholder",
-    experiencePlaceholder: "Experience Placeholder",
-    bioPlaceholder:
-      "Information space: Specialist background, treatments handled, and clinical experience notes will appear here.",
-    highlightsPlaceholder: [
-      "Qualifications & Registration Placeholder",
-      "Core Procedures Placeholder",
-      "Clinical Affiliations Placeholder",
-    ],
+    name: "Dr. Sashwati Panda",
+    focus: "Endodontics",
+    tagLabel: "Endodontics",
+    designation: "Consultant Endodontist & Conservative Dentist",
+    qualifications: "BDS, MDS",
+    specialization: "Conservative Dentistry and Endodontics",
+    experience: "5+ Years",
+    associations: ["Previously associated with Hi-Tech"],
+    summary:
+      "Consultant Endodontist & Conservative Dentist with 5+ years of experience focused on conservative tooth preservation and endodontic care.",
     image: "/images/doctors/doc-2-pure.webp",
-    alt: "Doctor 03 portrait",
+    alt: "Dr. Sashwati Panda — Consultant Endodontist & Conservative Dentist",
   },
   {
     id: "doc-4",
     index: "04",
-    namePlaceholder: "Doctor 04 — Name Placeholder",
-    department: "Hair",
-    rolePlaceholder: "Specialty / Role Placeholder",
-    credentialsPlaceholder: "Qualifications Placeholder",
-    experiencePlaceholder: "Experience Placeholder",
-    bioPlaceholder:
-      "Information space: Specialist background, treatments handled, and clinical experience notes will appear here.",
-    highlightsPlaceholder: [
-      "Qualifications & Registration Placeholder",
-      "Core Procedures Placeholder",
-      "Clinical Affiliations Placeholder",
-    ],
+    name: "Dr. Waseem Mohammed Ullah",
+    focus: "Oral Surgery",
+    tagLabel: "Oral & Maxillofacial Surgery",
+    designation: "Consultant Oral & Maxillofacial Surgeon",
+    qualifications: "BDS, MDS",
+    specialization: "Oral and Maxillofacial Surgery",
+    experience: "10+ Years",
+    summary:
+      "Consultant Oral & Maxillofacial Surgeon with 10+ years of experience managing surgical dental and maxillofacial procedures with clinical precision.",
     image: "/images/doctors/doc-3-pure.webp",
-    alt: "Doctor 04 portrait",
+    alt: "Dr. Waseem Mohammed Ullah — Consultant Oral & Maxillofacial Surgeon",
   },
   {
     id: "doc-5",
     index: "05",
-    namePlaceholder: "Doctor 05 — Name Placeholder",
-    department: "PMU",
-    rolePlaceholder: "Specialty / Role Placeholder",
-    credentialsPlaceholder: "Qualifications Placeholder",
-    experiencePlaceholder: "Experience Placeholder",
-    bioPlaceholder:
-      "Information space: Specialist background, treatments handled, and clinical experience notes will appear here.",
-    highlightsPlaceholder: [
-      "Qualifications & Registration Placeholder",
-      "Core Procedures Placeholder",
-      "Clinical Affiliations Placeholder",
-    ],
+    name: "Dr. Priyadarshini Biswal",
+    focus: "Dentistry",
+    tagLabel: "Dental Care",
+    designation: "Dentist",
+    websiteRole: "Dental Care Professional",
+    summary:
+      "Dentist and Dental Care Professional supporting daily consultations and patient-focused dental care at Aesthédent Clinic.",
     image: "/images/doctors/doc-4-pure.webp",
-    alt: "Doctor 05 portrait",
+    alt: "Dr. Priyadarshini Biswal — Dentist at Aesthédent Clinic",
   },
 ];
 
-const FILTERS: readonly Department[] = ["All", "Dental", "Skin", "Hair", "PMU"];
+const LEAD_DOCTOR = DOCTORS[0];
+
+const FILTERS: readonly ClinicalFocus[] = [
+  "All",
+  "Dentistry",
+  "Orthodontics",
+  "Endodontics",
+  "Oral Surgery",
+];
+
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function DoctorsDirectory() {
   const reduceMotion = useReducedMotion();
-  const [filter, setFilter] = useState<Department>("All");
-  const [selectedDoctor, setSelectedDoctor] = useState<DoctorSlot | null>(null);
+  const [filter, setFilter] = useState<ClinicalFocus>("All");
+  const [selectedDoctor, setSelectedDoctor] = useState<DoctorProfile | null>(null);
   const bannerRef = useRef<HTMLDivElement>(null);
   const canHoverRef = useRef(false);
 
@@ -170,8 +178,8 @@ export default function DoctorsDirectory() {
 
   const visibleDoctors =
     filter === "All"
-      ? TEAM_DOCTORS
-      : TEAM_DOCTORS.filter((doc) => doc.department === filter);
+      ? DOCTORS
+      : DOCTORS.filter((doc) => doc.focus === filter);
 
   useEffect(() => {
     if (!selectedDoctor) return;
@@ -183,8 +191,8 @@ export default function DoctorsDirectory() {
   }, [selectedDoctor]);
 
   return (
-    <main className="doc-page">
-      {/* 1. Layered Editorial Team Banner + Department Filter Bar */}
+    <main id="main" className="doc-page">
+      {/* 1. Layered Editorial Team Banner + Specialty Filter Bar */}
       <section className="doc-hero">
         <div className="doc-shell">
           <div
@@ -206,14 +214,14 @@ export default function DoctorsDirectory() {
                   Specialists behind <em>every calm visit.</em>
                 </h1>
                 <p className="doc-hero__sub">
-                  Dental, skin, hair, and PMU clinicians working together under one roof
-                  in Bhubaneswar — planned around clarity, comfort, and precision.
+                  Five dental clinicians and specialists working together at Aesthédent
+                  Clinic in Bhubaneswar — planned around clarity, comfort, and precision.
                 </p>
 
                 <div className="doc-hero__meta">
                   <div className="doc-hero__badge">
                     <Stethoscope size={15} strokeWidth={1.8} aria-hidden="true" />
-                    <span>5 Clinicians · 4 Care Wings</span>
+                    <span>5 Clinicians · Dental &amp; Aesthetic Care</span>
                   </div>
                 </div>
               </div>
@@ -236,15 +244,14 @@ export default function DoctorsDirectory() {
                     width={420}
                     height={420}
                     sizes="(max-width: 899px) 220px, 340px"
+                    loading="eager"
+                    fetchPriority="low"
                     className="doc-hero__logo-img"
                   />
                 </motion.div>
 
                 <motion.div
                   className="doc-hero__cutout-wrap"
-                  initial={reduceMotion ? undefined : { opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: reduceMotion ? 0.1 : 0.7, ease: EASE }}
                   style={reduceMotion ? undefined : { x: teamX, y: teamY }}
                 >
                   <Image
@@ -253,7 +260,8 @@ export default function DoctorsDirectory() {
                     width={1727}
                     height={911}
                     priority
-                    sizes="(max-width: 899px) 96vw, 760px"
+                    fetchPriority="high"
+                    sizes="(max-width: 899px) 92vw, 680px"
                     className="doc-hero__img"
                   />
                 </motion.div>
@@ -269,7 +277,7 @@ export default function DoctorsDirectory() {
             </div>
           </div>
 
-          <div className="doc-filters" aria-label="Filter doctors by department">
+          <div className="doc-filters" aria-label="Filter doctors by clinical specialty">
             <div className="doc-filters__pills" role="tablist">
               {FILTERS.map((dept) => {
                 const active = filter === dept;
@@ -288,14 +296,14 @@ export default function DoctorsDirectory() {
               })}
             </div>
             <p className="doc-filters__count">
-              Showing {visibleDoctors.length + 1} clinician
-              {visibleDoctors.length + 1 === 1 ? "" : "s"}
+              Showing {visibleDoctors.length} clinician
+              {visibleDoctors.length === 1 ? "" : "s"}
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. First Doctor — Lead Clinician Spotlight */}
+      {/* 2. Featured Doctor — Lead Clinician Spotlight */}
       <section className="doc-spotlight" aria-labelledby="lead-doctor-heading">
         <div className="doc-shell">
           <div className="doc-spotlight__card">
@@ -314,24 +322,37 @@ export default function DoctorsDirectory() {
             </div>
 
             <div className="doc-spotlight__body">
-              <span className="doc-tag">Doctor {LEAD_DOCTOR.index} · Lead Clinician</span>
+              <span className="doc-tag">
+                Doctor {LEAD_DOCTOR.index} · {LEAD_DOCTOR.websiteRole}
+              </span>
               <h2 id="lead-doctor-heading" className="doc-spotlight__name">
-                {LEAD_DOCTOR.namePlaceholder}
+                {LEAD_DOCTOR.name}
               </h2>
-              <p className="doc-spotlight__role">{LEAD_DOCTOR.rolePlaceholder}</p>
+              <p className="doc-spotlight__role">{LEAD_DOCTOR.designation}</p>
 
               <div className="doc-meta-row">
-                <span className="doc-meta-chip">{LEAD_DOCTOR.credentialsPlaceholder}</span>
-                <span className="doc-meta-chip">{LEAD_DOCTOR.experiencePlaceholder}</span>
+                {LEAD_DOCTOR.qualifications ? (
+                  <span className="doc-meta-chip">{LEAD_DOCTOR.qualifications}</span>
+                ) : null}
+                {LEAD_DOCTOR.experience ? (
+                  <span className="doc-meta-chip">{LEAD_DOCTOR.experience} Experience</span>
+                ) : null}
+                {LEAD_DOCTOR.achievement ? (
+                  <span className="doc-meta-chip">{LEAD_DOCTOR.achievement}</span>
+                ) : null}
               </div>
 
               <div className="doc-info-box">
-                <p className="doc-info-box__label">Doctor Information Space</p>
-                <p className="doc-info-box__text">{LEAD_DOCTOR.bioPlaceholder}</p>
+                <p className="doc-info-box__label">Lead Clinician Profile</p>
+                <p className="doc-info-box__text">{LEAD_DOCTOR.summary}</p>
               </div>
 
               <div className="doc-actions">
-                <a href={CLINIC.bookingHref} className="doc-btn-primary">
+                <a
+                  href={CLINIC.bookingHref}
+                  className="doc-btn-primary"
+                  onClick={() => trackCallClick("doctors_spotlight")}
+                >
                   <Calendar size={15} strokeWidth={1.8} aria-hidden="true" />
                   <span>Book Consultation</span>
                   <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
@@ -341,7 +362,7 @@ export default function DoctorsDirectory() {
                   className="doc-btn-secondary"
                   onClick={() => setSelectedDoctor(LEAD_DOCTOR)}
                 >
-                  View Profile Space
+                  View Profile
                 </button>
               </div>
             </div>
@@ -349,14 +370,14 @@ export default function DoctorsDirectory() {
         </div>
       </section>
 
-      {/* 3. Associate & Specialist Team Grid */}
+      {/* 3. Complete Clinical Team Grid (Doctors 01–05) */}
       <section className="doc-grid-section" aria-labelledby="team-grid-heading">
         <div className="doc-shell">
           <div className="doc-section-head">
             <div>
               <p className="doc-section-eyebrow">Clinical Team</p>
               <h2 id="team-grid-heading" className="doc-section-title">
-                Aesthetic &amp; dental <em>specialists.</em>
+                Our dental <em>clinicians &amp; specialists.</em>
               </h2>
             </div>
           </div>
@@ -364,29 +385,45 @@ export default function DoctorsDirectory() {
           <div className="doc-grid">
             {visibleDoctors.map((doc) => (
               <article key={doc.id} className="doc-card">
-                <div className="doc-card__stage" data-dept={doc.department}>
+                <div className="doc-card__stage" data-dept={doc.focus}>
                   <span className="doc-card__index">{doc.index}</span>
                   <Image
                     src={doc.image}
                     alt={doc.alt}
                     width={760}
                     height={1140}
-                    sizes="(max-width: 560px) 92vw, (max-width: 1120px) 46vw, 310px"
+                    sizes="(max-width: 560px) 84vw, (max-width: 1120px) 38vw, 290px"
                     className="doc-card__img"
                   />
                 </div>
 
                 <div className="doc-card__body">
-                  <span className="doc-tag">{doc.department}</span>
-                  <h3 className="doc-card__name">{doc.namePlaceholder}</h3>
-                  <p className="doc-card__role">{doc.rolePlaceholder}</p>
-                  <p className="doc-card__info">{doc.bioPlaceholder}</p>
+                  <span className="doc-tag">{doc.tagLabel}</span>
+                  <h3 className="doc-card__name">{doc.name}</h3>
+                  <p className="doc-card__role">{doc.designation}</p>
+
+                  {doc.qualifications || doc.experience || doc.specialization ? (
+                    <div className="doc-meta-row" style={{ marginTop: "0.45rem" }}>
+                      {doc.qualifications ? (
+                        <span className="doc-meta-chip">{doc.qualifications}</span>
+                      ) : null}
+                      {doc.experience ? (
+                        <span className="doc-meta-chip">{doc.experience}</span>
+                      ) : null}
+                    </div>
+                  ) : null}
+
+                  <p className="doc-card__info">
+                    {doc.specialization ? `${doc.specialization}. ` : ""}
+                    {doc.summary}
+                  </p>
+
                   <button
                     type="button"
                     className="doc-card__btn"
                     onClick={() => setSelectedDoctor(doc)}
                   >
-                    <span>View Profile &amp; Info Space</span>
+                    <span>View Profile</span>
                     <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
                   </button>
                 </div>
@@ -425,19 +462,19 @@ export default function DoctorsDirectory() {
               <div className="doc-support__strip" aria-label="Care support members">
                 {[
                   {
-                    role: "Clinical Nurse",
-                    img: "/images/doctors/nurse-1-hd.webp",
-                    alt: "Clinical nursing team member",
-                  },
-                  {
                     role: "Care Assistant",
                     img: "/images/doctors/nurse-2-hd.webp",
                     alt: "Patient care assistant",
                   },
                   {
-                    role: "Front Desk",
+                    role: "Lab Assistant",
                     img: "/images/doctors/receptionist-hd.webp",
-                    alt: "Clinic front-desk coordinator",
+                    alt: "Clinical lab assistant",
+                  },
+                  {
+                    role: "Clinical Nurse",
+                    img: "/images/doctors/nurse-1-hd.webp",
+                    alt: "Clinical nursing team member",
                   },
                 ].map((member) => (
                   <div key={member.role} className="doc-support__member">
@@ -458,11 +495,19 @@ export default function DoctorsDirectory() {
               </div>
 
               <div className="doc-actions" style={{ marginTop: "1.35rem" }}>
-                <a href={CLINIC.bookingHref} className="doc-btn-primary">
+                <a
+                  href={CLINIC.bookingHref}
+                  className="doc-btn-primary"
+                  onClick={() => trackCallClick("doctors_support")}
+                >
                   <span>Book Appointment</span>
                   <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
                 </a>
-                <a href={CLINIC.phone.primaryHref} className="doc-btn-secondary">
+                <a
+                  href={CLINIC.phone.primaryHref}
+                  className="doc-btn-secondary"
+                  onClick={() => trackCallClick("doctors_support_phone")}
+                >
                   <Phone size={15} strokeWidth={1.8} aria-hidden="true" />
                   <span>{CLINIC.phone.primaryDisplay}</span>
                 </a>
@@ -490,7 +535,7 @@ export default function DoctorsDirectory() {
               className="doc-drawer"
               role="dialog"
               aria-modal="true"
-              aria-label={selectedDoctor.namePlaceholder}
+              aria-label={selectedDoctor.name}
               initial={reduceMotion ? { opacity: 0 } : { x: "100%" }}
               animate={{ x: 0, opacity: 1 }}
               exit={reduceMotion ? { opacity: 0 } : { x: "100%" }}
@@ -498,7 +543,7 @@ export default function DoctorsDirectory() {
             >
               <div className="doc-drawer__head">
                 <span className="doc-tag">
-                  Doctor {selectedDoctor.index} · {selectedDoctor.department}
+                  Doctor {selectedDoctor.index} · {selectedDoctor.tagLabel}
                 </span>
                 <button
                   type="button"
@@ -523,40 +568,71 @@ export default function DoctorsDirectory() {
 
               <div>
                 <h3 className="doc-spotlight__name" style={{ fontSize: "1.65rem" }}>
-                  {selectedDoctor.namePlaceholder}
+                  {selectedDoctor.name}
                 </h3>
                 <p className="doc-spotlight__role" style={{ marginTop: "0.25rem" }}>
-                  {selectedDoctor.rolePlaceholder}
+                  {selectedDoctor.designation}
+                  {selectedDoctor.websiteRole ? ` · ${selectedDoctor.websiteRole}` : ""}
                 </p>
               </div>
 
-              <div className="doc-meta-row">
-                <span className="doc-meta-chip">{selectedDoctor.credentialsPlaceholder}</span>
-                <span className="doc-meta-chip">{selectedDoctor.experiencePlaceholder}</span>
-              </div>
+              {selectedDoctor.qualifications ||
+              selectedDoctor.experience ||
+              selectedDoctor.achievement ? (
+                <div className="doc-meta-row">
+                  {selectedDoctor.qualifications ? (
+                    <span className="doc-meta-chip">{selectedDoctor.qualifications}</span>
+                  ) : null}
+                  {selectedDoctor.experience ? (
+                    <span className="doc-meta-chip">
+                      {selectedDoctor.experience} Experience
+                    </span>
+                  ) : null}
+                  {selectedDoctor.achievement ? (
+                    <span className="doc-meta-chip">{selectedDoctor.achievement}</span>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {selectedDoctor.specialization ? (
+                <div className="doc-info-box">
+                  <p className="doc-info-box__label">Specialization</p>
+                  <p className="doc-info-box__text">{selectedDoctor.specialization}</p>
+                </div>
+              ) : null}
 
               <div className="doc-info-box">
-                <p className="doc-info-box__label">Full Profile Information Space</p>
-                <p className="doc-info-box__text">{selectedDoctor.bioPlaceholder}</p>
+                <p className="doc-info-box__label">Professional Introduction</p>
+                <p className="doc-info-box__text">{selectedDoctor.summary}</p>
               </div>
 
-              <div>
-                <p className="doc-info-box__label" style={{ marginBottom: "0.45rem" }}>
-                  Credentials &amp; Focus Slots
-                </p>
-                <ul className="doc-drawer__list">
-                  {selectedDoctor.highlightsPlaceholder.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+              {selectedDoctor.associations?.length ? (
+                <div>
+                  <p className="doc-info-box__label" style={{ marginBottom: "0.45rem" }}>
+                    Professional Experience &amp; Associations
+                  </p>
+                  <ul className="doc-drawer__list">
+                    {selectedDoctor.associations.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
               <div className="doc-actions" style={{ marginTop: "auto", paddingTop: "0.5rem" }}>
-                <a href={CLINIC.bookingHref} className="doc-btn-primary">
+                <a
+                  href={CLINIC.bookingHref}
+                  className="doc-btn-primary"
+                  onClick={() => trackCallClick("doctors_drawer")}
+                >
                   <span>Book Consultation</span>
                   <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" />
                 </a>
-                <a href={CLINIC.phone.primaryHref} className="doc-btn-secondary">
+                <a
+                  href={CLINIC.phone.primaryHref}
+                  className="doc-btn-secondary"
+                  onClick={() => trackCallClick("doctors_drawer_phone")}
+                >
                   <Phone size={15} strokeWidth={1.8} aria-hidden="true" />
                   <span>Call Desk</span>
                 </a>

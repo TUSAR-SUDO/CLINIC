@@ -617,7 +617,6 @@ export default function FaceReveal({
             }}
             title="Toggle authentic clinic wall mural with vascular & muscular labelling"
           >
-            <span className="fr-tour__mural-icon" aria-hidden="true">✦</span>
             Clinic Mural View
           </button>
         </div>

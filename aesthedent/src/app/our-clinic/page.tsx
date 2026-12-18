@@ -5,6 +5,8 @@ import TeamRailLazy from "@/components/clinic/TeamRailLazy";
 import ClinicStandards from "@/components/clinic/ClinicStandards";
 import ClinicHeroBackdrop from "@/components/clinic/ClinicHeroBackdrop";
 import BrandMarkTile from "@/components/clinic/BrandMarkTile";
+import "@/styles/our-clinic.css";
+import "@/styles/clinic-content.css";
 import { CLINIC } from "@/lib/clinic";
 import { CLINIC_TEAM } from "@/lib/team";
 import {
@@ -20,7 +22,7 @@ import { SITE_URL } from "@/lib/site";
 
 const title = "Our Clinic & Doctors — Dr. Manisha Mohanty";
 const description =
-  "Meet Dr. Manisha Mohanty (BDS, MPH Gold Medalist, FMC & FAD) and Dr. Shaswatee Panda at Aesthédent, Old Town, Bhubaneswar.";
+  "Meet Dr. Manisha Mohanty (BDS, MPH Gold Medalist, FMC & FAD) and our five-doctor dental & aesthetic clinical team at Aesthédent, Old Town, Bhubaneswar.";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -29,8 +31,10 @@ export const metadata: Metadata = pageMetadata({
   ogAlt: "The clinic and doctors at Aesthédent, Old Town, Bhubaneswar",
   keywords: [
     "Dr. Manisha Mohanty",
-    "Dr. Manisha Mohanty Bhubaneswar",
-    "Dr. Shaswatee Panda",
+    "Dr. Kanhyalal Prasad",
+    "Dr. Sashwati Panda",
+    "Dr. Waseem Mohammed Ullah",
+    "Dr. Priyadarshini Biswal",
     "dentist Bhubaneswar",
     "aesthetic clinic Old Town Bhubaneswar",
     "Aesthédent clinic",

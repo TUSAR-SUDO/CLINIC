@@ -284,7 +284,7 @@ export default function SpecialtyHero({ data }: { data: SpecialtyContent }) {
           {[...data.ticker, ...data.ticker].map((item, index) => (
             <span key={`${item}-${index}`} className="spec-ticker__item">
               {item}
-              <span className="spec-ticker__star">✦</span>
+              <span className="spec-ticker__star" aria-hidden="true">·</span>
             </span>
           ))}
         </div>

@@ -6,12 +6,12 @@ export const fraunces = Fraunces({
   style: ["normal", "italic"],
   axes: ["SOFT", "WONK", "opsz"],
   variable: "--font-fraunces",
-  display: "swap",
+  display: "optional",
 });
 
 export const geist = Geist({
   subsets: ["latin"],
   weight: "variable",
   variable: "--font-geist-sans",
-  display: "swap",
+  display: "optional",
 });

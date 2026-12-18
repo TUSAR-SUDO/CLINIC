@@ -4,18 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ArrowRight } from "lucide-react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
 import SiteHeader from "@/components/site/SiteHeader";
 import { CLINIC, getClinicOpenState, type ClinicOpenState } from "@/lib/clinic";
 import { SERVICES, type ServiceId } from "@/lib/services";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 const SERVICE_ROUTES: Record<ServiceId, string> = {
   dental: "/dental",
@@ -25,53 +16,61 @@ const SERVICE_ROUTES: Record<ServiceId, string> = {
 };
 
 export default function ConceptHomeHero() {
-  const reduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
   const canHoverRef = useRef(false);
+  const rafRef = useRef(0);
 
+  const [reduceMotion, setReduceMotion] = useState(false);
   const [status, setStatus] = useState<ClinicOpenState | null>(null);
   const [isPulsing, setIsPulsing] = useState(false);
-
-  // Multi-plane pointer parallax values (-1..1 normalized across hero viewport)
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const springX = useSpring(rawX, { stiffness: 95, damping: 24, mass: 0.75 });
-  const springY = useSpring(rawY, { stiffness: 95, damping: 24, mass: 0.75 });
-
-  // Mid-plane doctor portrait (clean 2D pointer parallax + subtle tilt, stays anchored inside stage on scroll)
-  const portraitPointerX = useTransform(springX, (v) => v * 12);
-  const portraitPointerY = useTransform(springY, (v) => v * 7);
-  const portraitRotate = useTransform(springX, (v) => v * 0.8);
 
   useEffect(() => {
     const update = () => setStatus(getClinicOpenState());
     update();
     const timer = window.setInterval(update, 30_000);
+
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const syncPointer = () => {
-      canHoverRef.current = finePointer.matches && !reduceMotion;
+      setReduceMotion(rm.matches);
+      canHoverRef.current = finePointer.matches && !rm.matches;
     };
     syncPointer();
+    rm.addEventListener("change", syncPointer);
     finePointer.addEventListener("change", syncPointer);
 
     return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
       window.clearInterval(timer);
+      rm.removeEventListener("change", syncPointer);
       finePointer.removeEventListener("change", syncPointer);
     };
-  }, [reduceMotion]);
+  }, []);
+
+  function applyParallax(nx: number, ny: number) {
+    if (!portraitWrapRef.current) return;
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const el = portraitWrapRef.current;
+      if (!el) return;
+      el.style.setProperty("--hero-px", `${(nx * 12).toFixed(2)}px`);
+      el.style.setProperty("--hero-py", `${(ny * 7).toFixed(2)}px`);
+      el.style.setProperty("--hero-rot", `${(nx * 0.8).toFixed(2)}deg`);
+    });
+  }
 
   function handlePointerMove(event: PointerEvent<HTMLElement>) {
     if (!canHoverRef.current || !heroRef.current) return;
     const rect = heroRef.current.getBoundingClientRect();
     const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-    rawX.set(nx);
-    rawY.set(ny);
+    applyParallax(nx, ny);
   }
 
   function handlePointerLeave() {
-    rawX.set(0);
-    rawY.set(0);
+    applyParallax(0, 0);
   }
 
   function handlePortraitEnter() {
@@ -177,25 +176,9 @@ export default function ConceptHomeHero() {
             <div className="hc-arch__stage">
               <div className="hc-arch__datum-v" aria-hidden="true" />
               <div className="hc-arch__datum-h" aria-hidden="true" />
-              <div className="hc-arch__niche" aria-hidden="true">
-                <span className="hc-arch__watermark">AESTHÉDENT</span>
-              </div>
+              <div className="hc-arch__niche" aria-hidden="true" />
 
-              <motion.div
-                className="hc-portrait-wrap"
-                style={
-                  reduceMotion
-                    ? undefined
-                    : {
-                        x: portraitPointerX,
-                        y: portraitPointerY,
-                        rotate: portraitRotate,
-                      }
-                }
-                initial={reduceMotion ? false : { y: 18, scale: 0.985 }}
-                animate={{ y: 0, scale: 1 }}
-                transition={{ duration: 0.85, ease: EASE }}
-              >
+              <div ref={portraitWrapRef} className="hc-portrait-wrap">
                 <div
                   className={`hc-portrait-pulse${isPulsing && !reduceMotion ? " is-pulsing" : ""}`}
                   onMouseEnter={handlePortraitEnter}
@@ -206,13 +189,14 @@ export default function ConceptHomeHero() {
                     alt="Dr. Manisha Mohanty — Founder, Dental Surgeon and Aesthetician at Aesthédent Clinic"
                     width={682}
                     height={1024}
-                    sizes="(max-width: 699px) 84vw, (max-width: 1199px) 44vw, 490px"
+                    sizes="(max-width: 699px) 78vw, (max-width: 1199px) 38vw, 360px"
                     quality={88}
                     priority
+                    fetchPriority="high"
                     className="hc-portrait"
                   />
                 </div>
-              </motion.div>
+              </div>
             </div>
 
             <div className="hc-arch__caption">
@@ -257,7 +241,7 @@ export default function ConceptHomeHero() {
                     src={service.image.src}
                     alt={service.image.alt}
                     fill
-                    sizes="(max-width: 699px) 92vw, (max-width: 1099px) 46vw, 23vw"
+                    sizes="(max-width: 699px) 88vw, (max-width: 1099px) 44vw, 22vw"
                     className="hc-service-card__img"
                     style={{ objectPosition: service.image.position }}
                   />

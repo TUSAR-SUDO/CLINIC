@@ -9,6 +9,7 @@ import OtherServices from "@/components/dental/OtherServices";
 import DentalFAQ from "@/components/dental/DentalFAQ";
 import DentalBottomCta from "@/components/dental/DentalBottomCta";
 import MedicalReviewNote from "@/components/seo/MedicalReviewNote";
+import "@/styles/clinic-content.css";
 import { DENTAL_FAQ_ITEMS } from "@/lib/dental-faq";
 import { breadcrumbNode, carePageNode, faqNode, graph, pageMetadata, serializeJsonLd } from "@/lib/seo";
 

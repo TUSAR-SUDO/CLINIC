@@ -569,25 +569,25 @@
   justify-content: center;
 }
 
-.doc-card__stage[data-dept="Dental"] {
+.doc-card__stage[data-dept="Dentistry"] {
   background:
     radial-gradient(circle at 75% 24%, rgba(185, 207, 219, 0.42) 0%, transparent 56%),
     linear-gradient(160deg, #f9f6f2 0%, #eaf0f4 100%);
 }
 
-.doc-card__stage[data-dept="Skin"] {
+.doc-card__stage[data-dept="Orthodontics"] {
   background:
     radial-gradient(circle at 75% 24%, rgba(217, 167, 158, 0.36) 0%, transparent 56%),
     linear-gradient(160deg, #fbf6f4 0%, #f4e5e2 100%);
 }
 
-.doc-card__stage[data-dept="Hair"] {
+.doc-card__stage[data-dept="Endodontics"] {
   background:
     radial-gradient(circle at 75% 24%, rgba(242, 184, 128, 0.32) 0%, transparent 56%),
     linear-gradient(160deg, #fbf7f1 0%, #efe6da 100%);
 }
 
-.doc-card__stage[data-dept="PMU"] {
+.doc-card__stage[data-dept="Oral Surgery"] {
   background:
     radial-gradient(circle at 75% 24%, rgba(164, 56, 132, 0.22) 0%, transparent 56%),
     linear-gradient(160deg, #fbf5f8 0%, #efe1eb 100%);

@@ -4,20 +4,13 @@ import DoctorsDirectory from "@/components/doctors/DoctorsDirectory";
 import { pageMetadata } from "@/lib/seo";
 import "@/styles/doctors.css";
 
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "Our Doctors",
-    description:
-      "Meet the clinical team of dental, skin, hair, and PMU specialists at Aesthédent Clinic in Old Town, Bhubaneswar.",
-    path: "/doctors",
-    ogAlt: "Aesthédent Clinic clinical team in Old Town, Bhubaneswar",
-  }),
-  // Keep /doctors out of search indexes until placeholder profiles (Doctors 02–05) are replaced with verified details.
-  robots: {
-    index: false,
-    follow: true,
-  },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Our Doctors",
+  description:
+    "Meet Dr. Manisha Mohanty, Dr. Kanhyalal Prasad, Dr. Sashwati Panda, Dr. Waseem Mohammed Ullah, and Dr. Priyadarshini Biswal at Aesthédent Clinic in Old Town, Bhubaneswar.",
+  path: "/doctors",
+  ogAlt: "Aesthédent Clinic clinical team in Old Town, Bhubaneswar",
+});
 
 export default function DoctorsPage() {
   return (

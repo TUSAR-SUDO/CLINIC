@@ -16,9 +16,9 @@ export function BrandMark({ className }: { className?: string }) {
       src={BRAND_MARK}
       alt=""
       aria-hidden="true"
-      width={512}
-      height={512}
-      priority
+      width={64}
+      height={64}
+      sizes="40px"
       className={className}
     />
   );

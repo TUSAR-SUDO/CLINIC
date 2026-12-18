@@ -271,6 +271,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
+  min-height: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
   font-size: 0.68rem;
@@ -432,6 +433,16 @@
 }
 
 .hc-arch__watermark {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(58, 21, 48, 0.07);
+  user-select: none;
+}
+
+.hc-arch__niche::before {
+  content: "AESTHÉDENT";
   font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.35rem, 2.2vw, 2rem);
   font-weight: 400;
@@ -759,7 +770,21 @@
   justify-content: center;
   width: min(100%, 495px);
   max-height: clamp(490px, 76svh, 735px);
+  transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0) rotate(var(--hero-rot, 0deg));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.spec-header__progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  display: block;
+  height: 1px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--spec-accent, #9a4f58);
 }
 
 .hc-portrait-pulse {
@@ -1097,8 +1122,19 @@
   }
 
   .hc-arch__meta {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    min-height: 1.85rem;
     padding-bottom: 0.65rem;
-    font-size: 0.62rem;
+    font-size: 0.6rem;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .hc-arch__status {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hc-headline {

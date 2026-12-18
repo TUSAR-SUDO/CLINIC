@@ -3,8 +3,6 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import SiteFooter from "@/components/site/SiteFooter";
 import WhatsAppFloat from "@/components/site/WhatsAppFloat";
-import SmoothScroll from "@/components/ui/SmoothScroll";
-import SiteLoaderProvider from "@/components/ui/site-loader";
 import { fraunces, geist } from "@/lib/fonts";
 import {
   SITE_NAME,
@@ -16,13 +14,6 @@ import {
 } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
-import "@/styles/site-loader.css";
-import "@/styles/lenis.css";
-import "@/styles/skin.css";
-import "@/styles/our-clinic.css";
-import "@/styles/clinic-content.css";
-import "@/styles/specialty.css";
-import "@/styles/specialty-mobile.css";
 import "@/styles/site-menu.css";
 import "@/styles/press.css";
 import "@/styles/home-concept.css";
@@ -131,37 +122,18 @@ const gtmId = rawGtmId && /^GTM-[A-Z0-9]+$/i.test(rawGtmId) ? rawGtmId : null;
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html
-      lang="en-IN"
-      className={`${fraunces.variable} ${geist.variable}`}
-      /* The intro script sets data-intro before hydration; that attribute is intentional. */
-      suppressHydrationWarning
-    >
+    <html lang="en-IN" className={`${fraunces.variable} ${geist.variable}`}>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteGraph) }}
         />
-        {/* Marks repeat visits before first paint and failsafe-reveals if client JS stalls. */}
-        <Script id="intro-seen" strategy="beforeInteractive">
-          {`try{if(sessionStorage.getItem("aesthedent:intro-seen")==="1"){document.documentElement.dataset.intro="seen";}else{setTimeout(function(){if(!window.__adIntroBooted){document.documentElement.dataset.intro="seen";try{sessionStorage.setItem("aesthedent:intro-seen","1");}catch(e){}}},3200);}}catch(e){}`}
-        </Script>
-        <noscript>
-          <style>{`
-            .site-loader { display: none !important; }
-            .site-content-root { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
-          `}</style>
-        </noscript>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteLoaderProvider>
-          <SmoothScroll>
-            {children}
-            <SiteFooter />
-          </SmoothScroll>
-          <WhatsAppFloat />
-        </SiteLoaderProvider>
+        {children}
+        <SiteFooter />
+        <WhatsAppFloat />
         {gtmId ? (
           <Script id="gtm-loader" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}

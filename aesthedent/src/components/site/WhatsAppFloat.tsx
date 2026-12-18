@@ -21,7 +21,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       className="wa-float"
-      aria-label="Chat with Aesthédent Clinic on WhatsApp"
+      aria-label="WhatsApp Us — Chat with Aesthédent Clinic"
       onClick={() => trackWhatsAppClick("floating_cta")}
     >
       <span className="wa-float__badge" aria-hidden="true">

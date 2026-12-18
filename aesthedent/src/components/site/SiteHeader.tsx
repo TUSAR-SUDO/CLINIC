@@ -1,14 +1,17 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, Phone } from "lucide-react";
 import { BrandMark } from "@/components/hero/Logo";
-import SiteMenu from "@/components/site/SiteMenu";
 import { CLINIC } from "@/lib/clinic";
 import { trackCallClick } from "@/lib/analytics";
+
+const SiteMenu = dynamic(() => import("@/components/site/SiteMenu"), {
+  ssr: false,
+});
 
 export interface SiteHeaderProps {
   /** Active page label for mobile drawer `aria-current`. */
@@ -38,32 +41,49 @@ export default function SiteHeader({
   onHashNavigate,
 }: SiteHeaderProps) {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
+  const [reduceMotion, setReduceMotion] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuMounted, setMenuMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 28,
-    restDelta: 0.001,
-  });
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    onScroll();
+    const rmMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncRm = () => setReduceMotion(rmMedia.matches);
+    syncRm();
+    rmMedia.addEventListener("change", syncRm);
+
+    let rafId = 0;
+    const syncScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 18);
+      if (showProgress && progressRef.current) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncScroll);
+    };
+
+    syncScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     const media = window.matchMedia("(min-width: 1024px)");
     const handleChange = () => {
       if (media.matches) setMenuOpen(false);
     };
     media.addEventListener("change", handleChange);
+
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       media.removeEventListener("change", handleChange);
+      rmMedia.removeEventListener("change", syncRm);
     };
-  }, []);
+  }, [showProgress]);
 
   const isOnHome = pathname === "/";
 
@@ -87,7 +107,7 @@ export default function SiteHeader({
       data-interior={showProgress ? "true" : "false"}
     >
       <div className="hc-header__inner">
-        <Link href="/" className="hc-brand" aria-label={`${CLINIC.name} — home`}>
+        <Link href="/" className="hc-brand">
           <BrandMark className="hc-brand__mark" />
           <span className="hc-brand__text">
             <span className="hc-brand__name">{CLINIC.name}</span>
@@ -134,7 +154,10 @@ export default function SiteHeader({
             aria-label="Open menu"
             aria-expanded={menuOpen}
             aria-controls="site-menu"
-            onClick={() => setMenuOpen(true)}
+            onClick={() => {
+              setMenuMounted(true);
+              setMenuOpen(true);
+            }}
           >
             <Menu size={19} strokeWidth={1.65} aria-hidden="true" />
           </button>
@@ -142,14 +165,12 @@ export default function SiteHeader({
       </div>
 
       {showProgress && !reduceMotion && (
-        <motion.span
-          className="spec-header__progress"
-          style={{ scaleX: progress }}
-          aria-hidden="true"
-        />
+        <span ref={progressRef} className="spec-header__progress" aria-hidden="true" />
       )}
 
-      <SiteMenu open={menuOpen} onClose={closeMenu} items={CLINIC.nav} activeLabel={label} />
+      {menuMounted ? (
+        <SiteMenu open={menuOpen} onClose={closeMenu} items={CLINIC.nav} activeLabel={label} />
+      ) : null}
     </header>
   );
 }
