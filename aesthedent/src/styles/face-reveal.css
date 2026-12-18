@@ -1,0 +1,755 @@
+
+
+/* ============================================================
+   FACE REVEAL — "One face, four services" section
+   ============================================================ */
+
+/* ---- Section layout ---- */
+.fr-section {
+  background: var(--bg-stone);
+  /* Right-hand rail keeps the mural's muscle callouts inside the viewport. */
+  padding: 6rem 8.5rem 6rem 2.5rem;
+  overflow: hidden;
+}
+
+.fr-section__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 6rem;
+  align-items: center;
+}
+
+/* ---- Text column ---- */
+.fr-section__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--berry);
+  margin: 0 0 1rem;
+}
+
+.fr-section__heading {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--dark-aubergine);
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.fr-section__body {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--dark-aubergine) 65%, transparent);
+  max-width: 480px;
+  margin: 0 0 2.5rem;
+}
+
+.fr-section__services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+}
+
+.fr-section__service {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.fr-section__service-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blush);
+  flex-shrink: 0;
+}
+
+.fr-section__service-link {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dark-aubergine);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.fr-section__service-link:hover {
+  color: var(--blush);
+}
+
+/* ---- Image column & arch frame ---- */
+.fr-section__image-col {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ---- FaceReveal core component ---- */
+.fr {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fr__frame {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  overflow: visible;
+  display: block;
+  cursor: crosshair;
+  /* The lens follows a held touch. Keeping the gesture local prevents the
+     page from scrolling underneath it. */
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+/* Arched window clips only the base illustration and anatomy mask */
+.fr__window {
+  position: relative;
+  width: 100%;
+  border-radius: 999px 999px 32px 32px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 8px color-mix(in srgb, var(--dark-aubergine) 8%, transparent),
+    0 16px 48px color-mix(in srgb, var(--dark-aubergine) 12%, transparent);
+  background: #f8f2ec;
+  display: block;
+}
+
+/* Base portrait image */
+.fr__base {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Anatomy reveal layer — CSS-mask lens */
+.fr__reveal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Lens mask: soft radial gradient */
+  -webkit-mask-image: radial-gradient(
+    circle var(--r, 0px) at var(--x, 50%) var(--y, 46%),
+    black 0%,
+    black 55%,
+    transparent 85%
+  );
+  mask-image: radial-gradient(
+    circle var(--r, 0px) at var(--x, 50%) var(--y, 46%),
+    black 0%,
+    black 55%,
+    transparent 85%
+  );
+  will-change: mask-position, opacity;
+}
+
+.fr__reveal-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ---- Hotspot dots ---- */
+.fr__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fr__dot-wrap {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.fr__dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--blush);
+  cursor: pointer;
+  padding: 0;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--blush) 25%, transparent),
+    0 2px 8px color-mix(in srgb, var(--dark-aubergine) 20%, transparent);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+  animation: fr-pulse 2.5s ease-in-out infinite;
+}
+
+.fr__dot:hover,
+.fr__dot--active {
+  background: var(--blush);
+  transform: scale(1.25);
+  animation: none;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--blush) 30%, transparent),
+    0 2px 12px color-mix(in srgb, var(--dark-aubergine) 25%, transparent);
+}
+
+.fr__dot:focus-visible {
+  outline: 2px solid var(--blush);
+  outline-offset: 3px;
+}
+
+.fr__dot-ring {
+  display: block;
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--blush) 45%, transparent);
+  animation: fr-ring 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes fr-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--blush) 22%, transparent), 0 2px 8px color-mix(in srgb, var(--dark-aubergine) 20%, transparent); }
+  50%       { box-shadow: 0 0 0 6px color-mix(in srgb, var(--blush) 12%, transparent), 0 2px 8px color-mix(in srgb, var(--dark-aubergine) 20%, transparent); }
+}
+
+@keyframes fr-ring {
+  0%, 100% { transform: scale(1);   opacity: 0.7; }
+  50%       { transform: scale(1.6); opacity: 0; }
+}
+
+/* ---- Hotspot popover card ---- */
+.fr__card {
+  position: absolute;
+  z-index: 25;
+  min-width: 150px;
+  max-width: 210px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.85rem 1.1rem;
+  box-shadow:
+    0 8px 24px color-mix(in srgb, var(--dark-aubergine) 14%, transparent),
+    0 2px 6px color-mix(in srgb, var(--dark-aubergine) 8%, transparent);
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.fr__card-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--dark-aubergine) 55%, transparent);
+  margin: 0 0 0.25rem;
+}
+
+.fr__card-text {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--dark-aubergine);
+  margin: 0 0 0.6rem;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.fr__card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--blush);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: gap 0.15s ease;
+}
+
+.fr__card-link:hover {
+  gap: 0.5rem;
+}
+
+/* ============================================================
+   JEWELLER'S LOUPE & BOTANICAL CALLOUTS
+   ============================================================ */
+
+/* ---- Feature 3: Jeweller's Loupe ---- */
+.fr-loupe {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 12;
+  will-change: transform, left, top, opacity;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fr-loupe__svg {
+  overflow: visible;
+  filter: drop-shadow(0 2px 8px rgba(58, 21, 48, 0.12));
+}
+
+.fr-loupe__rotating-text {
+  transform-origin: 0 0;
+  animation: fr-loupe-spin 45s linear infinite;
+}
+
+.fr-loupe__text {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+@keyframes fr-loupe-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ---- Feature 5: Botanical Leader Lines for Cards ---- */
+.fr-leader-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 22;
+}
+
+/* ============================================================
+   AUTHENTIC CLINIC WALL MURAL ANATOMY CALLOUTS (3D POP-OUT)
+   ============================================================ */
+.fr-anatomy-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+  overflow: visible;
+  perspective: 1000px;
+}
+
+.fr-anatomy-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fr-anatomy-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+.fr-anatomy-label {
+  position: absolute;
+  width: max-content;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(217, 167, 158, 0.5);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  color: #3A1530;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    0 3px 10px rgba(58, 21, 48, 0.08),
+    0 1px 3px rgba(58, 21, 48, 0.05);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+  z-index: 20;
+}
+
+/* Left side (Veins) fans out to the left into open space */
+.fr-anatomy-label--left {
+  transform: translate3d(-100%, -50%, 0);
+  transform-origin: right center;
+  text-align: right;
+  margin-left: -6px;
+}
+
+/* Right side (Muscles) fans out to the right into open space */
+.fr-anatomy-label--right {
+  transform: translate3d(0, -50%, 0);
+  transform-origin: left center;
+  text-align: left;
+  margin-left: 6px;
+}
+
+.fr-anatomy-label__name {
+  display: block;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.fr-anatomy-label__latin {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.56rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--dark-aubergine) 55%, transparent);
+  margin-top: 1px;
+}
+
+/* 3D POP-OUT ON HOVER / ACTIVE - LEFT SIDE (Pops out to the left) */
+.fr-anatomy-label--left:hover,
+.fr-anatomy-label--left.fr-anatomy-label--active {
+  transform: translate3d(-100%, calc(-50% - 6px), 40px) scale(1.18) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #fff7f5 100%) !important;
+  border-color: var(--blush) !important;
+  color: var(--dark-aubergine) !important;
+  box-shadow:
+    0 22px 42px -6px rgba(58, 21, 48, 0.32),
+    0 8px 18px -2px rgba(58, 21, 48, 0.18),
+    0 0 0 1px rgba(217, 167, 158, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+  z-index: 60 !important;
+}
+
+/* 3D POP-OUT ON HOVER / ACTIVE - RIGHT SIDE (Pops out to the right) */
+.fr-anatomy-label--right:hover,
+.fr-anatomy-label--right.fr-anatomy-label--active {
+  transform: translate3d(0, calc(-50% - 6px), 40px) scale(1.18) !important;
+  background: linear-gradient(135deg, #ffffff 0%, #fff7f5 100%) !important;
+  border-color: var(--blush) !important;
+  color: var(--dark-aubergine) !important;
+  box-shadow:
+    0 22px 42px -6px rgba(58, 21, 48, 0.32),
+    0 8px 18px -2px rgba(58, 21, 48, 0.18),
+    0 0 0 1px rgba(217, 167, 158, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+  z-index: 60 !important;
+}
+
+/* Color Accent Variations on Hover */
+.fr-anatomy-label--vein:hover,
+.fr-anatomy-label--vein.fr-anatomy-label--active {
+  border-color: #3D6BB3 !important;
+  color: #173872 !important;
+  box-shadow:
+    0 22px 42px -6px rgba(39, 80, 155, 0.36),
+    0 8px 18px -2px rgba(39, 80, 155, 0.2),
+    0 0 0 1px #3D6BB3,
+    inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+}
+
+.fr-anatomy-label--muscle:hover,
+.fr-anatomy-label--muscle.fr-anatomy-label--active {
+  border-color: #C45B72 !important;
+  color: #7B1A30 !important;
+  box-shadow:
+    0 22px 42px -6px rgba(180, 40, 70, 0.36),
+    0 8px 18px -2px rgba(180, 40, 70, 0.2),
+    0 0 0 1px #C45B72,
+    inset 0 1px 1px rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ============================================================
+   Feature 6: GUIDED TOUR PILL BAR UNDER THE ARCH
+   ============================================================ */
+.fr-tour {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  z-index: 30;
+}
+
+.fr-tour__pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 5px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 4px 16px color-mix(in srgb, var(--dark-aubergine) 8%, transparent),
+    0 1px 3px color-mix(in srgb, var(--dark-aubergine) 4%, transparent);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.fr-tour__pill {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #6E5A64;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.fr-tour__pill:hover {
+  color: var(--dark-aubergine);
+  background: rgba(217, 167, 158, 0.16);
+}
+
+.fr-tour__pill--active {
+  background: var(--dark-aubergine);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(58, 21, 48, 0.24);
+}
+
+.fr-tour__pill--active:hover {
+  background: var(--dark-aubergine);
+  color: #ffffff;
+}
+
+.fr-tour__pill--mural {
+  border: 1px dashed rgba(217, 167, 158, 0.7);
+}
+
+.fr-tour__pill--mural.fr-tour__pill--active {
+  border: 1px solid var(--dark-aubergine);
+}
+
+.fr-tour__mural-icon {
+  color: var(--blush);
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.fr-tour__pill--active .fr-tour__mural-icon {
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+/* ---- Reduced-motion fallback ---- */
+.fr-reduced {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fr-reduced__image-wrap {
+  width: 100%;
+  border-radius: 999px 999px 32px 32px;
+  overflow: hidden;
+}
+
+.fr-reduced__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fr-reduced__toggle {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.25rem;
+  border-radius: 99px;
+  border: 1.5px solid var(--dark-aubergine);
+  background: transparent;
+  color: var(--dark-aubergine);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.fr-reduced__toggle:hover {
+  background: var(--dark-aubergine);
+  color: white;
+}
+
+/* ---- Debug overlays ---- */
+.fr__debug-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(0 0 0 / 0.75);
+  color: #fff;
+  font-size: 10px;
+  font-family: monospace;
+  padding: 2px 5px;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 99;
+}
+
+.fr__debug-label {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0 0 0 / 0.7);
+  color: #fff;
+  font-size: 9px;
+  font-family: monospace;
+  padding: 1px 4px;
+  border-radius: 3px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 99;
+}
+
+/* ---- Reduced-motion overrides ---- */
+@media (prefers-reduced-motion: reduce) {
+  .fr__dot { animation: none; }
+  .fr__dot-ring { animation: none; }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 900px) {
+  .fr-section {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+
+  .fr-section__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* On mobile, text is first in DOM so it appears above image naturally */
+  .fr-section__body {
+    max-width: 100%;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .fr-section__heading {
+    font-size: 1.75rem;
+  }
+
+  .fr__card {
+    min-width: 130px;
+    max-width: 160px;
+    font-size: 0.75rem;
+    padding: 0.6rem 0.8rem;
+  }
+}
+
+/* Anatomy interaction lock: dragging the dial must not scroll the page. */
+.fr--anatomy-mode .fr__frame {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+/* Keep the connected callouts on phones: shrink the arch and let the
+   labels wrap inside the side gutters instead of pushing off-screen. */
+@media (max-width: 900px) {
+  .fr__frame {
+    max-width: min(55vw, 250px);
+    margin: 0 auto;
+  }
+
+  .fr-anatomy-label {
+    max-width: min(20vw, 96px);
+    padding: 2px 6px;
+    font-size: 0.56rem;
+    line-height: 1.12;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .fr-anatomy-label__latin {
+    display: none;
+  }
+
+  .fr-anatomy-label--left {
+    margin-left: -4px;
+  }
+
+  .fr-anatomy-label--right {
+    margin-left: 4px;
+  }
+
+  /* Keep the active callout inside the phone gutter rather than scaling
+     its already-narrow pill off the edge. */
+  .fr-anatomy-label--left:hover,
+  .fr-anatomy-label--left.fr-anatomy-label--active {
+    transform: translate3d(-100%, calc(-50% - 4px), 0) !important;
+  }
+
+  .fr-anatomy-label--right:hover,
+  .fr-anatomy-label--right.fr-anatomy-label--active {
+    transform: translate3d(0, calc(-50% - 4px), 0) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .fr__frame {
+    max-width: 54vw;
+  }
+
+  .fr-anatomy-label {
+    max-width: 21vw;
+    padding: 2px 5px;
+    font-size: 0.5rem;
+    line-height: 1.08;
+  }
+}
+
+
+/* ============================================================
+   LAZY DYNAMIC COMPONENT PLACEHOLDERS (ZERO LAYOUT SHIFT)
+   ============================================================ */
+
+.fr-lazy-slot {
+  width: 100%;
+}
+
+.fr__window--placeholder {
+  aspect-ratio: 454 / 900;
+  width: 100%;
+}
+
+.fr-tour--placeholder {
+  min-height: 2.6rem;
+}
+

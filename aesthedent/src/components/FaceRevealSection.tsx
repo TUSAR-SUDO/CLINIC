@@ -1,4 +1,5 @@
 import FaceRevealLazy from "./FaceRevealLazy";
+import "@/styles/face-reveal.css";
 
 export default function FaceRevealSection() {
   return (

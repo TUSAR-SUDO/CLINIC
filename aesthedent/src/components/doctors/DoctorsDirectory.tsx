@@ -2,14 +2,6 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
 import { ArrowRight, Calendar, MapPin, Phone, Stethoscope, X } from "lucide-react";
 import { CLINIC } from "@/lib/clinic";
 import { trackCallClick } from "@/lib/analytics";
@@ -132,48 +124,52 @@ const FILTERS: readonly ClinicalFocus[] = [
   "Oral Surgery",
 ];
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
 export default function DoctorsDirectory() {
-  const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<ClinicalFocus>("All");
   const [selectedDoctor, setSelectedDoctor] = useState<DoctorProfile | null>(null);
   const bannerRef = useRef<HTMLDivElement>(null);
   const canHoverRef = useRef(false);
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const springX = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.6 });
-  const springY = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.6 });
-
-  const wedgeX = useTransform(springX, (v) => v * -10);
-  const haloX = useTransform(springX, (v) => v * 8);
-  const haloY = useTransform(springY, (v) => v * 6);
-  const teamX = useTransform(springX, (v) => v * 14);
-  const teamY = useTransform(springY, (v) => v * 8);
-  const tagX = useTransform(springX, (v) => v * 22);
-  const tagY = useTransform(springY, (v) => v * 14);
+  const rafRef = useRef(0);
 
   useEffect(() => {
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const sync = () => {
-      canHoverRef.current = finePointer.matches && !reduceMotion;
+      canHoverRef.current = finePointer.matches && !rm.matches;
     };
     sync();
+    rm.addEventListener("change", sync);
     finePointer.addEventListener("change", sync);
-    return () => finePointer.removeEventListener("change", sync);
-  }, [reduceMotion]);
+    return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+      rm.removeEventListener("change", sync);
+      finePointer.removeEventListener("change", sync);
+    };
+  }, []);
+
+  function setBannerParallax(nx: number, ny: number) {
+    if (!bannerRef.current) return;
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = window.requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const el = bannerRef.current;
+      if (!el) return;
+      el.style.setProperty("--doc-mx", nx.toFixed(3));
+      el.style.setProperty("--doc-my", ny.toFixed(3));
+    });
+  }
 
   function handleBannerMove(e: PointerEvent<HTMLDivElement>) {
     if (!canHoverRef.current || !bannerRef.current) return;
     const rect = bannerRef.current.getBoundingClientRect();
-    rawX.set(((e.clientX - rect.left) / rect.width) * 2 - 1);
-    rawY.set(((e.clientY - rect.top) / rect.height) * 2 - 1);
+    setBannerParallax(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      ((e.clientY - rect.top) / rect.height) * 2 - 1,
+    );
   }
 
   function handleBannerLeave() {
-    rawX.set(0);
-    rawY.set(0);
+    setBannerParallax(0, 0);
   }
 
   const visibleDoctors =
@@ -201,11 +197,7 @@ export default function DoctorsDirectory() {
             onPointerMove={handleBannerMove}
             onPointerLeave={handleBannerLeave}
           >
-            <motion.div
-              className="doc-hero__wedge"
-              style={reduceMotion ? undefined : { x: wedgeX }}
-              aria-hidden="true"
-            />
+            <div className="doc-hero__wedge" aria-hidden="true" />
 
             <div className="doc-hero__grid">
               <div className="doc-hero__copy">
@@ -227,33 +219,23 @@ export default function DoctorsDirectory() {
               </div>
 
               <div className="doc-hero__stage">
-                <motion.div
-                  className="doc-hero__halo"
-                  style={reduceMotion ? undefined : { x: haloX, y: haloY }}
-                  aria-hidden="true"
-                />
+                <div className="doc-hero__halo" aria-hidden="true" />
 
-                <motion.div
-                  className="doc-hero__logo-bg"
-                  style={reduceMotion ? undefined : { x: haloX, y: haloY }}
-                  aria-hidden="true"
-                >
+                <div className="doc-hero__logo-bg" aria-hidden="true">
                   <Image
                     src="/images/logo/aesthedent-mark.png"
                     alt=""
-                    width={420}
-                    height={420}
-                    sizes="(max-width: 899px) 220px, 340px"
-                    loading="eager"
-                    fetchPriority="low"
+                    width={200}
+                    height={200}
+                    sizes="(max-width: 899px) 185px, 260px"
+                    quality={75}
+                    priority
+                    fetchPriority="high"
                     className="doc-hero__logo-img"
                   />
-                </motion.div>
+                </div>
 
-                <motion.div
-                  className="doc-hero__cutout-wrap"
-                  style={reduceMotion ? undefined : { x: teamX, y: teamY }}
-                >
+                <div className="doc-hero__cutout-wrap">
                   <Image
                     src="/images/doctors/team-banner-pure.webp"
                     alt="Aesthédent Clinic clinical team"
@@ -261,18 +243,16 @@ export default function DoctorsDirectory() {
                     height={911}
                     priority
                     fetchPriority="high"
-                    sizes="(max-width: 899px) 92vw, 680px"
+                    sizes="(max-width: 899px) 365px, 640px"
+                    quality={78}
                     className="doc-hero__img"
                   />
-                </motion.div>
+                </div>
 
-                <motion.div
-                  className="doc-hero__float"
-                  style={reduceMotion ? undefined : { x: tagX, y: tagY }}
-                >
+                <div className="doc-hero__float">
                   <MapPin size={13} strokeWidth={1.8} aria-hidden="true" />
                   <span>Old Town · Bhubaneswar</span>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
@@ -314,9 +294,11 @@ export default function DoctorsDirectory() {
               <Image
                 src={LEAD_DOCTOR.image}
                 alt={LEAD_DOCTOR.alt}
-                width={682}
-                height={1024}
-                sizes="(max-width: 820px) 90vw, 440px"
+                width={400}
+                height={600}
+                sizes="(max-width: 820px) 220px, 400px"
+                quality={78}
+                loading="lazy"
                 className="doc-spotlight__img"
               />
             </div>
@@ -390,9 +372,11 @@ export default function DoctorsDirectory() {
                   <Image
                     src={doc.image}
                     alt={doc.alt}
-                    width={760}
-                    height={1140}
-                    sizes="(max-width: 560px) 84vw, (max-width: 1120px) 38vw, 290px"
+                    width={360}
+                    height={540}
+                    sizes="(max-width: 560px) 320px, (max-width: 1120px) 300px, 280px"
+                    quality={78}
+                    loading="lazy"
                     className="doc-card__img"
                   />
                 </div>
@@ -441,9 +425,11 @@ export default function DoctorsDirectory() {
               <Image
                 src="/images/doctors/helping-team.webp"
                 alt="Aesthédent nursing and patient care support team"
-                width={1200}
-                height={800}
-                sizes="(max-width: 820px) 92vw, 620px"
+                width={900}
+                height={600}
+                sizes="(max-width: 820px) 90vw, 560px"
+                quality={78}
+                loading="lazy"
                 className="doc-support__img"
               />
             </div>
@@ -484,8 +470,9 @@ export default function DoctorsDirectory() {
                         alt={member.alt}
                         width={400}
                         height={600}
-                        sizes="(max-width: 768px) 160px, 240px"
-                        quality={88}
+                        sizes="(max-width: 768px) 120px, 180px"
+                        quality={82}
+                        loading="lazy"
                         className="doc-support__avatar-img"
                       />
                     </div>
@@ -518,29 +505,19 @@ export default function DoctorsDirectory() {
       </section>
 
       {/* 5. Slide-Over Profile Drawer */}
-      <AnimatePresence>
-        {selectedDoctor ? (
-          <motion.div
-            key="doc-drawer-backdrop"
-            className="doc-drawer-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0.12 : 0.24, ease: EASE }}
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setSelectedDoctor(null);
-            }}
+      {selectedDoctor ? (
+        <div
+          className="doc-drawer-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedDoctor(null);
+          }}
+        >
+          <aside
+            className="doc-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedDoctor.name}
           >
-            <motion.aside
-              className="doc-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label={selectedDoctor.name}
-              initial={reduceMotion ? { opacity: 0 } : { x: "100%" }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={reduceMotion ? { opacity: 0 } : { x: "100%" }}
-              transition={{ duration: reduceMotion ? 0.12 : 0.34, ease: EASE }}
-            >
               <div className="doc-drawer__head">
                 <span className="doc-tag">
                   Doctor {selectedDoctor.index} · {selectedDoctor.tagLabel}
@@ -637,10 +614,9 @@ export default function DoctorsDirectory() {
                   <span>Call Desk</span>
                 </a>
               </div>
-            </motion.aside>
-          </motion.div>
+            </aside>
+          </div>
         ) : null}
-      </AnimatePresence>
     </main>
   );
 }

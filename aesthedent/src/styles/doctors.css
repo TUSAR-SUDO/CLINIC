@@ -42,6 +42,8 @@
     linear-gradient(145deg, #f3d5de 0%, #e5b7cd 34%, #d3a7da 68%, #f2cbb8 100%);
   clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
   pointer-events: none;
+  transform: translate3d(calc(var(--doc-mx, 0) * -10px), 0, 0);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .doc-hero__grid {
@@ -138,6 +140,8 @@
   border: 1px dashed rgba(107, 34, 55, 0.24);
   background: radial-gradient(circle, rgba(255, 250, 247, 0.55) 0%, transparent 72%);
   pointer-events: none;
+  transform: translate3d(calc(-50% + var(--doc-mx, 0) * 8px), calc(var(--doc-my, 0) * 6px), 0);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .doc-hero__logo-bg {
@@ -151,6 +155,8 @@
   opacity: 0.3;
   pointer-events: none;
   filter: drop-shadow(0 14px 28px rgba(107, 34, 55, 0.16));
+  transform: translate3d(calc(var(--doc-mx, 0) * 8px), calc(var(--doc-my, 0) * 6px), 0);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .doc-hero__logo-img {
@@ -166,6 +172,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  transform: translate3d(calc(var(--doc-mx, 0) * 14px), calc(var(--doc-my, 0) * 8px), 0);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .doc-hero__img {
@@ -194,6 +202,8 @@
   font-size: 0.72rem;
   font-weight: 600;
   box-shadow: 0 10px 24px -16px rgba(42, 14, 30, 0.3);
+  transform: translate3d(calc(var(--doc-mx, 0) * 22px), calc(var(--doc-my, 0) * 14px), 0);
+  transition: transform 0.25s var(--ease-out);
 }
 
 /* Filter Bar */
@@ -763,6 +773,24 @@
 }
 
 /* ── 5. Slide-Over Profile Drawer ───────────────────────────────────────── */
+@keyframes docBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes docDrawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 .doc-drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -771,6 +799,7 @@
   backdrop-filter: blur(6px);
   display: flex;
   justify-content: flex-end;
+  animation: docBackdropIn 0.22s var(--ease-out) both;
 }
 
 .doc-drawer {
@@ -784,6 +813,14 @@
   flex-direction: column;
   gap: 1.15rem;
   box-shadow: -20px 0 60px -25px rgba(28, 10, 22, 0.45);
+  animation: docDrawerIn 0.3s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-drawer-backdrop,
+  .doc-drawer {
+    animation-duration: 0.01ms;
+  }
 }
 
 .doc-drawer__head {
