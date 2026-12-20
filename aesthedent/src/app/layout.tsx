@@ -25,7 +25,7 @@ const siteUrl = SITE_URL;
 
 const homeTitle = "Aesthédent — Dentist, Skin, Hair & PMU in Bhubaneswar";
 const homeDescription =
-  "Dental, skin, hair and PMU clinic on Lingaraj Temple Road, Old Town, Bhubaneswar, near Samantarapur. Book with Dr. Manisha Mohanty — call 96924 85602.";
+  "Dental, skin, hair and PMU clinic at 265, Giani Zail Singh Rd, Basisthanagar, Old Town, Bhubaneswar. Book with Dr. Manisha Mohanty — call 96924 85602.";
 
 /** Name variants people actually type, including the unaccented spelling. */
 const KEYWORDS = [
@@ -34,7 +34,7 @@ const KEYWORDS = [
   "Aesthedent Clinic",
   "Aesthedent Bhubaneswar",
   "dental clinic Old Town Bhubaneswar",
-  "dentist Lingaraj Temple Road",
+  "dentist Giani Zail Singh Road Basisthanagar",
   "dental clinic Samantarapur",
   "skin clinic Bhubaneswar",
   "acne and pigmentation treatment Bhubaneswar",

@@ -13,15 +13,15 @@ export const CLINIC = {
   wordmark: "AESTHÉDENT",
   tagline: "The expertise you desire & the experience you deserve...",
   address: {
-    line1: "Plot No. 767, Lingaraj Temple Road",
-    line2: "Giani Zail Singh Road, Old Town",
-    landmark: "In front of Moon Eye Hospital, near Barada Matha",
+    line1: "265, Giani Zail Singh Rd",
+    line2: "Basisthanagar, Old Town",
+    landmark: "Plus Code: 6RPQ+52 Bhubaneswar",
     city: "Bhubaneswar",
     state: "Odisha",
     postalCode: "751002",
     country: "IN",
-    shortLine1: "Plot 767, Lingaraj Temple Rd",
-    shortLine2: "Old Town, Bhubaneswar",
+    shortLine1: "265, Giani Zail Singh Rd",
+    shortLine2: "Basisthanagar, Old Town",
   },
   maps: {
     placeQuery:

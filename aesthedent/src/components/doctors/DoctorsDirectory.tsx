@@ -39,7 +39,7 @@ const DOCTORS: readonly DoctorProfile[] = [
     focus: "Dentistry",
     tagLabel: "Founder & Clinic Head",
     designation: "Dentist",
-    websiteRole: "Lead Clinician · Founder & Clinic Head",
+    websiteRole: "Lead Clinical Founder and Clinic Head",
     qualifications: "BDS, MPH, FMC, FAD",
     experience: "10+ Years",
     achievement: "Gold Medalist",
@@ -115,6 +115,7 @@ const DOCTORS: readonly DoctorProfile[] = [
 ];
 
 const LEAD_DOCTOR = DOCTORS[0];
+const TEAM_DOCTORS = DOCTORS.slice(1);
 
 const FILTERS: readonly ClinicalFocus[] = [
   "All",
@@ -174,8 +175,8 @@ export default function DoctorsDirectory() {
 
   const visibleDoctors =
     filter === "All"
-      ? DOCTORS
-      : DOCTORS.filter((doc) => doc.focus === filter);
+      ? TEAM_DOCTORS
+      : TEAM_DOCTORS.filter((doc) => doc.focus === filter);
 
   useEffect(() => {
     if (!selectedDoctor) return;
@@ -276,7 +277,7 @@ export default function DoctorsDirectory() {
               })}
             </div>
             <p className="doc-filters__count">
-              Showing {visibleDoctors.length} clinician
+              Showing {visibleDoctors.length} team clinician
               {visibleDoctors.length === 1 ? "" : "s"}
             </p>
           </div>
@@ -305,7 +306,7 @@ export default function DoctorsDirectory() {
 
             <div className="doc-spotlight__body">
               <span className="doc-tag">
-                Doctor {LEAD_DOCTOR.index} · {LEAD_DOCTOR.websiteRole}
+                {LEAD_DOCTOR.websiteRole}
               </span>
               <h2 id="lead-doctor-heading" className="doc-spotlight__name">
                 {LEAD_DOCTOR.name}
@@ -368,7 +369,6 @@ export default function DoctorsDirectory() {
             {visibleDoctors.map((doc) => (
               <article key={doc.id} className="doc-card">
                 <div className="doc-card__stage" data-dept={doc.focus}>
-                  <span className="doc-card__index">{doc.index}</span>
                   <Image
                     src={doc.image}
                     alt={doc.alt}
@@ -520,7 +520,7 @@ export default function DoctorsDirectory() {
           >
               <div className="doc-drawer__head">
                 <span className="doc-tag">
-                  Doctor {selectedDoctor.index} · {selectedDoctor.tagLabel}
+                  {selectedDoctor.tagLabel}
                 </span>
                 <button
                   type="button"

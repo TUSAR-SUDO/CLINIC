@@ -18,14 +18,14 @@ export const WEBSITE_NODE_ID = `${SITE_URL}/#website`;
 export const SITE_LAST_UPDATED = "2026-12-16";
 
 /**
- * Localities the clinic presents itself as serving. "Old Town" and
- * "Lingaraj Temple Road" come from the address; Samantarapur is the adjoining
- * locality the owner asked to be found for. Kept as a service area — not a
- * second street address.
+ * Localities the clinic presents itself as serving. "Old Town",
+ * "Basisthanagar", and "Giani Zail Singh Rd" come from the Google Maps listing;
+ * Samantarapur is the adjoining locality the owner asked to be found for.
  */
 export const AREAS_SERVED = [
   "Old Town",
-  "Lingaraj Temple Road",
+  "Basisthanagar",
+  "Giani Zail Singh Rd",
   "Samantarapur",
   "Bhubaneswar",
   "Odisha",
