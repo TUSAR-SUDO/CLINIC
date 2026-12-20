@@ -122,7 +122,7 @@ const gtmId = rawGtmId && /^GTM-[A-Z0-9]+$/i.test(rawGtmId) ? rawGtmId : null;
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${frauncesItalic.variable} ${geist.variable}`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${fraunces.variable} ${frauncesItalic.variable} ${geist.variable}`}>
       <body>
         <script
           type="application/ld+json"
