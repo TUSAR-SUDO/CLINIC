@@ -15,7 +15,7 @@ const TeamLanyardRail = dynamic(
 
 export default function TeamRailLazy(props: TeamLanyardRailProps) {
   const slotRef = useRef<HTMLDivElement>(null);
-  const shouldLoad = useNearViewport(slotRef, { rootMargin: "450px 0px" });
+  const shouldLoad = useNearViewport(slotRef, { rootMargin: "200px 0px" });
 
   return (
     <div className="our-clinic__rail-slot" ref={slotRef}>

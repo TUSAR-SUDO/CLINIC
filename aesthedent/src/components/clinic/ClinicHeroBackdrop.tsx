@@ -52,6 +52,7 @@ export default function ClinicHeroBackdrop() {
         alt=""
         fill
         priority
+        fetchPriority="high"
         sizes="100vw"
         className="our-clinic__hero-photo"
       />

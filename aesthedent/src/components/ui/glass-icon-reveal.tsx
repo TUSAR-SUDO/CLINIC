@@ -1015,6 +1015,8 @@ function startEngine(
   let outro = 0;
   let dirty = true;
   let visible = false;
+  let scrolling = false;
+  let scrollTimer = 0;
   let lost = false;
   let raf = 0;
   let last = 0;
@@ -1062,7 +1064,7 @@ function startEngine(
       }
     }
     if (dirty && logo && renderer && !lost) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const cw = canvas.clientWidth;
       const ch = canvas.clientHeight;
       const w = Math.max(1, Math.round(cw * dpr));
@@ -1075,14 +1077,32 @@ function startEngine(
       renderer.render(frameAt(Math.min(time, end), P, outro), w, h, tile * dpr);
       dirty = false;
     }
-    if (visible && playing && logo && !lost) raf = requestAnimationFrame(tick);
+    if (visible && !scrolling && playing && logo && !lost) raf = requestAnimationFrame(tick);
   }
 
   function kick() {
-    if (raf || !visible || lost) return;
+    if (raf || !visible || scrolling || lost) return;
     last = performance.now();
     raf = requestAnimationFrame(tick);
   }
+
+  const onScroll = () => {
+    if (!visible) return;
+    if (!scrolling) {
+      scrolling = true;
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }
+    if (scrollTimer) window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => {
+      scrollTimer = 0;
+      scrolling = false;
+      kick();
+    }, 140);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   const io = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -1151,6 +1171,8 @@ function startEngine(
     },
     dispose() {
       if (raf) cancelAnimationFrame(raf);
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+      window.removeEventListener("scroll", onScroll);
       io.disconnect();
       ro.disconnect();
       canvas.removeEventListener("webglcontextlost", onLost);
