@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import SiteFooter from "@/components/site/SiteFooter";
 import WhatsAppFloat from "@/components/site/WhatsAppFloat";
-import { fraunces, geist } from "@/lib/fonts";
+import { fraunces, frauncesItalic, geist } from "@/lib/fonts";
 import {
   SITE_NAME,
   clinicNode,
@@ -122,7 +122,7 @@ const gtmId = rawGtmId && /^GTM-[A-Z0-9]+$/i.test(rawGtmId) ? rawGtmId : null;
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${geist.variable}`}>
+    <html lang="en-IN" className={`${fraunces.variable} ${frauncesItalic.variable} ${geist.variable}`}>
       <body>
         <script
           type="application/ld+json"

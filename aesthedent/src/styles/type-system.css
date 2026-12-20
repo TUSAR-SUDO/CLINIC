@@ -47,7 +47,22 @@
 .home-visit__card-title,
 .how-section__kicker {
   font-family: var(--type-display);
-  font-variation-settings: "opsz" var(--type-opsz, 96), "SOFT" 45, "WONK" 0;
+}
+
+.hc-headline em,
+.hc-services__title em,
+.dental-hero__title em,
+.spec-hero__title em,
+.spec-focus__title em,
+.our-clinic__title em,
+.our-clinic__h2 em,
+.doc-hero__title em,
+.doc-section-title em,
+.cnt-title em,
+.site-map__title em {
+  font-family: var(--font-fraunces-italic), var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
 }
 
 /* Italic emphasis reads with the same weight on every page. */
@@ -57,9 +72,8 @@
 .spec-focus__title em,
 .our-clinic__title em,
 .home-visit__card-title em,
-  .how-section__kicker em {
-  font-weight: var(--type-em-weight);
-  font-variation-settings: "opsz" var(--type-opsz, 96), "SOFT" 45, "WONK" 0;
+.how-section__kicker em {
+  font-weight: 400;
 }
 
 /* Eyebrows and kickers: one size, one tracking, one weight. Each element keeps
