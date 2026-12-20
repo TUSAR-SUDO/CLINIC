@@ -51,7 +51,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 82, 84, 86, 88],
+    qualities: [75, 78, 82, 84, 86, 88],
   },
   async headers() {
     return [

@@ -53,7 +53,7 @@ export default function CrossLinks({ data }: { data: SpecialtyContent }) {
                     src={item.image}
                     alt={item.alt}
                     fill
-                    sizes="(max-width: 980px) 100vw, 30vw"
+                    sizes="(max-width: 980px) 100vw, (max-width: 1280px) 28vw, 360px"
                     className="spec-more__image"
                     quality={82}
                   />

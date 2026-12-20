@@ -223,7 +223,7 @@ export default function SpecialtyHero({ data }: { data: SpecialtyContent }) {
                   fill
                   preload
                   fetchPriority="high"
-                  sizes="(max-width: 900px) 100vw, 48vw"
+                  sizes="(max-width: 900px) 100vw, (max-width: 1280px) 44vw, 560px"
                   className="spec-hero__image"
                   style={{ objectPosition: data.heroPosition }}
                   quality={88}

@@ -742,6 +742,13 @@
 
 .fr-lazy-slot {
   width: 100%;
+  min-height: clamp(560px, 78vw, 760px);
+}
+
+@media (max-width: 900px) {
+  .fr-lazy-slot {
+    min-height: 600px;
+  }
 }
 
 .fr__window--placeholder {
