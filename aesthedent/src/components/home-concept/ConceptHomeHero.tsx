@@ -111,7 +111,7 @@ export default function ConceptHomeHero() {
                     aria-hidden="true"
                   />
                   <span>
-                    {status ? `${status.label} · ${status.detail}` : "Lingaraj Temple Rd"}
+                    {status ? `${status.label} · ${status.detail}` : "Giani Zail Singh Rd"}
                   </span>
                 </span>
               </div>

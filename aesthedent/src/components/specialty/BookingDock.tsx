@@ -51,7 +51,7 @@ export default function BookingDock({ bookingLabel, theme }: BookingDockProps) {
 
   return (
     <div className="spec-dock" data-theme={theme} data-visible={visible ? "true" : "false"}>
-      <a className="spec-dock__book" href={CLINIC.bookingHref}>
+      <a className="spec-dock__book" href="/contact">
         {bookingLabel}
         <ArrowUpRight size={15} strokeWidth={1.9} aria-hidden="true" />
       </a>

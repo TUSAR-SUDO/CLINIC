@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Phone } from "lucide-react";
 import type { FolderFile } from "@/components/ui/glass-folder";
@@ -20,6 +21,7 @@ import { scrollToSection } from "@/lib/smooth-scroll";
 import type { SpecialtyContent } from "@/lib/specialty";
 
 export default function JourneyFolder({ data }: { data: SpecialtyContent }) {
+  const router = useRouter();
   const frameRef = useRef<HTMLDivElement>(null);
   const shouldLoadFolder = useNearViewport(frameRef, { rootMargin: "450px 0px" });
   const [width, setWidth] = useState(360);
@@ -57,7 +59,7 @@ export default function JourneyFolder({ data }: { data: SpecialtyContent }) {
     {
       label: data.bookingLabel,
       onSelect: () => {
-        window.location.href = CLINIC.bookingHref;
+        router.push("/contact");
       },
     },
     {
@@ -100,7 +102,7 @@ export default function JourneyFolder({ data }: { data: SpecialtyContent }) {
                 variant={data.theme === "dark" ? "cream" : "aubergine"}
                 width={214}
                 height={44}
-                href={CLINIC.bookingHref}
+                href="/contact"
               />
               <a className="spec-folder__phone" href={CLINIC.phone.primaryHref}>
                 <Phone size={15} strokeWidth={1.7} aria-hidden="true" />
@@ -114,7 +116,13 @@ export default function JourneyFolder({ data }: { data: SpecialtyContent }) {
           <div className="spec-folder__frame" ref={frameRef}>
             {shouldLoadFolder ? (
               <GlassFolder
-                label={data.id === "hair" ? "Your hair plan" : "Your PMU plan"}
+                label={
+                  data.id === "hair"
+                    ? "Your hair plan"
+                    : data.id === "skin"
+                      ? "Your skin plan"
+                      : "Your PMU plan"
+                }
                 meta="3 pages"
                 tone={data.theme}
                 art={data.folderArt}

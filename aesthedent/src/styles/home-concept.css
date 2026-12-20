@@ -1133,6 +1133,12 @@
 
   .hc-arch__status {
     min-width: 0;
+    overflow: visible;
+    padding-left: 4px;
+  }
+
+  .hc-arch__status > span:last-child {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
   }
