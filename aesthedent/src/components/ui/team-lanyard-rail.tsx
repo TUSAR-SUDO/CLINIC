@@ -476,9 +476,10 @@ const BadgeFaces = React.memo(function BadgeFaces({
             className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]"
             style={{ boxShadow: "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)" }}
           >
-            <span className="relative flex size-full items-end justify-center overflow-hidden rounded-full bg-muted pt-[12%]">
-              <Silhouette />
-              {!failed && (
+            <span className="relative block size-full overflow-hidden rounded-full bg-muted pt-[10%]">
+              {failed ? (
+                <Silhouette />
+              ) : (
                 <span className="relative block size-full">
                   <Image
                     src={item.image}
