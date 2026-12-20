@@ -37,7 +37,7 @@ export default function ContactHub() {
   const waHref = `https://wa.me/919692485602?text=${waMessage}`;
 
   return (
-    <main className="cnt-page">
+    <main id="main" className="cnt-page">
       <section className="cnt-hero">
         <div className="cnt-shell">
           <div className="cnt-hero__card">

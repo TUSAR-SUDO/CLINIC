@@ -172,7 +172,7 @@ export default function DentalHero() {
             <a
               href={CLINIC.phone.primaryHref}
               className="dental-hero__call-pill"
-              aria-label={`Call the clinic at ${CLINIC.phone.primaryDisplay}`}
+              aria-label={`Call ${CLINIC.phone.primaryDisplay} — Aesthédent Clinic`}
             >
               <Phone size={13} strokeWidth={2} className="dental-hero__call-icon" />
               <span>Call {CLINIC.phone.primaryDisplay}</span>

@@ -180,7 +180,7 @@
   font-family: var(--font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.05em;
-  color: #8C7F7A;
+  color: #6A5C57;
   font-weight: 500;
 }
 
@@ -207,7 +207,7 @@
   font-family: var(--font-sans);
   font-size: 0.65rem;
   letter-spacing: 0.06em;
-  color: #8C7F7A;
+  color: #6A5C57;
   transition: color 0.2s ease;
 }
 
@@ -246,11 +246,11 @@
   font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
-  color: #8C7F7A;
+  color: #6A5C57;
 }
 
 .dental-hero__bread-link {
-  color: #8C7F7A;
+  color: #6A5C57;
   transition: color 0.2s ease;
 }
 
@@ -587,7 +587,7 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: #8C7F7A;
+  color: #6A5C57;
 }
 
 .treatment-card__body {

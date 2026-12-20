@@ -187,7 +187,7 @@ export default function SpecialtyHero({ data }: { data: SpecialtyContent }) {
             <a
               href={CLINIC.phone.primaryHref}
               className="spec-hero__call"
-              aria-label={`Call the clinic at ${CLINIC.phone.primaryDisplay}`}
+              aria-label={`Call ${CLINIC.phone.primaryDisplay} — Aesthédent Clinic`}
             >
               <Phone size={13} strokeWidth={2} aria-hidden="true" />
               Call {CLINIC.phone.primaryDisplay}

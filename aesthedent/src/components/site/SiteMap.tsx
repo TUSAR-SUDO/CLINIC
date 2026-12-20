@@ -1,19 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { CLINIC } from "@/lib/clinic";
-import { useNearViewport } from "@/lib/use-near-viewport";
 
 const ADDRESS = `${CLINIC.address.line1}, ${CLINIC.address.line2}, ${CLINIC.address.city} ${CLINIC.address.postalCode}`;
 const DIRECTIONS_HREF = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 const EMBED_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=&z=16&ie=UTF8&iwloc=near&output=embed`;
 
 export default function SiteMap() {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const nearViewport = useNearViewport(frameRef, { rootMargin: "400px 0px" });
   const [userRequested, setUserRequested] = useState(false);
-  const shouldLoadMap = nearViewport || userRequested;
 
   return (
     <section className="site-map" id="clinic-map" aria-labelledby="site-map-title">
@@ -43,8 +39,8 @@ export default function SiteMap() {
           </a>
         </div>
 
-        <div className="site-map__frame" ref={frameRef}>
-          {shouldLoadMap ? (
+        <div className="site-map__frame">
+          {userRequested ? (
             <iframe
               title={`Map showing ${CLINIC.name} at ${ADDRESS}`}
               src={EMBED_SRC}
