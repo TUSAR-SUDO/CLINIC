@@ -1,30 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Reveal } from "@/components/motion/Reveal";
 import { CLINIC } from "@/lib/clinic";
 
-const DENTISTS = CLINIC.doctors;
-
+const LEAD_DENTIST = CLINIC.doctors[0];
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function MeetDentists() {
-  const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
-  const cardRefs = useRef<Array<HTMLElement | null>>([]);
-
-  const cycle = (direction: -1 | 1) => {
-    const next = (active + direction + DENTISTS.length) % DENTISTS.length;
-    setActive(next);
-    cardRefs.current[next]?.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "nearest",
-      inline: "nearest",
-    });
-  };
 
   return (
     <section
@@ -38,84 +25,50 @@ export default function MeetDentists() {
             <h2 className="dentists-section__kicker" id="dentists-title">
               MEET YOUR
               <br />
-              DENTISTS
+              DENTIST
             </h2>
-          </Reveal>
-
-          <Reveal delay={0.1} className="dentists-section__controls">
-            <button
-              type="button"
-              onClick={() => cycle(-1)}
-              className="dentists-section__ctrl-btn"
-              aria-label="Highlight previous dentist"
-            >
-              <ArrowLeft size={16} strokeWidth={1.8} />
-            </button>
-            <button
-              type="button"
-              onClick={() => cycle(1)}
-              className="dentists-section__ctrl-btn dentists-section__ctrl-btn--active"
-              aria-label="Highlight next dentist"
-            >
-              <ArrowRight size={16} strokeWidth={1.8} />
-            </button>
-            <span className="sr-only" aria-live="polite">
-              Highlighted dentist: {DENTISTS[active].name}
-            </span>
           </Reveal>
         </div>
 
         <div className="dentists-section__list">
-          {DENTISTS.map((doctor, index) => (
-            <motion.article
-              key={doctor.name}
-              ref={(element) => {
-                cardRefs.current[index] = element;
-              }}
-              className={`dentist-card${active === index ? " is-active" : ""}`}
-              initial={
-                reduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, x: index === 0 ? -24 : 24 }
-              }
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-              transition={{
-                duration: reduceMotion ? 0.25 : 0.8,
-                delay: reduceMotion ? 0 : index * 0.1,
-                ease: EASE,
-              }}
-              whileHover={reduceMotion ? undefined : { y: -4 }}
+          <motion.article
+            className="dentist-card"
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+            transition={{
+              duration: reduceMotion ? 0.2 : 0.7,
+              ease: EASE,
+            }}
+            whileHover={reduceMotion ? undefined : { y: -3 }}
+          >
+            <Link
+              href="/doctors#lead-doctor-heading"
+              className="dentist-card__link"
+              aria-label={`View ${LEAD_DENTIST.name}'s profile`}
             >
-              {/* Only the clinic owner has a portrait; colleagues stay text-only. */}
-              {doctor.avatar && (
+              {LEAD_DENTIST.avatar && (
                 <div className="dentist-card__avatar-wrap">
                   <Image
-                    src={doctor.avatar}
-                    alt={doctor.name}
-                    width={82}
-                    height={82}
+                    src={LEAD_DENTIST.avatar}
+                    alt={LEAD_DENTIST.name}
+                    width={64}
+                    height={64}
                     className="dentist-card__avatar"
-                    style={{ objectPosition: doctor.imagePosition ?? "50% 20%" }}
+                    style={{ objectPosition: LEAD_DENTIST.imagePosition ?? "50% 20%" }}
                   />
                 </div>
               )}
 
               <div className="dentist-card__info">
-                <h3 className="dentist-card__name">{doctor.name}</h3>
-                <span className="dentist-card__creds">{doctor.role}</span>
-                <span className="dentist-card__creds">{doctor.credentials}</span>
+                <h3 className="dentist-card__name">{LEAD_DENTIST.name}</h3>
               </div>
 
-              <a
-                href={CLINIC.bookingHref}
-                className="dentist-card__action"
-                aria-label={`Book an appointment with ${doctor.name}`}
-              >
+              <span className="dentist-card__action" aria-hidden="true">
                 <ArrowRight size={15} strokeWidth={1.8} />
-              </a>
-            </motion.article>
-          ))}
+              </span>
+            </Link>
+          </motion.article>
         </div>
       </div>
     </section>

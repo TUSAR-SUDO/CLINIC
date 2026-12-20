@@ -803,20 +803,26 @@
 
 .dentists-section__list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: minmax(0, 460px);
   gap: 1.5rem;
 }
 
 .dentist-card {
   background: #FFFFFF;
-  border-radius: 9999px;
-  padding: 0.75rem 1.4rem 0.75rem 0.85rem;
+  border-radius: 1.15rem;
+  min-height: 76px;
+  border: 1px solid rgba(36, 13, 24, 0.08);
+  box-shadow: 0 4px 18px rgba(36, 13, 24, 0.04);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dentist-card__link {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: 0 4px 18px rgba(36, 13, 24, 0.04);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 1rem;
+  padding: 0.75rem 1.1rem 0.75rem 0.85rem;
+  text-decoration: none;
+  color: inherit;
 }
 
 .dentist-card:hover {

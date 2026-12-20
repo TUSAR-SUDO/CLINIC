@@ -488,7 +488,11 @@ const BadgeFaces = React.memo(function BadgeFaces({
                   decoding="async"
                   unoptimized={item.image.endsWith(".svg")}
                   onError={() => setFailed(true)}
-                  style={{ objectPosition: item.imagePosition }}
+                  style={{
+                    objectPosition: item.imagePosition,
+                    transform: "scale(1.32)",
+                    transformOrigin: "50% 18%",
+                  }}
                   className="pointer-events-none absolute inset-0 block size-full select-none object-cover"
                 />
               )}
@@ -532,31 +536,31 @@ const BadgeFaces = React.memo(function BadgeFaces({
       >
         <Band tone={tone} />
         <Hole />
-        <span className="absolute inset-x-[0.85em] top-[2.6em] block">
-          <span className="block truncate text-[0.95em] font-semibold leading-tight">{badgeName}</span>
-          <span className="block truncate text-[0.72em] leading-snug text-muted-foreground">
-            {item.role}
-          </span>
-        </span>
-        {item.bio && (
-          <span className="absolute inset-x-[0.85em] top-[4.9em] block">
-            <span data-bio className="line-clamp-3 block text-[0.7em] leading-[1.35]">
-              {item.bio}
+        <span className="absolute inset-x-[0.85em] bottom-[4.9em] top-[2.5em] flex flex-col gap-[0.42em] overflow-hidden">
+          <span className="block">
+            <span className="block truncate text-[0.95em] font-semibold leading-tight">{badgeName}</span>
+            <span className="block truncate text-[0.7em] leading-snug text-muted-foreground">
+              {item.role}
             </span>
           </span>
-        )}
-        {tags.length > 0 && (
-          <span className="absolute inset-x-[0.85em] top-[8.4em] flex flex-wrap gap-[0.28em]">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="block rounded-full border border-border bg-muted/60 px-[0.6em] py-[0.16em] text-[0.6em] leading-tight text-muted-foreground"
-              >
-                {tag}
-              </span>
-            ))}
-          </span>
-        )}
+          {item.bio && (
+            <span data-bio className="line-clamp-3 block text-[0.66em] leading-[1.34]">
+              {item.bio}
+            </span>
+          )}
+          {tags.length > 0 && (
+            <span className="mt-auto flex flex-wrap gap-[0.26em]">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="block rounded-full border border-border bg-muted/60 px-[0.55em] py-[0.16em] text-[0.56em] leading-tight text-muted-foreground"
+                >
+                  {tag}
+                </span>
+              ))}
+            </span>
+          )}
+        </span>
         {links.length > 0 && (
           <span
             aria-hidden="true"

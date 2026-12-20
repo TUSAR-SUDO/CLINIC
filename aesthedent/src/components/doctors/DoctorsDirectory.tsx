@@ -367,7 +367,12 @@ export default function DoctorsDirectory() {
 
           <div className="doc-grid">
             {visibleDoctors.map((doc) => (
-              <article key={doc.id} className="doc-card">
+              <article
+                key={doc.id}
+                id={doc.id}
+                className="doc-card"
+                style={{ scrollMarginTop: "6.5rem" }}
+              >
                 <div className="doc-card__stage" data-dept={doc.focus}>
                   <Image
                     src={doc.image}
