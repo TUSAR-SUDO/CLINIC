@@ -476,25 +476,23 @@ const BadgeFaces = React.memo(function BadgeFaces({
             className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full bg-card p-[0.2em]"
             style={{ boxShadow: "0 0.15em 0.5em color-mix(in oklab, var(--color-foreground) 22%, transparent)" }}
           >
-            <span className="relative block size-full overflow-hidden rounded-full bg-muted">
+            <span className="relative flex size-full items-end justify-center overflow-hidden rounded-full bg-muted pt-[12%]">
               <Silhouette />
               {!failed && (
-                <Image
-                  src={item.image}
-                  alt=""
-                  fill
-                  sizes="128px"
-                  draggable={false}
-                  decoding="async"
-                  unoptimized={item.image.endsWith(".svg")}
-                  onError={() => setFailed(true)}
-                  style={{
-                    objectPosition: item.imagePosition,
-                    transform: "scale(1.32)",
-                    transformOrigin: "50% 18%",
-                  }}
-                  className="pointer-events-none absolute inset-0 block size-full select-none object-cover"
-                />
+                <span className="relative block size-full">
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    sizes="128px"
+                    draggable={false}
+                    decoding="async"
+                    unoptimized={item.image.endsWith(".svg")}
+                    onError={() => setFailed(true)}
+                    style={{ objectPosition: item.imagePosition ?? "50% 100%" }}
+                    className="pointer-events-none select-none object-contain object-bottom"
+                  />
+                </span>
               )}
             </span>
           </span>

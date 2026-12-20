@@ -13,7 +13,7 @@ export const CLINIC_TEAM: LanyardMember[] = [
     role: "Founder & Clinic Head · Dentist",
     team: "AESTHÉDENT · DENTAL",
     image: "/images/doctors/dr-manisha.webp",
-    imagePosition: "50% 4%",
+    imagePosition: "50% 100%",
     bio: "Founder & Clinic Head (BDS, MPH Gold Medalist, FMC & FAD) with 10+ years of clinical experience.",
     tags: ["10+ Years", "BDS · MPH · FMC · FAD"],
     links: [
@@ -30,7 +30,7 @@ export const CLINIC_TEAM: LanyardMember[] = [
     role: "Orthodontist & Dentofacial Orthopedist",
     team: "AESTHÉDENT · ORTHODONTICS",
     image: "/images/doctors/doc-1-pure.webp",
-    imagePosition: "50% 3%",
+    imagePosition: "50% 100%",
     bio: "MDS, 10+ years; associated with KIDS, Kalinga International Kenya & Hi-Tech Rourkela.",
     tags: ["10+ Years", "MDS"],
     links: [
@@ -47,7 +47,7 @@ export const CLINIC_TEAM: LanyardMember[] = [
     role: "Endodontist & Conservative Dentist",
     team: "AESTHÉDENT · ENDODONTICS",
     image: "/images/doctors/doc-2-pure.webp",
-    imagePosition: "50% 3%",
+    imagePosition: "50% 100%",
     bio: "BDS, MDS with 5+ years of experience; previously associated with Hi-Tech.",
     tags: ["5+ Years", "BDS · MDS"],
     links: [
@@ -64,7 +64,7 @@ export const CLINIC_TEAM: LanyardMember[] = [
     role: "Oral & Maxillofacial Surgeon",
     team: "AESTHÉDENT · ORAL SURGERY",
     image: "/images/doctors/doc-3-pure.webp",
-    imagePosition: "50% 3%",
+    imagePosition: "50% 100%",
     bio: "BDS, MDS with 10+ years of experience in surgical dental & maxillofacial care.",
     tags: ["10+ Years", "BDS · MDS"],
     links: [
@@ -81,7 +81,7 @@ export const CLINIC_TEAM: LanyardMember[] = [
     role: "Dentist · Dental Care",
     team: "AESTHÉDENT · DENTAL",
     image: "/images/doctors/doc-4-pure.webp",
-    imagePosition: "50% 3%",
+    imagePosition: "50% 100%",
     bio: "Dentist supporting daily consultations and patient-focused dental care at Aesthédent Clinic.",
     tags: ["Dental Care"],
     links: [
