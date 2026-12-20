@@ -206,9 +206,9 @@ export function LiquidMetalButton({
 
     const scheduleLoad = () => {
       if (typeof window.requestIdleCallback === "function") {
-        idleId = window.requestIdleCallback(() => void loadShader(), { timeout: 220 });
+        idleId = window.requestIdleCallback(() => void loadShader(), { timeout: 1200 });
       } else {
-        timeoutId = globalThis.setTimeout(() => void loadShader(), 90);
+        timeoutId = globalThis.setTimeout(() => void loadShader(), 400);
       }
     };
 

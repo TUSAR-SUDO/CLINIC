@@ -160,20 +160,13 @@ export default function SpecialtyHero({ data }: { data: SpecialtyContent }) {
           </MaskedLine>
 
           <h1 className="spec-hero__title" id={`${data.id}-hero-title`}>
-            <MaskedLine delay={0.22}>{data.titleTop}</MaskedLine>
-            <MaskedLine delay={0.3}>
+            <span className="block">{data.titleTop}</span>
+            <span className="block">
               <em>{data.titleEm}</em>
-            </MaskedLine>
+            </span>
           </h1>
 
-          <motion.p
-            className="spec-hero__lede"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.48, ease: EASE }}
-          >
-            {data.lede}
-          </motion.p>
+          <p className="spec-hero__lede">{data.lede}</p>
 
           <motion.div
             className="spec-hero__actions"
@@ -218,17 +211,9 @@ export default function SpecialtyHero({ data }: { data: SpecialtyContent }) {
         <div className="spec-hero__stage" ref={stageRef}>
           <motion.figure
             className="spec-hero__frame"
-            initial={
-              reduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, clipPath: "inset(100% 0% 0% 0%)", scale: 0.97 }
-            }
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
-            transition={
-              reduceMotion
-                ? { duration: 0.3, delay: 0.15 }
-                : { duration: 1.15, delay: 0.18, ease: EASE }
-            }
+            initial={false}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.45, ease: EASE }}
           >
             <motion.div className="spec-hero__drift" style={{ x: driftX, y: driftY }}>
               <motion.div className="spec-hero__scroll" style={{ y: imageShift }}>

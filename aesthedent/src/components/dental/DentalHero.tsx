@@ -140,9 +140,7 @@ export default function DentalHero() {
           </motion.nav>
 
           <h1 className="dental-hero__title" id="dental-hero-title">
-            <MaskedLine delay={0.24}>
-              Dental <span className="dental-hero__dash">—</span>
-            </MaskedLine>
+            Dental <span className="dental-hero__dash">—</span>
           </h1>
 
           <div className="dental-hero__kicker">
@@ -150,15 +148,10 @@ export default function DentalHero() {
             <MaskedLine delay={0.42}>FOR A BRIGHTER YOU.</MaskedLine>
           </div>
 
-          <motion.p
-            className="dental-hero__subtitle"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
-          >
+          <p className="dental-hero__subtitle">
             Comprehensive dental care for every smile — from routine checkups to
             advanced treatments.
-          </motion.p>
+          </p>
 
           <motion.div
             className="dental-hero__actions"
@@ -190,17 +183,9 @@ export default function DentalHero() {
         <div className="dental-hero__stage" ref={stageRef}>
           <motion.div
             className="dental-hero__arch-card"
-            initial={
-              reduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, clipPath: "inset(100% 0% 0% 0%)" }
-            }
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-            transition={
-              reduceMotion
-                ? { duration: 0.28 }
-                : { duration: 1.05, delay: 0.14, ease: EASE }
-            }
+            initial={false}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.45, ease: EASE }}
           >
             <motion.div
               className="dental-hero__arch-drift"
