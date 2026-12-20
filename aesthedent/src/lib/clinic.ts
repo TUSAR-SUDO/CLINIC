@@ -26,7 +26,8 @@ export const CLINIC = {
   maps: {
     placeQuery:
       "Aesthedent Clinic, 265, Giani Zail Singh Rd, Basisthanagar, Old Town, Bhubaneswar, Odisha 751002",
-    shareUrl: "https://maps.app.goo.gl/XEg8mKNAUpJoMGYL6",
+    shareUrl:
+      "https://www.google.com/maps/search/?api=1&query=Aesthedent+Clinic,+265,+Giani+Zail+Singh+Rd,+Basisthanagar,+Old+Town,+Bhubaneswar,+Odisha+751002",
     plusCode: "6RPQ+52 Bhubaneswar, Odisha",
     embedUrl:
       "https://maps.google.com/maps?q=Aesthedent+Clinic,+265,+Giani+Zail+Singh+Rd,+Basisthanagar,+Old+Town,+Bhubaneswar,+Odisha+751002&t=&z=17&ie=UTF8&iwloc=B&output=embed",
