@@ -388,7 +388,6 @@ export default function FaceReveal({
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onClick={handleClick}
-        data-lenis-prevent={viewMode === "anatomy" ? "" : undefined}
         aria-hidden="true"
       >
         {/* Arched Window (Strictly clips only the base image & X-ray reveal layer) */}
