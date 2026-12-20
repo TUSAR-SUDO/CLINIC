@@ -18,9 +18,7 @@ const CARE_NOTES: Record<ServiceId, string> = {
   pmu: "Brows, lips and eyeliner.",
 };
 
-const DIRECTIONS_HREF = `https://maps.google.com/?q=${encodeURIComponent(
-  `${CLINIC.address.line1}, ${CLINIC.address.line2}, ${CLINIC.address.city} ${CLINIC.address.postalCode}`,
-)}`;
+const DIRECTIONS_HREF = CLINIC.maps.shareUrl;
 
 function CareItem({ service }: { service: (typeof SERVICES)[number] }) {
   const route = SERVICE_ROUTES[service.id];

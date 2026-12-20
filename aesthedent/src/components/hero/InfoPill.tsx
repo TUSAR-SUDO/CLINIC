@@ -34,9 +34,7 @@ export default function InfoPill() {
     <aside className="info-pill" id="clinic-info" aria-label="Clinic hours and contact">
       <a
         className="info-pill__block info-pill__address-link"
-        href={`https://maps.google.com/?q=${encodeURIComponent(
-          `${CLINIC.address.line1}, ${CLINIC.address.line2}, ${CLINIC.address.city} ${CLINIC.address.postalCode}`,
-        )}`}
+        href={CLINIC.maps.shareUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="View clinic on Google Maps"

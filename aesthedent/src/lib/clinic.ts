@@ -23,6 +23,14 @@ export const CLINIC = {
     shortLine1: "Plot 767, Lingaraj Temple Rd",
     shortLine2: "Old Town, Bhubaneswar",
   },
+  maps: {
+    placeQuery:
+      "Aesthedent Clinic, 265, Giani Zail Singh Rd, Basisthanagar, Old Town, Bhubaneswar, Odisha 751002",
+    shareUrl: "https://maps.app.goo.gl/XEg8mKNAUpJoMGYL6",
+    plusCode: "6RPQ+52 Bhubaneswar, Odisha",
+    embedUrl:
+      "https://maps.google.com/maps?q=Aesthedent+Clinic,+265,+Giani+Zail+Singh+Rd,+Basisthanagar,+Old+Town,+Bhubaneswar,+Odisha+751002&t=&z=17&ie=UTF8&iwloc=B&output=embed",
+  },
   phone: {
     primaryDisplay: "96924 85602",
     primaryHref: "tel:+919692485602",

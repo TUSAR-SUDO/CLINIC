@@ -5,8 +5,8 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { CLINIC } from "@/lib/clinic";
 
 const ADDRESS = `${CLINIC.address.line1}, ${CLINIC.address.line2}, ${CLINIC.address.city} ${CLINIC.address.postalCode}`;
-const DIRECTIONS_HREF = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
-const EMBED_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=&z=16&ie=UTF8&iwloc=near&output=embed`;
+const DIRECTIONS_HREF = CLINIC.maps.shareUrl;
+const EMBED_SRC = CLINIC.maps.embedUrl;
 
 export default function SiteMap() {
   const [userRequested, setUserRequested] = useState(false);

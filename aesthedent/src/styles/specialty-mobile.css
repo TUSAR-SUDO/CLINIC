@@ -455,7 +455,7 @@
   }
 
   .spec-faq__trigger {
-    padding: 1.1rem 0;
+    padding: 1.05rem 1.15rem;
     gap: 1rem;
   }
 
@@ -467,13 +467,26 @@
   .spec-faq__answer {
     font-size: 0.85rem;
     line-height: 1.65;
-    padding-bottom: 1.2rem;
+    padding: 0 1.15rem 1.2rem;
   }
 
   .spec-faq__icon {
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 1.2rem;
+    height: 1.2rem;
     flex: none;
+  }
+
+  .spec-faq__icon span {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .spec-faq__icon span:last-child {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .spec-faq__item.is-open .spec-faq__icon span:last-child {
+    transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
   }
 
   /* ---- closing -------------------------------------------------------- */

@@ -6,9 +6,7 @@ import { BrandMark } from "@/components/hero/Logo";
 import { CLINIC } from "@/lib/clinic";
 import { scrollToTop } from "@/lib/smooth-scroll";
 
-const DIRECTIONS_HREF = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-  `${CLINIC.address.line1}, ${CLINIC.address.line2}, ${CLINIC.address.city} ${CLINIC.address.postalCode}`,
-)}`;
+const DIRECTIONS_HREF = CLINIC.maps.shareUrl;
 
 const CARE_LINKS = [
   { label: "Dental care", href: "/dental" },

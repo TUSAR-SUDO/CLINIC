@@ -10,9 +10,7 @@ import type { SpecialtyContent } from "@/lib/specialty";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const directionsHref = `https://maps.google.com/?q=${encodeURIComponent(
-  `${CLINIC.address.line1}, ${CLINIC.address.line2}, ${CLINIC.address.city} ${CLINIC.address.postalCode}`,
-)}`;
+const directionsHref = CLINIC.maps.shareUrl;
 
 export default function ClosingCta({ data }: { data: SpecialtyContent }) {
   const reduceMotion = useReducedMotion();

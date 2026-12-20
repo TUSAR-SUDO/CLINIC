@@ -5,8 +5,7 @@ import { ArrowRight, Clock, CreditCard, MapPin, MessageCircle, Phone } from "luc
 import { CLINIC, getClinicOpenState, type ClinicOpenState } from "@/lib/clinic";
 import { trackCallClick, trackWhatsAppClick } from "@/lib/analytics";
 
-const MAPS_HREF =
-  "https://www.google.com/maps/search/?api=1&query=Plot+No.+767,+Lingaraj+Temple+Road,+Giani+Zail+Singh+Road,+Old+Town,+Bhubaneswar+751002";
+const MAPS_HREF = CLINIC.maps.shareUrl;
 
 const DEPARTMENTS = ["Dental", "Skin", "Hair", "PMU"] as const;
 const SESSIONS = [
