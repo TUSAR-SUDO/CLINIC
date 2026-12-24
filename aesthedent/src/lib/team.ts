@@ -17,7 +17,7 @@ export const CLINIC_TEAM: LanyardMember[] = [
     bio: "Founder & Clinic Head (BDS, MPH Gold Medalist, FMC & FAD) with 10+ years of clinical experience.",
     tags: ["10+ Years", "BDS · MPH · FMC · FAD"],
     links: [
-      { label: "View profile", href: "/doctors#lead-doctor-heading" },
+      { label: "View profile", href: "/doctors#doc-1" },
       { label: "Call the clinic", href: CLINIC.phone.primaryHref },
     ],
     tone: 1,

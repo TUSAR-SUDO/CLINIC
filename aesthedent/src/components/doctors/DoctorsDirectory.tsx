@@ -287,7 +287,11 @@ export default function DoctorsDirectory() {
       {/* 2. Featured Doctor — Lead Clinician Spotlight */}
       <section className="doc-spotlight" aria-labelledby="lead-doctor-heading">
         <div className="doc-shell">
-          <div className="doc-spotlight__card">
+          <div
+            id="doc-1"
+            className="doc-spotlight__card"
+            style={{ scrollMarginTop: "6.5rem" }}
+          >
             <div className="doc-spotlight__media">
               <span className="doc-spotlight__aura" aria-hidden="true" />
               <span className="doc-spotlight__halo doc-spotlight__halo--outer" aria-hidden="true" />

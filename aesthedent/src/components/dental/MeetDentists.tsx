@@ -43,7 +43,7 @@ export default function MeetDentists() {
             whileHover={reduceMotion ? undefined : { y: -3 }}
           >
             <Link
-              href="/doctors#lead-doctor-heading"
+              href="/doctors#doc-1"
               className="dentist-card__link"
               aria-label={`View ${LEAD_DENTIST.name}'s profile`}
             >
