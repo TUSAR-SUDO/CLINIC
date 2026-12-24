@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import Magnetic from "@/components/hero/Magnetic";
 import { MaskedLine, Reveal } from "@/components/motion/Reveal";
@@ -8,12 +7,9 @@ import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { CLINIC } from "@/lib/clinic";
 import type { SpecialtyContent } from "@/lib/specialty";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
 const directionsHref = CLINIC.maps.shareUrl;
 
 export default function ClosingCta({ data }: { data: SpecialtyContent }) {
-  const reduceMotion = useReducedMotion();
 
   return (
     <section
@@ -65,31 +61,6 @@ export default function ClosingCta({ data }: { data: SpecialtyContent }) {
         </div>
 
         <div className="spec-close__aside">
-          <motion.div
-            className="spec-close__stamp"
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, rotate: -18, scale: 0.9 }}
-            whileInView={{ opacity: 1, rotate: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduceMotion ? 0.25 : 0.9, ease: EASE }}
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 160 160" className="spec-close__stamp-svg">
-              <defs>
-                <path
-                  id={`${data.id}-stamp-circle`}
-                  d="M80,80 m-57,0 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0"
-                />
-              </defs>
-              <text>
-                <textPath href={`#${data.id}-stamp-circle`}>
-                  AESTHÉDENT · OLD TOWN · CONSIDERED CARE ·
-                </textPath>
-              </text>
-              <circle cx="80" cy="80" r="35" />
-              <path d="M64 80h32M80 64v32" />
-            </svg>
-          </motion.div>
-
           <Reveal delay={0.08}>
             <div className="spec-close__visit">
               <span className="spec-close__visit-icon" aria-hidden="true">
