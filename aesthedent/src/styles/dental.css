@@ -1349,6 +1349,9 @@
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  .faq-section__header {
+    position: static;
+  }
   .cta-dual-section__container {
     grid-template-columns: 1fr;
   }
@@ -1410,6 +1413,12 @@
   .how-section__steps-list {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+  .how-step--divided {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(140, 127, 122, 0.22);
   }
   .dentists-section {
     padding: 2rem 1.25rem;

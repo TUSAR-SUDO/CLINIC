@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Calendar, MapPin, Phone } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { CLINIC } from "@/lib/clinic";
@@ -79,16 +78,6 @@ export default function DentalBottomCta() {
               {CLINIC.address.city}, {CLINIC.address.state}{" "}
               {CLINIC.address.postalCode}
             </address>
-          </div>
-
-          <div className="cta-pill__map-wrap">
-            <Image
-              src="/images/dental/map-card.png"
-              alt="Map location of Aesthédent Clinic in Old Town, Bhubaneswar"
-              width={140}
-              height={70}
-              className="cta-pill__map-img"
-            />
           </div>
         </motion.div>
       </div>

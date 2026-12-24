@@ -21,7 +21,7 @@ export default function SpecialtyFaq({ data }: { data: SpecialtyContent }) {
       <div className="spec-faq__inner">
         <header className="spec-faq__head">
           <Reveal>
-            <p className="spec-kicker">Questions</p>
+            <p className="spec-kicker">FAQ</p>
           </Reveal>
           <h2 className="spec-faq__title" id={`${data.id}-faq-title`}>
             <MaskedLine>Before you</MaskedLine>
